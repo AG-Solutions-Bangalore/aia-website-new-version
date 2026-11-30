@@ -1,7 +1,8 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense } from "react";
 
 import HomeHero from "@/components/home/home-hero";
 import DeferredPopUp from "@/components/common/deferred-popup";
+import LazySection from "@/components/common/lazy-section";
 
 const CourseYoutubeLecture = lazy(() =>
   import("@/components/courses/common/course-youtube-lecture")
@@ -24,62 +25,6 @@ const HomeAlumniWork = lazy(() =>
 const HomeReview = lazy(() => import("@/components/home/home-review"));
 
 const CISAFreeResources = () => {
-  const refs = useRef({
-    youtube: { current: null },
-    flash: { current: null },
-    practice: { current: null },
-    distractor: { current: null },
-    achievers: { current: null },
-    alumni: { current: null },
-    review: { current: null },
-  }).current;
-
-  // Keep the first browser render identical to the SSG HTML so hydration is
-  // safe and server-rendered content remains available to crawlers.
-  const [visible, setVisible] = useState({
-    youtube: true,
-    flash: true,
-    practice: true,
-    distractor: true,
-    achievers: true,
-    alumni: true,
-    review: true,
-  });
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const key = entry.target.dataset.section;
-
-            setVisible((prev) => ({
-              ...prev,
-              [key]: true,
-            }));
-
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        rootMargin: "150px",
-        threshold: 0.1,
-      }
-    );
-
-    Object.keys(refs).forEach((key) => {
-      const ref = refs[key];
-
-      if (ref.current) {
-        ref.current.dataset.section = key;
-        observer.observe(ref.current);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [refs]);
-
   return (
     <>
       <DeferredPopUp slug="cisa-free-resources" />
@@ -92,75 +37,87 @@ const CISAFreeResources = () => {
         </h1>
       </div>
 
-      <div ref={refs.youtube}>
-        {visible.youtube && (
-          <Suspense fallback={null}>
-            <CourseYoutubeLecture
-              courseSlug="CISA-Free-Resources"
-              title="Explore CISA with AIA's Insightful Videos"
-              description="Watch YouTube videos featuring insights, guidance, and conversations around the CISA certification to help you take your next step."
-            />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CISA learning videos">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Explore CISA with AIA&apos;s Insightful Videos</h2>
+            <p className="mt-3 text-[#0F3652]">Watch practical guidance and conversations around the CISA certification.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <CourseYoutubeLecture
+            courseSlug="CISA-Free-Resources"
+            title="Explore CISA with AIA's Insightful Videos"
+            description="Watch YouTube videos featuring insights, guidance, and conversations around the CISA certification to help you take your next step."
+          />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.flash}>
-        {visible.flash && (
-          <Suspense fallback={null}>
-            <FreeResourceFlashCard />
-          </Suspense>
-        )}
-      </div>
+      <LazySection minHeight="1000px" rootMargin="0px 0px -50% 0px" prerender={false} staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CISA flashcards"><h2 className="text-2xl font-bold text-[#0F3652]">CISA Flashcards</h2><p className="mt-3 text-[#0F3652]">Review concise CISA concepts with free flashcards from AIA.</p></section>}>
+        <Suspense fallback={null}>
+          <FreeResourceFlashCard />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.practice}>
-        {visible.practice && (
-          <Suspense fallback={null}>
-            <FreeResourcePracticeQuestion />
-          </Suspense>
-        )}
-      </div>
+      <LazySection minHeight="1100px" rootMargin="0px 0px -50% 0px" prerender={false} staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CISA practice questions"><h2 className="text-2xl font-bold text-[#0F3652]">CISA Practice Questions</h2><p className="mt-3 text-[#0F3652]">Test your CISA knowledge with free practice questions and explanations.</p></section>}>
+        <Suspense fallback={null}>
+          <FreeResourcePracticeQuestion />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.distractor}>
-        {visible.distractor && (
-          <Suspense fallback={null}>
-            <FreeResourceDistractor
-              course="CISA"
-              heading="CISA Free Distractor - Section Wise"
-              subHeading="Select any module to access free distractors that help you test your knowledge, identify common mistakes, improve concept clarity, and strengthen your CISA preparation."
-            />
-          </Suspense>
-        )}
-      </div>
+      <LazySection minHeight="650px" rootMargin="0px 0px -50% 0px" prerender={false} staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CISA distractors"><h2 className="text-2xl font-bold text-[#0F3652]">CISA Free Distractor - Section Wise</h2><p className="mt-3 text-[#0F3652]">Use section-wise distractors to identify common mistakes and strengthen CISA preparation.</p></section>}>
+        <Suspense fallback={null}>
+          <FreeResourceDistractor
+            course="CISA"
+            heading="CISA Free Distractor - Section Wise"
+            subHeading="Select any module to access free distractors that help you test your knowledge, identify common mistakes, improve concept clarity, and strengthen your CISA preparation."
+          />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.achievers}>
-        {visible.achievers && (
-          <Suspense fallback={null}>
-            <CourseAchivers
-              slug="cisa"
-              useMixed
-              title="From Aspirants to Global Certified Professionals - Our Recent Achievers"
-              description="Meet AIA's proud achievers who advance their careers by achieving the CFE, CIA & CAMS credentials with structured prep and real-world expertise."
-            />
-          </Suspense>
-        )}
-      </div>
+      <LazySection minHeight="520px" rootMargin="0px 0px -50% 0px" prerender={false} staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CISA achievers"><h2 className="text-2xl font-bold text-[#0F3652]">From Aspirants to Global Certified Professionals - Our Recent Achievers</h2><p className="mt-3 text-[#0F3652]">Meet AIA achievers who advanced their careers through structured preparation.</p></section>}>
+        <Suspense fallback={null}>
+          <CourseAchivers
+            slug="cisa"
+            useMixed
+            title="From Aspirants to Global Certified Professionals - Our Recent Achievers"
+            description="Meet AIA's proud achievers who advance their careers by achieving the CFE, CIA & CAMS credentials with structured prep and real-world expertise."
+          />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.alumni}>
-        {visible.alumni && (
-          <Suspense fallback={null}>
-            <HomeAlumniWork />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CISA alumni network">
+            <h2 className="text-2xl font-bold text-[#0F3652]">CISA Alumni Network</h2>
+            <p className="mt-3 text-[#0F3652]">Connect with professionals who prepared for certification with AIA.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <HomeAlumniWork />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.review}>
-        {visible.review && (
-          <Suspense fallback={null}>
-            {/* Homepage API (mixed testimonials) — same display as homepage */}
-            <HomeReview />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="420px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CISA student reviews">
+            <h2 className="text-2xl font-bold text-[#0F3652]">CISA Student Reviews</h2>
+            <p className="mt-3 text-[#0F3652]">Read experiences from CISA students and certified professionals.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <HomeReview />
+        </Suspense>
+      </LazySection>
     </>
   );
 };

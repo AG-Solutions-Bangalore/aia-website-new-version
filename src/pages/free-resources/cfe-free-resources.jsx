@@ -1,7 +1,8 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense } from "react";
 
 import HomeHero from "@/components/home/home-hero";
 import DeferredPopUp from "@/components/common/deferred-popup";
+import LazySection from "@/components/common/lazy-section";
 import CfeRoadmapDialog from "@/components/common/CfeRoadmapDialog";
 import FreeResourceRoadmapCTA from "@/components/common/free-resource-roadmap-cta";
 const CourseYoutubeLecture = lazy(() =>
@@ -27,62 +28,6 @@ const FreeResourceReview = lazy(() =>
 );
 
 const FreeResources = () => {
-  const refs = useRef({
-    youtube: { current: null },
-    flash: { current: null },
-    practice: { current: null },
-    distractor: { current: null },
-    achievers: { current: null },
-    alumni: { current: null },
-    review: { current: null },
-  }).current;
-
-  // Keep the first browser render identical to the SSG HTML so hydration is
-  // safe and server-rendered content remains available to crawlers.
-  const [visible, setVisible] = useState({
-    youtube: true,
-    flash: true,
-    practice: true,
-    distractor: true,
-    achievers: true,
-    alumni: true,
-    review: true,
-  });
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const key = entry.target.dataset.section;
-
-            setVisible((prev) => ({
-              ...prev,
-              [key]: true,
-            }));
-
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        rootMargin: "150px",
-        threshold: 0.1,
-      }
-    );
-
-    Object.keys(refs).forEach((key) => {
-      const ref = refs[key];
-
-      if (ref.current) {
-        ref.current.dataset.section = key;
-        observer.observe(ref.current);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [refs]);
-
   return (
     <>
       {/* Initial render */}
@@ -99,33 +44,56 @@ const FreeResources = () => {
         </h1>
       </div>
 
-      <div ref={refs.youtube}>
-        {visible.youtube && (
-          <Suspense fallback={null}>
-            <CourseYoutubeLecture
-              courseSlug="CFE-Free-Resources"
-              title="Master Exams Key Concepts with AIA’s Video Learning Series"
-              description="Explore concise video sessions by Puneet Sir covering key topics, simplified for practical clarity and exam-focused understanding."
-            />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CFE video learning series">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Master Exams Key Concepts with AIA’s Video Learning Series</h2>
+            <p className="mt-3 text-[#0F3652]">Explore concise video sessions covering key CFE topics with practical, exam-focused explanations.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <CourseYoutubeLecture
+            courseSlug="CFE-Free-Resources"
+            title="Master Exams Key Concepts with AIA’s Video Learning Series"
+            description="Explore concise video sessions by Puneet Sir covering key topics, simplified for practical clarity and exam-focused understanding."
+          />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.flash}>
-        {visible.flash && (
-          <Suspense fallback={null}>
-            <FreeResourceFlashCard />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="1000px"
+        rootMargin="0px 0px -50% 0px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CFE flashcards">
+            <h2 className="text-2xl font-bold text-[#0F3652]">CFE Flashcards</h2>
+            <p className="mt-3 text-[#0F3652]">Review concise CFE concepts with free flashcards from AIA.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <FreeResourceFlashCard />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.practice}>
-        {visible.practice && (
-          <Suspense fallback={null}>
-            <FreeResourcePracticeQuestion />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="1100px"
+        rootMargin="0px 0px -50% 0px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CFE practice questions">
+            <h2 className="text-2xl font-bold text-[#0F3652]">CFE Practice Questions</h2>
+            <p className="mt-3 text-[#0F3652]">Test your CFE knowledge with free practice questions and explanations.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <FreeResourcePracticeQuestion />
+        </Suspense>
+      </LazySection>
 
       <FreeResourceRoadmapCTA
         eyebrow="Free CFE Roadmap"
@@ -143,45 +111,75 @@ const FreeResources = () => {
         }
       />
 
-      <div ref={refs.distractor}>
-        {visible.distractor && (
-          <Suspense fallback={null}>
-            <FreeResourceDistractor
-              course="CFE"
-              heading="CFE Free Distractor - Module Wise"
-              subHeading="Select any module to access free distractors that help you test your knowledge, identify common mistakes, improve concept clarity, and strengthen your CFE preparation."
-            />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="650px"
+        rootMargin="0px 0px -50% 0px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CFE distractors">
+            <h2 className="text-2xl font-bold text-[#0F3652]">CFE Free Distractor - Module Wise</h2>
+            <p className="mt-3 text-[#0F3652]">Use module-wise distractors to identify common mistakes and strengthen CFE preparation.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <FreeResourceDistractor
+            course="CFE"
+            heading="CFE Free Distractor - Module Wise"
+            subHeading="Select any module to access free distractors that help you test your knowledge, identify common mistakes, improve concept clarity, and strengthen your CFE preparation."
+          />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.achievers}>
-        {visible.achievers && (
-          <Suspense fallback={null}>
-            <CourseAchivers
-              slug="cfe"
-              title="From Aspirants to Certified Fraud Examiners - Our Recent CFE Achievers"
-              description="Meet AIA proud achievers who advance their careers by achieving the global CFE credential with structured prep and real-world expertise."
-            />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="520px"
+        rootMargin="0px 0px -50% 0px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CFE achievers">
+            <h2 className="text-2xl font-bold text-[#0F3652]">From Aspirants to Certified Fraud Examiners - Our Recent CFE Achievers</h2>
+            <p className="mt-3 text-[#0F3652]">Meet AIA achievers who advanced their careers by earning the CFE credential.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <CourseAchivers
+            slug="cfe"
+            title="From Aspirants to Certified Fraud Examiners - Our Recent CFE Achievers"
+            description="Meet AIA proud achievers who advance their careers by achieving the global CFE credential with structured prep and real-world expertise."
+          />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.alumni}>
-        {visible.alumni && (
-          <Suspense fallback={null}>
-            <HomeAlumniWork />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CFE alumni network">
+            <h2 className="text-2xl font-bold text-[#0F3652]">CFE Alumni Network</h2>
+            <p className="mt-3 text-[#0F3652]">Connect with professionals who prepared for the CFE certification with AIA.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <HomeAlumniWork />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.review}>
-        {visible.review && (
-          <Suspense fallback={null}>
-            <FreeResourceReview slug="CFE" />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="420px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CFE student reviews">
+            <h2 className="text-2xl font-bold text-[#0F3652]">CFE Student Reviews</h2>
+            <p className="mt-3 text-[#0F3652]">Read experiences from CFE students and certified professionals.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <FreeResourceReview slug="CFE" />
+        </Suspense>
+      </LazySection>
     </>
   );
 };

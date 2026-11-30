@@ -365,20 +365,27 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
     },
   ]);
 
-  // The article hero is the LCP candidate on blog detail pages. Emit its exact
-  // URL in the initial head so the browser can fetch it while the document is
-  // still being parsed instead of waiting for layout/JS.
-  if (articleLcpImageUrl) {
+  const preloadedImageUrls = new Set<string>();
+  const addImagePreload = (href: string) => {
+    if (!href || preloadedImageUrls.has(href)) return;
+    preloadedImageUrls.add(href);
     elements.add({
       type: "link",
       props: {
         rel: "preload",
         as: "image",
-        href: articleLcpImageUrl,
+        href,
         fetchpriority: "high",
         "data-rh": "true",
       },
     });
+  };
+
+  // The article hero is the LCP candidate on blog detail pages. Emit its exact
+  // URL in the initial head so the browser can fetch it while the document is
+  // still being parsed instead of waiting for layout/JS.
+  if (articleLcpImageUrl) {
+    addImagePreload(articleLcpImageUrl);
   }
 
   /**
@@ -396,16 +403,7 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
   if (bannerSlug && bannerSet) {
     const firstSlide = bannerSet.slides[0];
     if (firstSlide?.imageUrl) {
-      elements.add({
-        type: "link",
-        props: {
-          rel: "preload",
-          as: "image",
-          href: firstSlide.imageUrl,
-          fetchpriority: "high",
-          "data-rh": "true",
-        },
-      });
+      addImagePreload(firstSlide.imageUrl);
     }
 
     const bannerPayload = JSON.stringify({ [bannerSlug]: bannerSet }).replace(

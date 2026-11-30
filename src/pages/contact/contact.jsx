@@ -1,6 +1,7 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense } from "react";
 
 import DeferredPopUp from "../../components/common/deferred-popup";
+import LazySection from "@/components/common/lazy-section";
 import ContactHero from "@/components/contact/contact-hero";
 import ContactReachOut from "@/components/contact/contact-reach-out";
 import { ssrLazy } from "@/lib/ssrLazy";
@@ -22,62 +23,6 @@ const ContactLocation = lazy(
 );
 
 const Contact = () => {
-  const refs = useRef({
-    highlight: { current: null },
-    students: { current: null },
-    alumni: { current: null },
-    map: { current: null },
-    unique: { current: null },
-    review: { current: null },
-    location: { current: null },
-  }).current;
-
-  // Keep the first browser render identical to the SSG HTML so hydration is
-  // safe and server-rendered content remains available to crawlers.
-  const [visible, setVisible] = useState({
-    highlight: true,
-    students: true,
-    alumni: true,
-    map: true,
-    unique: true,
-    review: true,
-    location: true,
-  });
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const key = entry.target.dataset.section;
-
-            setVisible((prev) => ({
-              ...prev,
-              [key]: true,
-            }));
-
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        rootMargin: "150px",
-        threshold: 0.1,
-      },
-    );
-
-    Object.keys(refs).forEach((key) => {
-      const ref = refs[key];
-
-      if (ref.current) {
-        ref.current.dataset.section = key;
-        observer.observe(ref.current);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [refs]);
-
   return (
     <div>
       {/* Initial render */}
@@ -85,66 +30,82 @@ const Contact = () => {
       <ContactHero />
       <ContactReachOut />
 
-      <div ref={refs.highlight}>
-        {visible.highlight && (
-          <Suspense fallback={null}>
-            <ContactHighlight />
-          </Suspense>
-        )}
-      </div>
+      <Suspense fallback={null}>
+        <ContactHighlight />
+      </Suspense>
 
-      <div ref={refs.students}>
-        {visible.students && (
-          <Suspense fallback={null}>
-            <CourseTopStudent
-              courseSlug="all"
-              needPrefix="false"
-              title="Recent Passout Students"
-              subtitle="Our successful graduates making a difference in the industry"
-            />
-          </Suspense>
-        )}
-      </div>
+      <Suspense fallback={null}>
+        <CourseTopStudent
+          courseSlug="all"
+          needPrefix="false"
+          title="Recent Passout Students"
+          subtitle="Our successful graduates making a difference in the industry"
+        />
+      </Suspense>
 
-      <div ref={refs.alumni}>
-        {visible.alumni && (
-          <Suspense fallback={null}>
-            <HomeAlumniWork />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="AIA alumni network">
+            <h2 className="text-2xl font-bold text-[#0F3652]">AIA Alumni Network</h2>
+            <p className="mt-3 text-[#0F3652]">Connect with professionals who studied with the Academy of Internal Audit.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <HomeAlumniWork />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.map}>
-        {visible.map && (
-          <Suspense fallback={null}>
-            <ContactMap />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="420px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="AIA locations">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Academy of Internal Audit locations</h2>
+            <p className="mt-3 text-[#0F3652]">Find AIA training and support locations.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <ContactMap />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.unique}>
-        {visible.unique && (
-          <Suspense fallback={null}>
-            <ContactUnique />
-          </Suspense>
-        )}
-      </div>
+      <Suspense fallback={null}>
+        <ContactUnique />
+      </Suspense>
 
-      <div ref={refs.review}>
-        {visible.review && (
-          <Suspense fallback={null}>
-            <HomeReview />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="420px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Student reviews">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Student Reviews</h2>
+            <p className="mt-3 text-[#0F3652]">Read experiences from AIA students and professionals.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <HomeReview />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.location}>
-        {visible.location && (
-          <Suspense fallback={null}>
-            <ContactLocation />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="300px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Contact locations">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Contact locations</h2>
+            <p className="mt-3 text-[#0F3652]">Find Academy of Internal Audit contact locations and support details.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <ContactLocation />
+        </Suspense>
+      </LazySection>
     </div>
   );
 };

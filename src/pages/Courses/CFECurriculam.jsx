@@ -1,6 +1,7 @@
 import React, { lazy, Suspense } from "react";
 
 import LazySection from "@/components/common/lazy-section";
+import DeferredCopy from "@/components/common/deferred-copy";
 import { ssrLazy } from "@/lib/ssrLazy";
 import HomeHero from "@/components/home/home-hero";
 import CfeAbout from "@/components/courses/cfe-curriculam/cfe-about";
@@ -78,7 +79,7 @@ const CFECurriculam = () => {
       <HomeHero slug="cfe-curriculum" />
       <CfeAbout />
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="Professionals Who Excelled in the CFE Exam with 90%+ Scores" description="Meet AIA-trained professionals who achieved strong CFE exam results through structured preparation." />}>
         <CourseTopStudent
           courseSlug="cfe"
           subtitle="Professionals trained by AIA who achieved 90% and above, reflecting strong exam readiness and depth of subject knowledge."
@@ -91,7 +92,7 @@ const CFECurriculam = () => {
         <CfeCourseCurriculum />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="Verified CFE Exam Results Achieved by AIA Learners" description="Explore verified CFE exam achievements from AIA learners." />}>
         <CourseResult
           course="CFE"
           queryKey="cfe-certificates"
@@ -100,7 +101,7 @@ const CFECurriculam = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="The CFE certification journey" description="Follow a structured path to prepare for the CFE certification with AIA." />}>
         <CfeJourney />
       </LazySection>
 
@@ -108,11 +109,11 @@ const CFECurriculam = () => {
         <CfeResidentialBanner />
       </LazySection> */}
 
-      <LazySection minHeight={450}>
+      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="Why choose AIA for CFE preparation?" description="Build practical fraud examination knowledge with structured CFE preparation and expert guidance." />}>
         <CfeWhyAia />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="Unfiltered Reflections from AIA-Trained Professionals" description="Read reflections shared by professionals after completing their CFE journey with AIA." />}>
         <WhatsappCarosal
           title="Unfiltered Reflections from AIA-Trained Professionals"
           description="Heartfelt messages shared by professionals after completing their journey with AIA.
@@ -121,19 +122,19 @@ Each message reflects a different experience. These reflections provide a genuin
         />
       </LazySection>
 
-      <LazySection minHeight={450}>
+      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="CFE course highlights" description="Explore the features and support included in AIA’s CFE course." />}>
         <CfeHighlight />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="CFE course locations" description="Find AIA CFE training and support locations." />}>
         <CourseMap courseCode="CFE" />
       </LazySection>
 
-      <LazySection minHeight={450}>
+      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="CFE student reviews" description="Read experiences from AIA learners preparing for the CFE certification." />}>
         <CourseReview slug="CFE" />
       </LazySection>
 
-      <LazySection minHeight={480}>
+      <LazySection minHeight={480} prerender={false} staticFallback={<DeferredCopy title="Hear from Our Recently CFE Qualified Professionals on YouTube" description="Watch CFE professionals share exam strategies and career insights." />}>
         <CourseYoutube
           courseSlug="cfe"
           title="Hear from Our Recently CFE Qualified Professionals on YouTube"
@@ -141,11 +142,11 @@ Each message reflects a different experience. These reflections provide a genuin
         />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="CFE study resources" description="Access AIA study resources to support your CFE preparation." />}>
         <Pdf brochureTitle="Academy of Internal Audit – Course Brochure" />
       </LazySection>
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="Master CFE Concepts with AIA’s Video Learning Series" description="Explore concise video sessions covering key CFE topics." />}>
         <CourseYoutubeLecture
           courseSlug="cfe-curriculum"
           title="Master CFE Concepts with AIA’s Video Learning Series"
@@ -153,15 +154,15 @@ Each message reflects a different experience. These reflections provide a genuin
         />
       </LazySection>
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="Join AIA CFE LMS" description="Online training and certification course support for CFE learners." />}>
         <CfeCourseLms image="lms_CFE.webp" />
       </LazySection>
 
-      <LazySection minHeight={450}>
+      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="AIA CFE course benefits" description="See how AIA supports learners preparing for the CFE certification." />}>
         <CfeUnique />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="Meet the Professionals Who Successfully Cleared the CFE with AIA" description="Meet AIA achievers who advanced their careers by earning the CFE credential." />}>
         <CourseAchivers
           slug="cfe"
           title="Meet the Professionals Who Successfully Cleared the CFE with AIA"
@@ -169,14 +170,14 @@ Each message reflects a different experience. These reflections provide a genuin
         />
       </LazySection>
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="Expert articles, exam tips, and real-world insights for CFE aspirants." />}>
         <CourseBlog
           course="CFE"
           title="Expert articles, exam tips, and real-world insights for CFE aspirants."
         />
       </LazySection>
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="The Right Certification Starts With The Right Choice" description="Find the certification that aligns with your background and career stage." />}>
         <CamsConnection
           title="The Right Certification Starts With The Right Choice"
           description="Find the certification that aligns with your background and career stage"
@@ -190,11 +191,11 @@ Each message reflects a different experience. These reflections provide a genuin
         />
       </LazySection>
 
-      <LazySection minHeight={300}>
+      <LazySection minHeight={300} prerender={false} staticFallback={<DeferredCopy title="AIA Alumni Network" description="Connect with professionals who studied with AIA." />}>
         <HomeAlumniWork />
       </LazySection>
 
-      <LazySection minHeight={450}>
+      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="Talk to us about CFE preparation" description="Ask AIA about CFE training, enrolment, and course support." />}>
         <CourseEnquiryForm course="CFE" />
       </LazySection>
 

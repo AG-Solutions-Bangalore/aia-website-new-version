@@ -6,14 +6,16 @@ import {
   useState,
   useTransition,
 } from "react";
-import { isBrowser, isReactSnapPrerender, scheduleIdle } from "@/lib/prerender";
+import { isBrowser, scheduleIdle } from "@/lib/prerender";
 
-const SectionSkeleton = memo(function SectionSkeleton({ height }) {
+const SectionSkeleton = memo(function SectionSkeleton({ height, children = null }) {
   return (
     <div
       style={{ minHeight: height, background: "transparent" }}
-      aria-hidden="true"
-    />
+      aria-hidden={children ? undefined : "true"}
+    >
+      {children}
+    </div>
   );
 });
 
@@ -29,13 +31,14 @@ const LazySection = memo(function LazySection({
   idleDelay = 800,
   idleTimeout = 1500,
   mountOnInteraction = true,
+  staticFallback = null,
 }) {
   const shouldPrerender = Boolean(priority || prerender !== false);
   const [canObserve, setCanObserve] = useState(
     shouldPrerender || !deferUntilIdle,
   );
   const [isVisible, setIsVisible] = useState(shouldPrerender);
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const [reservedHeight, setReservedHeight] = useState(minHeight);
   const ref = useRef(null);
   const contentRef = useRef(null);
@@ -120,7 +123,10 @@ const LazySection = memo(function LazySection({
     const resizeObserver = new ResizeObserver(([entry]) => {
       const height = entry.contentRect.height;
       if (height > 0) {
-        setReservedHeight(`${height}px`);
+        setReservedHeight((currentHeight) => {
+          const currentPixels = Number.parseFloat(String(currentHeight)) || 0;
+          return height > currentPixels ? `${height}px` : currentHeight;
+        });
       }
     });
 
@@ -139,15 +145,21 @@ const LazySection = memo(function LazySection({
     <div
       ref={ref}
       style={{
-        minHeight: isVisible && !isPending ? undefined : reservedHeight,
+        minHeight: reservedHeight,
       }}
     >
       {isVisible ? (
-        <Suspense fallback={<SectionSkeleton height={reservedHeight} />}>
+        <Suspense
+          fallback={
+            <SectionSkeleton height={reservedHeight}>
+              {staticFallback}
+            </SectionSkeleton>
+          }
+        >
           <div ref={contentRef}>{content}</div>
         </Suspense>
       ) : (
-        <SectionSkeleton height={reservedHeight} />
+        <SectionSkeleton height={reservedHeight}>{staticFallback}</SectionSkeleton>
       )}
     </div>
   );
