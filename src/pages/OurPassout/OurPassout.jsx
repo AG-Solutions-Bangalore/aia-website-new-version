@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import DeferredPopUp from "@/components/common/deferred-popup";
 import PassoutBanner from "@/components/passout/passout-banner";
 import PassoutResult from "@/components/passout/passout-result";
-import { isBrowser } from "@/lib/prerender";
 
 const PassoutSucess = lazy(
   () => import("@/components/passout/passout-success"),
@@ -34,22 +33,17 @@ const OurPassout = () => {
     alumni: { current: null },
   }).current;
 
-  // NOTE: `useEffect` (IntersectionObserver) never runs during Node SSG, so the
-  // initial state below is the final SSR output. Sections start visible at
-  // build time so crawlers receive page content; browsers re-gate on scroll.
-  const [visible, setVisible] = useState(() =>
-    isBrowser
-      ? {}
-      : {
-          directory: true,
-          weekly: true,
-          success: true,
-          youtube: true,
-          whatsapp: true,
-          review: true,
-          alumni: true,
-        },
-  );
+  // Keep the first browser render identical to the SSG HTML so hydration is
+  // safe and server-rendered content remains available to crawlers.
+  const [visible, setVisible] = useState({
+    directory: true,
+    weekly: true,
+    success: true,
+    youtube: true,
+    whatsapp: true,
+    review: true,
+    alumni: true,
+  });
 
   useEffect(() => {
     const observer = new IntersectionObserver(

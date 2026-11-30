@@ -1,7 +1,6 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 import EnrollHighlight from "@/components/enroll/enroll-highlight";
-import { isBrowser } from "@/lib/prerender";
 
 const EnroolTopStudent = lazy(
   () => import("@/components/enroll/enrool-top-student"),
@@ -24,20 +23,15 @@ const Enrool = () => {
     faq: { current: null },
   }).current;
 
-  // NOTE: `useEffect` (IntersectionObserver) never runs during Node SSG, so the
-  // initial state below is the final SSR output. Sections start visible at
-  // build time so crawlers receive page content; browsers re-gate on scroll.
-  const [visible, setVisible] = useState(() =>
-    isBrowser
-      ? {}
-      : {
-          topStudent: true,
-          alumni: true,
-          youtube: true,
-          review: true,
-          faq: true,
-        },
-  );
+  // Keep the first browser render identical to the SSG HTML so hydration is
+  // safe and server-rendered content remains available to crawlers.
+  const [visible, setVisible] = useState({
+    topStudent: true,
+    alumni: true,
+    youtube: true,
+    review: true,
+    faq: true,
+  });
 
   useEffect(() => {
     const observer = new IntersectionObserver(

@@ -3,7 +3,6 @@ import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import DeferredPopUp from "../../components/common/deferred-popup";
 import ContactHero from "@/components/contact/contact-hero";
 import ContactReachOut from "@/components/contact/contact-reach-out";
-import { isBrowser } from "@/lib/prerender";
 import { ssrLazy } from "@/lib/ssrLazy";
 
 const ContactHighlight = lazy(
@@ -33,22 +32,17 @@ const Contact = () => {
     location: { current: null },
   }).current;
 
-  // NOTE: `useEffect` (IntersectionObserver) never runs during Node SSG, so the
-  // initial state below is the final SSR output. Sections start visible at
-  // build time so crawlers receive page content; browsers re-gate on scroll.
-  const [visible, setVisible] = useState(() =>
-    isBrowser
-      ? {}
-      : {
-          highlight: true,
-          students: true,
-          alumni: true,
-          map: true,
-          unique: true,
-          review: true,
-          location: true,
-        },
-  );
+  // Keep the first browser render identical to the SSG HTML so hydration is
+  // safe and server-rendered content remains available to crawlers.
+  const [visible, setVisible] = useState({
+    highlight: true,
+    students: true,
+    alumni: true,
+    map: true,
+    unique: true,
+    review: true,
+    location: true,
+  });
 
   useEffect(() => {
     const observer = new IntersectionObserver(

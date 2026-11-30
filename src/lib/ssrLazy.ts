@@ -12,21 +12,30 @@
  * every surrounding section intact — and browsers still lazy-load normally.
  *
  * @what
- * - Server (`typeof window === 'undefined'`): resolves instantly to a
- *   `() => null` component — the dynamic import never executes.
- * - Browser: identical behaviour to `React.lazy`.
+ * - Server (`typeof window === 'undefined'`): renders `null` — the dynamic
+ *   import never executes.
+ * - Browser: also renders `null` on the hydration render, then starts the
+ *   lazy import from an effect. This keeps the server snapshot and the first
+ *   client render identical for browser-only islands such as Leaflet maps.
  */
 
 import React from 'react';
 
 export function ssrLazy<T extends React.ComponentType<any>>(
   factory: () => Promise<{ default: T }>,
-): React.LazyExoticComponent<T> {
-  return React.lazy(() => {
-    if (typeof window === 'undefined') {
-      const Empty = (() => null) as unknown as T;
-      return Promise.resolve({ default: Empty });
-    }
-    return factory();
-  });
+): React.ComponentType<React.ComponentProps<T>> {
+  const LazyComponent = React.lazy(factory);
+
+  function ClientOnly(props: React.ComponentProps<T>) {
+    const [canMount, setCanMount] = React.useState(false);
+
+    React.useEffect(() => {
+      setCanMount(true);
+    }, []);
+
+    if (!canMount) return null;
+    return React.createElement(LazyComponent, props);
+  }
+
+  return ClientOnly;
 }

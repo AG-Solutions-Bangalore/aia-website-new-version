@@ -1,7 +1,6 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import DeferredPopUp from "@/components/common/deferred-popup";
 import HomeHero from "@/components/home/home-hero";
-import { isBrowser } from "@/lib/prerender";
 import CamsRoadmapDialog from "@/components/common/CamsRoadmapDialog";
 import FreeResourceRoadmapCTA from "@/components/common/free-resource-roadmap-cta";
 
@@ -34,21 +33,16 @@ const CAMSFreeResources = () => {
     review: { current: null },
   }).current;
 
-  // NOTE: `useEffect` (IntersectionObserver) never runs during Node SSG, so the
-  // initial state below is the final SSR output. Sections start visible at
-  // build time so crawlers receive page content; browsers re-gate on scroll.
-  const [visible, setVisible] = useState(() =>
-    isBrowser
-      ? {}
-      : {
-          youtube: true,
-          flash: true,
-          practice: true,
-          achievers: true,
-          alumni: true,
-          review: true,
-        },
-  );
+  // Keep the first browser render identical to the SSG HTML so hydration is
+  // safe and server-rendered content remains available to crawlers.
+  const [visible, setVisible] = useState({
+    youtube: true,
+    flash: true,
+    practice: true,
+    achievers: true,
+    alumni: true,
+    review: true,
+  });
 
   useEffect(() => {
     const observer = new IntersectionObserver(

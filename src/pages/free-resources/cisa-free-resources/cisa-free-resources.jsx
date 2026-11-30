@@ -2,7 +2,6 @@ import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 import HomeHero from "@/components/home/home-hero";
 import DeferredPopUp from "@/components/common/deferred-popup";
-import { isBrowser } from "@/lib/prerender";
 
 const CourseYoutubeLecture = lazy(() =>
   import("@/components/courses/common/course-youtube-lecture")
@@ -35,22 +34,17 @@ const CISAFreeResources = () => {
     review: { current: null },
   }).current;
 
-  // NOTE: `useEffect` (IntersectionObserver) never runs during Node SSG, so the
-  // initial state below is the final SSR output. Sections start visible at
-  // build time so crawlers receive page content; browsers re-gate on scroll.
-  const [visible, setVisible] = useState(() =>
-    isBrowser
-      ? {}
-      : {
-          youtube: true,
-          flash: true,
-          practice: true,
-          distractor: true,
-          achievers: true,
-          alumni: true,
-          review: true,
-        },
-  );
+  // Keep the first browser render identical to the SSG HTML so hydration is
+  // safe and server-rendered content remains available to crawlers.
+  const [visible, setVisible] = useState({
+    youtube: true,
+    flash: true,
+    practice: true,
+    distractor: true,
+    achievers: true,
+    alumni: true,
+    review: true,
+  });
 
   useEffect(() => {
     const observer = new IntersectionObserver(

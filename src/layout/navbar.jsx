@@ -136,7 +136,7 @@ const Navbar = () => {
       title: "Other",
       link: "#",
       submenu: [
-        { name: "Blog", link: "/blogs" },
+        { name: "Blogs", link: "/blogs" },
         { name: "AIA Times", link: "/aia-times" },
         { name: "Contact Us", link: "/contact" },
       ],

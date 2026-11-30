@@ -81,7 +81,7 @@ export interface PrerenderReturn {
  * WHY `renderToReadableStream` INSTEAD OF `renderToString`:
  * 1. Synchronous `renderToString` throws an error or aborts when encountering `React.lazy()` chunks
  *    and Suspense boundaries because dynamic imports are inherently asynchronous.
- * 2. Node's `renderToPipeableStream` depends on `node:stream` Writable instances which fail in browser-like
+ * 2. Node's `renderToPipeableStream` depends on `node:stream` Writable instances which fail in
  *    build sandbox environments bundled by Vite plugins.
  * 3. `renderToReadableStream` is part of the official React DOM Server Web Stream API, supported universally
  *    across modern Node, Bun, and browser-like environments. Awaiting `stream.allReady` guarantees that all
@@ -182,6 +182,7 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
   }
 
   let ogImage = SITE_LOGO;
+  let articleLcpImageUrl = "";
 
   // Pre-populate blog query cache for /blogs/:slug
   const blogMatch = cleanPath.match(/^\/blogs\/([^/]+)$/);
@@ -191,7 +192,14 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
     if (blogData) {
       queryClient.setQueryData(["blog-details", slug], blogData);
       if (blogData.data?.blog_images) {
-        ogImage = `https://aia.in.net/webapi/public/assets/images/blog_images/${blogData.data.blog_images}`;
+        const blogImageBase =
+          blogData.image_url?.find((item) => item.image_for === "Blog")?.image_url ||
+          getDynamicImageBase("Blog");
+        const blogImageUrl = `${blogImageBase}${blogData.data.blog_images}`;
+        ogImage = blogImageBase
+          ? blogImageUrl
+          : `https://aia.in.net/webapi/public/assets/images/blog_images/${blogData.data.blog_images}`;
+        articleLcpImageUrl = blogImageBase ? blogImageUrl : "";
       }
     }
   }
@@ -209,13 +217,14 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
     }
   }
 
-  // 3. Dynamically import server router and helmet provider to avoid bundling Node-only modules into client code
-  const [{ StaticRouter }, { HelmetProvider }] = await Promise.all([
-    import("react-router"),
-    import("react-helmet-async"),
-  ]);
-  const { default: App } = await import("@/App");
-
+  // 3. Keep prerender-only/server-only modules out of the browser entry bundle.
+  // vite-prerender-plugin evaluates these imports inside its prerender worker.
+  const [{ StaticRouter }, { HelmetProvider }, { default: App }] =
+    await Promise.all([
+      import("react-router"),
+      import("react-helmet-async"),
+      import("@/App"),
+    ]);
   const helmetContext: Record<string, unknown> = {};
 
   // 4. Render React tree to full HTML string via our asynchronous web stream renderer
@@ -356,6 +365,22 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
     },
   ]);
 
+  // The article hero is the LCP candidate on blog detail pages. Emit its exact
+  // URL in the initial head so the browser can fetch it while the document is
+  // still being parsed instead of waiting for layout/JS.
+  if (articleLcpImageUrl) {
+    elements.add({
+      type: "link",
+      props: {
+        rel: "preload",
+        as: "image",
+        href: articleLcpImageUrl,
+        fetchpriority: "high",
+        "data-rh": "true",
+      },
+    });
+  }
+
   /**
    * 6b. Emit the real first hero banner into <head>.
    *
@@ -370,7 +395,7 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
   const bannerSet = bannerSlug ? getBannerForSlug(bannerSlug) : null;
   if (bannerSlug && bannerSet) {
     const firstSlide = bannerSet.slides[0];
-    if (firstSlide?.imageUrl && bannerSlug !== "home") {
+    if (firstSlide?.imageUrl) {
       elements.add({
         type: "link",
         props: {
