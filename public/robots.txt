@@ -5,6 +5,9 @@ Allow: /
 Allow: /webapi/public/assets/images/
 Allow: /webapi/public/assets/
 
+# Student photos must NOT be indexed (more specific than the Allow above)
+Disallow: /webapi/public/assets/images/student_images/
+
 # Private & API Endpoints
 Disallow: /webapi/
 Disallow: /admin

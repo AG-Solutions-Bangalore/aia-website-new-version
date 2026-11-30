@@ -75,6 +75,12 @@ RewriteRule . /index.html [L]
         SetEnvIfNoCase Query_String "(^|&)s=" NOINDEX_CRAWL
         SetEnvIfNoCase Query_String "search_term_string" NOINDEX_CRAWL
         SetEnvIfNoCase Request_URI "search_term_string" NOINDEX_CRAWL
+
+        # Public website images are crawlable/indexable by Googlebot.
+        # Student photos (student_images/) are deliberately NOT exempted here.
+        SetEnvIfNoCase Request_URI "^/webapi/public/assets/images/" !NOINDEX_CRAWL
+        SetEnvIfNoCase Request_URI "^/webapi/public/assets/images/student_images/" NOINDEX_CRAWL
+
         Header set X-Robots-Tag "noindex, nofollow" env=NOINDEX_CRAWL
     </IfModule>
 
