@@ -570,7 +570,7 @@ export default function HomeHero({ slug, bottombar = false }) {
                     decoding="async"
                     width={activeSlide.width || 1600}
                     height={activeSlide.height || 727}
-                    sizes={currentSlide === 0 ? undefined : "100vw"}
+                    sizes={activeSlide.sizes || "100vw"}
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       e.currentTarget.onerror = null;

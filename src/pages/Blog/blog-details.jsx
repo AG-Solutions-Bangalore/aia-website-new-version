@@ -382,9 +382,9 @@ const BlogDetails = () => {
                 </span>
               )}
 
-              <p className="text-3xl md:text-4xl font-bold text-[#0F3652] mb-4">
-                {blog.blog_heading}
-              </p>
+              <h1 className="text-3xl md:text-4xl font-bold text-[#0F3652] mb-4">
+                {blog.blog_heading || blog.blog_title || "AIA Blog"}
+              </h1>
 
               {blog.blog_short_description && (
                 <p className="text-lg text-[#0F3652] mb-6">
@@ -542,7 +542,7 @@ const BlogDetails = () => {
             {blogSections.length > 0 ? (
               <div className="space-y-12">
                 {blogSections.map((sub, index) => {
-                  const allowedTags = ["h1", "h2", "h3", "h4", "h5", "h6", "p"];
+                  const allowedTags = ["h2", "h3", "h4", "h5", "h6", "p"];
 
                   const tag = sub.blog_sub_heading_tag?.toLowerCase();
                   const HeadingTag = allowedTags.includes(tag) ? tag : "h2";

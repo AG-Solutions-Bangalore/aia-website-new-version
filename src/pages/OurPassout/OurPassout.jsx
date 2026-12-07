@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense } from "react";
 
 import DeferredPopUp from "@/components/common/deferred-popup";
+import LazySection from "@/components/common/lazy-section";
 import PassoutBanner from "@/components/passout/passout-banner";
 import PassoutResult from "@/components/passout/passout-result";
-import { isBrowser } from "@/lib/prerender";
 
 const PassoutSucess = lazy(
   () => import("@/components/passout/passout-success"),
@@ -24,137 +24,124 @@ const HomeAlumniWork = lazy(
 );
 
 const OurPassout = () => {
-  const refs = useRef({
-    directory: { current: null },
-    weekly: { current: null },
-    success: { current: null },
-    youtube: { current: null },
-    whatsapp: { current: null },
-    review: { current: null },
-    alumni: { current: null },
-  }).current;
-
-  // NOTE: `useEffect` (IntersectionObserver) never runs during Node SSG, so the
-  // initial state below is the final SSR output. Sections start visible at
-  // build time so crawlers receive page content; browsers re-gate on scroll.
-  const [visible, setVisible] = useState(() =>
-    isBrowser
-      ? {}
-      : {
-          directory: true,
-          weekly: true,
-          success: true,
-          youtube: true,
-          whatsapp: true,
-          review: true,
-          alumni: true,
-        },
-  );
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const key = entry.target.dataset.section;
-
-            setVisible((prev) => ({
-              ...prev,
-              [key]: true,
-            }));
-
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        rootMargin: "150px",
-        threshold: 0.1,
-      },
-    );
-
-    Object.keys(refs).forEach((key) => {
-      const ref = refs[key];
-
-      if (ref.current) {
-        ref.current.dataset.section = key;
-        observer.observe(ref.current);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [refs]);
-
   return (
     <div>
       {/* Initial Render */}
       <DeferredPopUp slug="Passed-Out" />
       <PassoutBanner />
-            <div ref={refs.weekly}>
-        {visible.weekly && (
-          <Suspense fallback={null}>
-            <WeeklyAchievers />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Weekly achievers">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Weekly Achievers</h2>
+            <p className="mt-3 text-[#0F3652]">See the latest professionals progressing through AIA certification.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <WeeklyAchievers />
+        </Suspense>
+      </LazySection>
       <PassoutResult />
 
+      <LazySection
+        minHeight="420px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Alumni directory">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Alumni Directory</h2>
+            <p className="mt-3 text-[#0F3652]">Explore the AIA alumni community.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <AlumniDirectory />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.directory}>
-        {visible.directory && (
-          <Suspense fallback={null}>
-            <AlumniDirectory />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="420px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Success stories">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Success Stories</h2>
+            <p className="mt-3 text-[#0F3652]">Read how AIA learners reached their certification goals.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <PassoutSucess />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.success}>
-        {visible.success && (
-          <Suspense fallback={null}>
-            <PassoutSucess />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Professional interviews">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Hear from Our Recently Qualified Professionals on YouTube</h2>
+            <p className="mt-3 text-[#0F3652]">Watch AIA-trained professionals share their success stories, exam strategies, and career insights.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <AllYoutube
+            title="Hear from Our Recently Qualified Professionals on YouTube"
+            description="Watch AIA-trained professionals share their success stories, exam strategies, and career insights in exclusive interviews with Puneet Sir on YouTube."
+          />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.youtube}>
-        {visible.youtube && (
-          <Suspense fallback={null}>
-            <AllYoutube
-              title="Hear from Our Recently Qualified Professionals on YouTube"
-              description="Watch AIA-trained professionals share their success stories, exam strategies, and career insights in exclusive interviews with Puneet Sir on YouTube."
-            />
-          </Suspense>
-        )}
-      </div>
-
-      <div ref={refs.whatsapp}>
-        {visible.whatsapp && (
-          <Suspense fallback={null}>
-            <WhatsappCarosal
-              title="Unfiltered Reflections from AIA-Trained Professionals"
-              description="Heartfelt messages shared by professionals after completing their journey with AIA.
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Professional reflections">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Unfiltered Reflections from AIA-Trained Professionals</h2>
+            <p className="mt-3 text-[#0F3652]">Read reflections shared by professionals after completing their journey with AIA.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <WhatsappCarosal
+            title="Unfiltered Reflections from AIA-Trained Professionals"
+            description="Heartfelt messages shared by professionals after completing their journey with AIA.
 Each message reflects a different experience. These reflections provide a genuine view of what preparation looks like in real situations, beyond structured testimonials"
-              course="all"
-            />
-          </Suspense>
-        )}
-      </div>
+            course="all"
+          />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.review}>
-        {visible.review && (
-          <Suspense fallback={null}>
-            <HomeReview />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="420px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Student reviews">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Student Reviews</h2>
+            <p className="mt-3 text-[#0F3652]">Read experiences from AIA students and professionals.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <HomeReview />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.alumni}>
-        {visible.alumni && (
-          <Suspense fallback={null}>
-            <HomeAlumniWork />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="AIA alumni network">
+            <h2 className="text-2xl font-bold text-[#0F3652]">AIA Alumni Network</h2>
+            <p className="mt-3 text-[#0F3652]">Connect with professionals who studied with AIA.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <HomeAlumniWork />
+        </Suspense>
+      </LazySection>
     </div>
   );
 };

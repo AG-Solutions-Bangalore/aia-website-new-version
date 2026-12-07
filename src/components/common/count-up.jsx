@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const CountUp = ({ end, duration = 2000, suffix = "" }) => {
-  // NOTE: effects never run during Node SSG — start at the final value so
-  // crawlers (and no-JS clients) see real stats instead of "0".
-  const [count, setCount] = useState(() =>
-    typeof window === "undefined" ? end : 0,
-  );
+  // Keep the first render identical in SSG and the browser. The counter can
+  // still animate when its viewport observer fires, but it must not change
+  // the server snapshot before hydration completes.
+  const [count, setCount] = useState(end);
   const [started, setStarted] = useState(false);
   const ref = useRef(null);
 
@@ -13,10 +12,11 @@ const CountUp = ({ end, duration = 2000, suffix = "" }) => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !started) {
+          setCount(0);
           setStarted(true);
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0.4 },
     );
 
     if (ref.current) observer.observe(ref.current);

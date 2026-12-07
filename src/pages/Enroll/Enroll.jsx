@@ -1,7 +1,7 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense } from "react";
 
 import EnrollHighlight from "@/components/enroll/enroll-highlight";
-import { isBrowser } from "@/lib/prerender";
+import LazySection from "@/components/common/lazy-section";
 
 const EnroolTopStudent = lazy(
   () => import("@/components/enroll/enrool-top-student"),
@@ -16,63 +16,6 @@ const HomeReview = lazy(() => import("@/components/home/home-review"));
 const EnrollFaq = lazy(() => import("@/components/enroll/enroll-faq"));
 
 const Enrool = () => {
-  const refs = useRef({
-    topStudent: { current: null },
-    alumni: { current: null },
-    youtube: { current: null },
-    review: { current: null },
-    faq: { current: null },
-  }).current;
-
-  // NOTE: `useEffect` (IntersectionObserver) never runs during Node SSG, so the
-  // initial state below is the final SSR output. Sections start visible at
-  // build time so crawlers receive page content; browsers re-gate on scroll.
-  const [visible, setVisible] = useState(() =>
-    isBrowser
-      ? {}
-      : {
-          topStudent: true,
-          alumni: true,
-          youtube: true,
-          review: true,
-          faq: true,
-        },
-  );
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const key = entry.target.dataset.section;
-
-            setVisible((prev) => ({
-              ...prev,
-              [key]: true,
-            }));
-
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        rootMargin: "150px",
-        threshold: 0.1,
-      },
-    );
-
-    Object.keys(refs).forEach((key) => {
-      const ref = refs[key];
-
-      if (ref.current) {
-        ref.current.dataset.section = key;
-        observer.observe(ref.current);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [refs]);
-
   return (
     <div>
       <div className="bg-[#0F3652] px-4 py-3">
@@ -84,45 +27,69 @@ const Enrool = () => {
       {/* Initial render */}
       <EnrollHighlight />
 
-      <div ref={refs.topStudent}>
-        {visible.topStudent && (
-          <Suspense fallback={null}>
-            <EnroolTopStudent />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Recent passout students">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Recent Passout Students</h2>
+            <p className="mt-3 text-[#0F3652]">Meet professionals who prepared for their certification with AIA.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <EnroolTopStudent />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.alumni}>
-        {visible.alumni && (
-          <Suspense fallback={null}>
-            <HomeAlumniWork />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="AIA alumni network">
+            <h2 className="text-2xl font-bold text-[#0F3652]">AIA Alumni Network</h2>
+            <p className="mt-3 text-[#0F3652]">Connect with professionals who studied with AIA.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <HomeAlumniWork />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.youtube}>
-        {visible.youtube && (
-          <Suspense fallback={null}>
-            <CourseYoutubeLecture courseSlug="enroll-now" />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="360px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Course video lectures">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Course video lectures</h2>
+            <p className="mt-3 text-[#0F3652]">Explore AIA course lessons and certification guidance.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <CourseYoutubeLecture courseSlug="enroll-now" />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.review}>
-        {visible.review && (
-          <Suspense fallback={null}>
-            <HomeReview />
-          </Suspense>
-        )}
-      </div>
+      <LazySection
+        minHeight="420px"
+        prerender={false}
+        staticFallback={
+          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Student reviews">
+            <h2 className="text-2xl font-bold text-[#0F3652]">Student Reviews</h2>
+            <p className="mt-3 text-[#0F3652]">Read experiences from AIA students and professionals.</p>
+          </section>
+        }
+      >
+        <Suspense fallback={null}>
+          <HomeReview />
+        </Suspense>
+      </LazySection>
 
-      <div ref={refs.faq}>
-        {visible.faq && (
-          <Suspense fallback={null}>
-            <EnrollFaq />
-          </Suspense>
-        )}
-      </div>
+      <Suspense fallback={null}>
+        <EnrollFaq />
+      </Suspense>
     </div>
   );
 };

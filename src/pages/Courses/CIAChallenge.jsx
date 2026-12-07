@@ -1,6 +1,7 @@
 import React, { lazy, Suspense } from "react";
 
 import LazySection from "@/components/common/lazy-section";
+import DeferredCopy from "@/components/common/deferred-copy";
 import { ssrLazy } from "@/lib/ssrLazy";
 import HomeHero from "@/components/home/home-hero";
 import CiaAbout from "@/components/courses/cia-challenge/cia-about";
@@ -76,7 +77,7 @@ const CIAChallenge = () => {
       <BannerLogos />
       <CiaAbout />
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="Meet our Latest CIA Challenge Achievers" description="Meet AIA-trained professionals who successfully earned their CIA Challenge credential through structured preparation." />}>
         <CourseTopStudent
           courseSlug="ciac"
           needPrefix="false"
@@ -89,7 +90,7 @@ const CIAChallenge = () => {
         <CiaCourseCurriculum />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="CIA Challenge Exam Results by AIA Professionals" description="Explore real CIA Challenge exam achievements from AIA professionals." />}>
         <CourseResult
           course="CIAC"
           queryKey="cia-challenge-certificates"
@@ -98,15 +99,15 @@ const CIAChallenge = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="The CIA Challenge certification journey" description="Follow a structured path to prepare for the CIA Challenge exam with AIA." />}>
         <CiaJourney />
       </LazySection>
 
-      <LazySection minHeight={450}>
+      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="Why choose AIA for CIA Challenge preparation?" description="Build practical internal audit knowledge with structured CIA Challenge preparation and expert guidance." />}>
         <CiaWhyAia />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="Unfiltered Reflections from AIA-Trained Professionals" description="Read reflections shared by professionals after completing their CIA Challenge journey with AIA." />}>
         <WhatsappCarosal
           title="Unfiltered Reflections from AIA-Trained Professionals"
           description="Heartfelt messages shared by professionals after completing their journey with AIA. Each message reflects a different experience. These reflections provide a genuine view of what preparation looks like in real situations, beyond structured testimonials"
@@ -114,19 +115,19 @@ const CIAChallenge = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={450}>
+      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="CIA Challenge course highlights" description="Explore the features and support included in AIA’s CIA Challenge course." />}>
         <CiaHighlight />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="CIA Challenge course locations" description="Find AIA CIA Challenge training and support locations." />}>
         <CourseMap courseCode="CIAC" />
       </LazySection>
 
-      <LazySection minHeight={450}>
+      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="CIA Challenge student reviews" description="Read experiences from AIA learners preparing for the CIA Challenge exam." />}>
         <CourseReview slugs={CIA_REVIEW_SLUGS} title="300+ Professional Experiences Shared" />
       </LazySection>
 
-      <LazySection minHeight={480}>
+      <LazySection minHeight={480} prerender={false} staticFallback={<DeferredCopy title="Hear from Our Recently Qualified Professionals on YouTube" description="Watch CIA Challenge professionals share exam strategies and career insights." />}>
         <CourseYoutube
           courseSlug="ciac"
           title="Hear from Our Recently Qualified Professionals on YouTube"
@@ -134,12 +135,12 @@ const CIAChallenge = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="CIA Challenge study resources" description="Access AIA study resources to support your CIA Challenge preparation." />}>
         <Pdf brochureTitle="Academy of Internal Audit – CIA Challenge Course Brochure" />
       </LazySection>
 
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="Master CIA Concepts with AIA’s Video Learning Series" description="Explore concise video sessions covering key CIA Challenge topics." />}>
         <CourseYoutubeLecture
           courseSlug="cia-challenge-curriculum"
           title="Master CIA Concepts with AIA’s Video Learning Series"
@@ -147,15 +148,15 @@ const CIAChallenge = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="Join AIA CIA Challenge LMS" description="Online training and certification course support for CIA Challenge learners." />}>
         <CiaCourseLms image="lms_CIAC.webp" />
       </LazySection>
 
-      <LazySection minHeight={450}>
+      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="AIA CIA Challenge course benefits" description="See how AIA supports learners preparing for the CIA Challenge exam." />}>
         <CiaUnique />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="Meet the Professionals Who Earned Their CIA Credential" description="Meet AIA achievers who advanced their careers by earning the CIA credential." />}>
         <CourseAchivers
           slug="ciac"
           title="Meet the Professionals Who Earned Their CIA Credential"
@@ -163,14 +164,14 @@ const CIAChallenge = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="Expert articles, exam tips, and real-world insights for CIA Challenge aspirants." />}>
         <CourseBlog
           course="CIAC"
           title="Expert articles, exam tips, and real-world insights for CIA Challenge aspirants."
         />
       </LazySection>
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="The Right Certification Starts With The Right Choice" description="Find the certification that aligns with your background and career stage." />}>
         <CamsConnection
           title="The Right Certification Starts With The Right Choice"
           description="Find the certification that aligns with your background and career stage"
@@ -184,11 +185,11 @@ const CIAChallenge = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={300}>
+      <LazySection minHeight={300} prerender={false} staticFallback={<DeferredCopy title="AIA Alumni Network" description="Connect with professionals who studied with AIA." />}>
         <HomeAlumniWork />
       </LazySection>
 
-      <LazySection minHeight={450}>
+      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="Talk to us about CIA Challenge preparation" description="Ask AIA about CIA Challenge training, enrolment, and course support." />}>
         <CourseEnquiryForm course="CIA Challenge" />
       </LazySection>
 
