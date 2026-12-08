@@ -23,4 +23,5 @@ Disallow: /*%7Bsearch_term_string%7D*
 Disallow: /*{search_term_string}*
 
 # Sitemap Reference
-Sitemap: https://aia.in.net/sitemap_index.xml
+# The Laravel/CRM backend owns this file. The frontend must not generate or proxy it.
+Sitemap: https://aia.in.net/sitemap.xml

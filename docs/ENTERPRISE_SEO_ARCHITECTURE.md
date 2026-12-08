@@ -39,7 +39,7 @@ In a traditional React Single Page Application (SPA), all routing, rendering, an
 4. **React Query SSR Pre-Hydration:** Integrated `@tanstack/react-query` in dynamic pages ([src/pages/Blog/blog-details.jsx](file:///d:/JOB_PROJECTS/igli/src/pages/Blog/blog-details.jsx) and [src/components/passout/passout-stories-slug.jsx](file:///d:/JOB_PROJECTS/igli/src/components/passout/passout-stories-slug.jsx)). Seeded the cache during SSR, producing full 160KB+ HTML files with complete article content.
 5. **Type-Safe Schema.org Knowledge Graph:** Centralized in [src/config/seoEngine.ts](file:///d:/JOB_PROJECTS/igli/src/config/seoEngine.ts) and [src/config/schemaExamples.ts](file:///d:/JOB_PROJECTS/igli/src/config/schemaExamples.ts). Merges all page entities into a single `@graph` inside `<script id="schema-jsonld">`.
 6. **Runtime Single-Script Deduplication:** [src/components/SEOPageLayout.tsx](file:///d:/JOB_PROJECTS/igli/src/components/SEOPageLayout.tsx) ensures only one JSON-LD script exists in `document.head`, actively purging any stray or duplicate tags during client-side route transitions.
-7. **Automated Sitemap & Robots.txt:** [scripts/generateSitemap.ts](file:///d:/JOB_PROJECTS/igli/scripts/generateSitemap.ts) traverses `dist/`, indexes all 190 static HTML pages, assigns search engine priorities (`1.0` Home, `0.9` Courses, `0.8` Blogs, `0.7` Stories, `0.3` Legal), and synchronizes output to both `dist/` and `public/`.
+7. **Backend Sitemap & Robots.txt:** Laravel/CRM owns sitemap generation and publishes the canonical XML at `https://aia.in.net/sitemap.xml`. The frontend build does not generate or fetch sitemap XML.
 8. **Automated CI Validation:** [scripts/validateSchemas.ts](file:///d:/JOB_PROJECTS/igli/scripts/validateSchemas.ts) audits all 190 pre-rendered HTML files, ensuring 100% valid JSON-LD and zero syntax errors.
 
 ---
@@ -54,7 +54,6 @@ igli/
 │   └── ENTERPRISE_SEO_ARCHITECTURE.md        # Comprehensive Master Documentation (this file)
 │
 ├── scripts/
-│   ├── generateSitemap.ts                    # Automated XML sitemap & robots.txt generator
 │   └── validateSchemas.ts                    # Post-build CI quality gate verifying all HTML schemas
 │
 ├── src/
@@ -83,8 +82,7 @@ igli/
 │
 ├── public/
 │   ├── .htaccess                             # Apache static routing rules & canonical headers
-│   ├── robots.txt                            # Search engine crawler directives & sitemap reference
-│   └── sitemap.xml                           # Google-indexed XML sitemap (kept in sync with dist/)
+│   └── robots.txt                            # Search engine crawler directives & backend sitemap reference
 │
 └── vite.config.ts                            # Vite config with SSG prerender plugin & unref scheduler patch
 ```
@@ -103,7 +101,6 @@ igli/
 | [`src/prerender.tsx`](file:///d:/JOB_PROJECTS/igli/src/prerender.tsx)                                                             | TypeScript / React | Server-side SSG worker using Web Standard `renderToReadableStream`, React Query pre-hydration, and head sanitization.                      | `react-dom/server`, `react-router`, `react-helmet-async`, `@tanstack/react-query` |
 | [`src/pages/Blog/blog-details.jsx`](file:///d:/JOB_PROJECTS/igli/src/pages/Blog/blog-details.jsx)                                 | JavaScript / React | Dynamic blog post component utilizing `useQuery`, SSR markup emission, and client-side meta/DOM synchronization.                           | `@tanstack/react-query`, `axios`, `react-helmet-async`                            |
 | [`src/components/passout/passout-stories-slug.jsx`](file:///d:/JOB_PROJECTS/igli/src/components/passout/passout-stories-slug.jsx) | JavaScript / React | Dynamic student passout story component utilizing `useQuery` for immediate SSR markup emission.                                            | `@tanstack/react-query`, `axios`                                                  |
-| [`scripts/generateSitemap.ts`](file:///d:/JOB_PROJECTS/igli/scripts/generateSitemap.ts)                                           | TypeScript / Bun   | Recursively discovers all 191 pre-rendered HTML files in `dist/` and writes RFC-compliant `sitemap.xml` & `robots.txt`.                    | `node:fs`, `node:path`, `../src/config/site`                                      |
 | [`scripts/validateSchemas.ts`](file:///d:/JOB_PROJECTS/igli/scripts/validateSchemas.ts)                                           | TypeScript / Bun   | CI quality gate parsing all pre-rendered HTML files with `node-html-parser` to ensure 0 duplicates and valid `@graph`.                     | `node-html-parser`, `node:fs`, `node:path`                                        |
 | [`vite.config.ts`](file:///d:/JOB_PROJECTS/igli/vite.config.ts)                                                                   | TypeScript         | Configures `vitePrerenderPlugin`, React compiler, code splitting chunks, and the Node event loop unref patch.                              | `vite`, `vite-prerender-plugin`, `@vitejs/plugin-react`                           |
 
@@ -120,7 +117,7 @@ sequenceDiagram
     participant Prerender as prerender.tsx
     participant DOM as renderToReadableStream
     participant Output as dist/<route>/index.html
-    participant Sitemap as generateSitemap.ts
+    participant Backend as Laravel sitemap service
     participant Validator as validateSchemas.ts
 
     Build->>Loader: loadDynamicData()
@@ -138,9 +135,7 @@ sequenceDiagram
         Build->>Output: Write dist/<route>/index.html
     end
 
-    Build->>Sitemap: bun scripts/generateSitemap.ts
-    Sitemap->>Output: Read all 190 index.html files
-    Sitemap-->>Output: Write dist/sitemap.xml & dist/robots.txt
+    Backend-->>Build: Sitemap is independent of frontend build
 
     Build->>Validator: bun scripts/validateSchemas.ts
     Validator->>Output: Verify single JSON-LD and valid @graph per page
@@ -191,12 +186,13 @@ When an end user loads the pre-rendered page in their browser:
 3. When the user navigates between pages client-side, [src/components/SEOPageLayout.tsx](file:///d:/JOB_PROJECTS/igli/src/components/SEOPageLayout.tsx) updates `<Helmet>` for meta tags and updates the `textContent` of `#schema-jsonld`.
 4. A safety cleanup query deletes any duplicate or extraneous `application/ld+json` script tags from `document.head`.
 
-#### Stage 6: Sitemap Generation & Schema Verification
+#### Stage 6: Backend Sitemap & Schema Verification
 
-Immediately after Vite completes:
+The frontend build does not generate sitemap files:
 
-1. [scripts/generateSitemap.ts](file:///d:/JOB_PROJECTS/igli/scripts/generateSitemap.ts) scans `dist/`, finds all 190 pre-rendered `index.html` files, assigns category-specific priorities, and writes `sitemap.xml` and `robots.txt`.
-2. [scripts/validateSchemas.ts](file:///d:/JOB_PROJECTS/igli/scripts/validateSchemas.ts) audits all 190 HTML files to ensure every page contains exactly one valid `@graph` schema.
+1. Laravel reads active CRM pages and published blogs, generates valid XML, and publishes/synchronizes `https://aia.in.net/sitemap.xml`.
+2. Apache passes backend-owned sitemap and robots files without the React SPA fallback.
+3. [scripts/validateSchemas.ts](file:///d:/JOB_PROJECTS/igli/scripts/validateSchemas.ts) audits all pre-rendered HTML files to ensure every page contains exactly one valid `@graph` schema.
 
 ---
 
@@ -447,7 +443,7 @@ Every pre-rendered page has been tested against Google's Rich Results criteria a
      }
    />;
    ```
-3. **Run `bun run build`:** The route is automatically crawled, pre-rendered to `dist/new-page/index.html`, and added to `sitemap.xml`.
+3. **Run `bun run build`:** The route is automatically crawled and pre-rendered to `dist/new-page/index.html`. Laravel sitemap publishing is handled separately.
 
 ### Adding a Dynamic Blog or Student Story:
 
@@ -456,7 +452,7 @@ No code changes are required! Simply publish the post in the backend database. O
 1. `loadDynamicData()` automatically fetches the new slug.
 2. `prerender.tsx` pre-populates React Query and builds the HTML file.
 3. `seoEngine.ts` dynamically synthesizes the title, canonical URL, `BlogPosting`, and `FAQPage` schemas.
-4. `generateSitemap.ts` includes the new URL in `sitemap.xml`.
+4. Laravel's sitemap service includes the new published URL after CRM synchronization.
 
 ---
 
@@ -466,7 +462,7 @@ No code changes are required! Simply publish the post in the backend database. O
 # 1. Typecheck the entire codebase (zero TypeScript errors)
 bun x tsc --noEmit
 
-# 2. Build for production (compiles assets, runs SSG prerendering, generates sitemap & robots.txt)
+# 2. Build for production (compiles assets and runs SSG prerendering)
 bun run build
 
 # 3. Audit all 191 pre-rendered HTML files for valid Schema.org graphs
@@ -482,14 +478,11 @@ bun run preview
 
 To maintain 100% index parity with existing Google Search Console records and eliminate canonical mismatch flags:
 
-1. **Course Pages Only (`COURSE_ROUTES` Set):**
-   - `/cfe-curriculum`, `/cia-curriculum`, `/cia-challenge-curriculum`, `/cams`, `/cisa` are indexed **WITHOUT** a trailing slash (e.g., `https://aia.in.net/cfe-curriculum`).
-   - Apache `.htaccess` redirects incoming requests with trailing slash (`/cams/`) to without slash (`/cams`) using a permanent 301.
-   - `TrailingSlashEnforcer` in [AppRoutes.tsx](file:///d:/JOB_PROJECTS/igli/src/routes/AppRoutes.tsx) enforces non-trailing slash in the client SPA.
-2. **All Other Routes (Blogs, Free Resources, Static Pages):**
-   - Indexed **WITH** a trailing slash (e.g., `https://aia.in.net/blogs/`, `https://aia.in.net/blogs/cams-exam-tips/`, `https://aia.in.net/cfe-free-resources/`, `https://aia.in.net/about-aia/`).
-   - Apache `.htaccess` rewrites non-slash folder requests to trailing slash (301).
-   - `TrailingSlashEnforcer` normalizes client navigation to trailing slash.
+1. **All non-root routes:**
+   - Indexed **WITHOUT** a trailing slash (e.g., `https://aia.in.net/blogs`, `https://aia.in.net/blogs/cams-exam-tips`, `https://aia.in.net/cfe-free-resources`, `https://aia.in.net/about-aia`).
+   - Apache `.htaccess` and `TrailingSlashEnforcer` normalize non-root routes to the no-slash form.
+2. **Home route:**
+   - The root URL alone uses `https://aia.in.net/`.
 3. **Dynamic Client-Side Metadata Synchronization:**
    - In [blog-details.jsx](file:///d:/JOB_PROJECTS/igli/src/pages/Blog/blog-details.jsx), an effect synchronizes `meta[name="description"]`, `og:description`, `twitter:description`, and `document.title` directly to the live article's `blog_meta_description` / `blog_short_description` as soon as the TanStack Query resolves, ensuring developer mode (`localhost:5173`) and SPA transitions reflect the exact database description.
 
@@ -497,10 +490,10 @@ To maintain 100% index parity with existing Google Search Console records and el
 
 - [x] **0 TypeScript compilation errors** (`bun x tsc --noEmit`).
 - [x] **191 static HTML files generated** in `dist/`.
-- [x] **Course URLs omit trailing slash; all other URLs retain trailing slash** across sitemap, canonicals, and router.
+- [x] **Root-only trailing slash policy** is applied across sitemap, canonicals, Apache rewrites, and router.
 - [x] **Dynamic blog articles contain full HTML content** (~160KB per file, no empty skeletons).
 - [x] **Single `<script id="schema-jsonld">` per page** with unified `@graph`.
 - [x] **191/191 pages pass Google Rich Results & Graph validation** (`bun run test:schema`).
-- [x] **`sitemap.xml` automatically generated** with 191 URLs and priority metadata.
-- [x] **`robots.txt` referencing production sitemap** at `https://aia.in.net/sitemap_index.xml`.
+- [x] **Sitemap ownership** is delegated to Laravel/CRM and is independent of the frontend build.
+- [x] **`robots.txt` references** `https://aia.in.net/sitemap.xml`.
 - [x] **Zero automated git commits/pushes performed** (developer retains full manual git control).

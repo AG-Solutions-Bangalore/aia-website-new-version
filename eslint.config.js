@@ -24,7 +24,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["*.config.js", "generate-sitemap.js"],
+    files: ["*.config.js"],
     languageOptions: {
       globals: {
         ...globals.node,
