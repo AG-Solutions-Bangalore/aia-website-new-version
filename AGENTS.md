@@ -12,3 +12,10 @@
   - The root home page (`/`) is the ONLY route with a trailing slash.
   - All internal links, sitemaps, canonical tags, server rewrites, and client routers must strictly adhere to this standard.
 
+## Sitemap Ownership (Permanent Architecture)
+- The Laravel/CRM backend is the sole owner of sitemap data and generation.
+- The frontend must not fetch `getSitemap` to generate, serve, or refresh XML. Do not add sitemap generation to React, Vite middleware, Vite build hooks, Bun scripts, or frontend PHP files.
+- The canonical public sitemap is `https://aia.in.net/sitemap.xml`. `robots.txt` must reference that URL.
+- Apache must pass backend-owned `sitemap.xml`, optional `sitemap_index.xml`, and `robots.txt` through without the SPA fallback or cross-sitemap redirects. Only canonicalize a file URL with a trailing slash to its no-slash form.
+- Any CRM-to-frontend sitemap synchronization belongs to the Laravel/cPanel deployment integration (for example, a signed server-to-server sync), not this React repository.
+- If frontend code is changed, preserve sitemap pass-through rules and never reintroduce a client-side sitemap dependency.

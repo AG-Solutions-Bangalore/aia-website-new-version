@@ -7,8 +7,8 @@
  * Inconsistent canonical URLs (e.g., mixing `http`/`https`, with/without trailing slashes, or using
  * temporary development URLs) cause duplicate content penalties, split domain authority, and
  * invalid Google Rich Results. Centralizing branding and canonical URL formatting here ensures
- * every component, pre-renderer, sitemap script, and schema entity derives URLs from a single
- * deterministic function.
+ * every component, pre-renderer, and schema entity derives URLs from a single deterministic
+ * function. Sitemap XML is owned by the Laravel/CRM backend.
  *
  * @what
  * - `SITE_NAME`: Canonical brand title ('Academy of Internal Audit').

@@ -4,6 +4,8 @@
 > **Architecture:** React 19 + Vite 8 + SSG Pre-rendering + Centralized Schema.org `@graph`  
 > **Purpose:** Comprehensive visual and technical workflow guide mapping the entire SEO lifecycle from build time to client runtime.
 
+> **Sitemap ownership:** Sitemap XML is generated and published by the Laravel/CRM backend. The frontend build does not fetch CRM sitemap data and does not generate or serve sitemap XML. `https://aia.in.net/sitemap.xml` is the canonical public sitemap.
+
 ---
 
 ## 1. High-Level System Architecture Diagram
@@ -28,9 +30,8 @@ graph TD
     end
 
     subgraph PostBuild["2. Post-Build Automation & Quality Gates"]
-        M --> N[scripts/generateSitemap.ts]
-        N --> O[Generate dist/sitemap.xml & robots.txt]
-        N --> P[Sync to public/sitemap.xml & robots.txt]
+        M --> N[Frontend build complete]
+        N --> O[No frontend sitemap generation]
 
         M --> Q[scripts/validateSchemas.ts]
         Q -->|Audit 190 HTML files| R{All Valid @graph?}
@@ -55,7 +56,7 @@ graph TD
 
 ### Phase 1: Build-Time Ingestion & Asynchronous Pre-rendering
 
-1. **Trigger:** Developer or CI runs `bun run build` (which executes `vite build && bun scripts/generateSitemap.ts`).
+1. **Trigger:** Developer or CI runs `bun run build` for the frontend only. Sitemap generation is not part of this build.
 2. **API Data Ingestion:**
    - `src/config/dynamicData.ts` executes `loadDynamicData()`.
    - Queries `/api/getAllBlogs`, `/api/getStudentsStory`, and `/api/getAllTestimonials` in parallel.
@@ -77,17 +78,13 @@ graph TD
 
 ---
 
-### Phase 2: Post-Build CI Automation & SEO Delivery
+### Phase 2: Backend Sitemap Delivery & SEO Quality Gates
 
-1. **Sitemap Generation (`scripts/generateSitemap.ts`):**
-   - Automatically scans `dist/` for all generated `index.html` files.
-   - Calculates route priorities:
-     - `1.0` (daily): Home (`/`)
-     - `0.9` (weekly): Core Course pages (`/cfe-curriculum`, `/cia-curriculum`, `/cams`, `/cisa`, `/enroll-now`)
-     - `0.8` (weekly): Dynamic Blog articles (`/blogs/*`)
-     - `0.7` (monthly): Student success stories (`/passout-stories/*`)
-     - `0.3` (monthly): Legal policies & terms
-   - Writes compliant `sitemap.xml` and `robots.txt` referencing `https://aia.in.net/sitemap_index.xml`.
+1. **Sitemap generation:**
+   - Laravel reads active CRM pages and published blogs from its source of truth.
+   - Laravel generates and validates the canonical `https://aia.in.net/sitemap.xml`.
+   - CRM publish/update actions can synchronize the generated XML to the website document root through the backend/cPanel integration.
+   - Apache passes the backend-owned sitemap through without the React SPA fallback.
 2. **Schema Verification Quality Gate (`scripts/validateSchemas.ts`):**
    - Parses all 190 HTML files using `node-html-parser`.
    - Asserts that **exactly ONE** JSON-LD script exists per HTML file.
@@ -110,10 +107,10 @@ graph TD
    - An isolated `useEffect` synchronizes the new route's composite `@graph` directly into `document.getElementById('schema-jsonld')`.
    - A cleanup loop actively removes any stray `<script type="application/ld+json">` tags, guaranteeing 0 duplicate schemas in the browser DOM.
 4. **Canonical URL Consistency ("Self-Canonical" Status):**
-   - **Course Pages Only (`COURSE_ROUTES`):** `/cfe-curriculum`, `/cia-curriculum`, `/cia-challenge-curriculum`, `/cams`, `/cisa` are indexed and canonicalized **WITHOUT** a trailing slash (e.g. `https://aia.in.net/cfe-curriculum`).
-   - **All Other Routes:** Blogs (`/blogs/`, `/blogs/:slug/`), Free Resources (`/cfe-free-resources/`), About, Contact, Alumni, etc. are indexed and canonicalized **WITH** a trailing slash (e.g. `https://aia.in.net/blogs/`).
-   - Both Apache `.htaccess` (301 redirect) and `AppRoutes.tsx` (`TrailingSlashEnforcer`) enforce this exact differentiation.
-   - Internal links, navigation menus, and `generateSitemap.ts` match `getCanonicalUrl()` character-for-character, achieving **"Self-Canonical ✅"** status in Googlebot and SEO audit extensions (preventing "Canonicalised" red warnings).
+   - **All non-root routes** are indexed and canonicalized **WITHOUT** a trailing slash (e.g. `https://aia.in.net/blogs` and `https://aia.in.net/blogs/example`).
+   - The home page alone uses `https://aia.in.net/`.
+   - Apache `.htaccess` and `AppRoutes.tsx` enforce this permanent policy.
+   - Internal links, navigation menus, canonical tags, and backend sitemap URLs follow the same canonical URL policy, achieving **"Self-Canonical ✅"** status in Googlebot and SEO audit extensions (preventing "Canonicalised" red warnings).
 5. **Dynamic Article Metadata Synchronization:**
    - In addition to SSR pre-rendering, `blog-details.jsx` synchronizes `document.querySelector('meta[name="description"]')`, `og:description`, `twitter:description`, and `document.title` on the client as soon as live article data resolves from the API, ensuring developer mode and client SPA transitions reflect exact article metadata.
 
@@ -123,7 +120,7 @@ graph TD
 
 ```
 [src/config/site.ts]
-   │  Provides: SITE_ORIGIN, brand constants, COURSE_ROUTES set, getCanonicalUrl() (Selective Trailing Slash)
+   │  Provides: SITE_ORIGIN, brand constants, COURSE_ROUTES set, getCanonicalUrl() (root-only trailing slash)
    ▼
 [src/config/schemaExamples.ts]
    │  Provides: Strict schema-dts typed factories (Product, Course, BlogPosting, Review, FAQPage, Breadcrumbs)

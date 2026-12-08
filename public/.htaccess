@@ -15,6 +15,8 @@ Options -Indexes -MultiViews
     AddType image/webp .webp
     AddType image/avif .avif
     AddType application/manifest+json .webmanifest
+    AddType application/xml .xml
+    AddType text/plain .txt
     RemoveType .gz
     AddEncoding gzip .gz
 </IfModule>
@@ -27,35 +29,41 @@ Options -Indexes -MultiViews
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# 0. Canonical Sitemap Alias
-RewriteRule ^sitemap\.xml/?$ https://aia.in.net/sitemap_index.xml [R=301,L,NC]
-
 # 1. Canonical HTTPS & Non-WWW (Single 301 Redirect)
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.aia\.in\.net$ [NC]
 RewriteRule ^ https://aia.in.net%{REQUEST_URI} [R=301,L]
 
-# 2. Universal Trailing Slash Stripping (Strict NO Trailing Slash Policy)
+# 2. Canonicalize backend-owned SEO files without sending them through the SPA.
+# Laravel publishes sitemap.xml; Apache must never redirect it to another sitemap
+# type or replace it with index.html. Keep sitemap_index.xml as a valid legacy
+# endpoint if the backend still publishes it.
+RewriteRule ^(sitemap(?:_index)?\.xml)/$ /$1 [R=301,L,NC]
+RewriteRule ^(sitemap(?:_index)?\.xml)$ - [L,NC]
+RewriteRule ^robots\.txt/$ /robots.txt [R=301,L,NC]
+RewriteRule ^robots\.txt$ - [L,NC]
+
+# 3. Universal Trailing Slash Stripping (Strict NO Trailing Slash Policy)
 # Strips trailing slash from any URL (except root '/' and backend API calls)
 RewriteCond %{REQUEST_URI} !^/webapi/ [NC]
 RewriteCond %{REQUEST_URI} !^/api/ [NC]
 RewriteCond %{REQUEST_URI} ^/(.+)/+$
 RewriteRule ^(.+)/+$ /$1 [R=301,L]
 
-# 3. Legacy 301 Redirects to Canonical Non-Slash URLs
+# 4. Legacy 301 Redirects to Canonical Non-Slash URLs
 RewriteRule ^about-us/?$ /about-aia [R=301,L,NC]
 RewriteRule ^contact-us/?$ /contact [R=301,L,NC]
 RewriteRule ^corporate-training/cams/?$ /cams [R=301,L,NC]
 RewriteRule ^(our-passouts|passed-out)(/.*)?$ /alumni-network [R=301,L,NC]
 
-# 4. Serve Pre-compressed Gzip Assets (when supported)
+# 5. Serve Pre-compressed Gzip Assets (when supported)
 RewriteCond %{HTTP:Accept-Encoding} gzip
 RewriteCond %{REQUEST_URI} !\.gz$ [NC]
 RewriteCond %{REQUEST_FILENAME}\.gz -s
 RewriteRule ^(.+)$ $1.gz [L]
 
-# 5. Serve SSG Pre-rendered Static HTML or SPA Fallback
+# 6. Serve SSG Pre-rendered Static HTML or SPA Fallback
 RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f [OR]
 RewriteCond %{REQUEST_FILENAME}/index.html -f
 RewriteRule ^(.+?)/?$ /$1/index.html [L]
@@ -110,7 +118,7 @@ RewriteRule . /index.html [L]
 
     # Service worker + Workbox runtime must always revalidate after a deploy.
     <FilesMatch "^(sw\.js|workbox-.*\.js)(\.gz)?$">
-        Header set Cache-Control "public, no-cache, max-age=0, must-revalidate"
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
     </FilesMatch>
 
     # Public images are NOT content-hashed (e.g. /images/hero/*.webp),
@@ -122,15 +130,27 @@ RewriteRule . /index.html [L]
     # HTML/manifest: browsers revalidate, edge/CDN (Cloudflare/nginx/Varnish)
     # may cache for 10 minutes to cut TTFB. X-Accel-Expires is intentionally removed.
     <FilesMatch "\.(html|webmanifest)(\.gz)?$">
-        Header set Cache-Control "public, max-age=0, s-maxage=600, stale-while-revalidate=86400"
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
         Header unset Pragma
         Header unset Expires
         Header unset X-Accel-Expires
     </FilesMatch>
 
-    # API JSON / sitemap XML must NOT be edge-cached.
-    <FilesMatch "\.(json|xml)(\.gz)?$">
-        Header set Cache-Control "public, no-cache, max-age=0, must-revalidate"
+    # API JSON and non-sitemap XML must not be edge-cached.
+    <FilesMatch "^(?!sitemap(?:_index)?\.xml$).*\.(json|xml)(\.gz)?$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    </FilesMatch>
+
+    # Laravel owns the sitemap content. Short public caching reduces repeated
+    # backend work while allowing CRM-triggered updates to become visible quickly.
+    <FilesMatch "^sitemap(?:_index)?\.xml$">
+        Header always set Content-Type "application/xml; charset=utf-8"
+        Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    </FilesMatch>
+
+    <FilesMatch "^robots\.txt$">
+        Header always set Content-Type "text/plain; charset=utf-8"
+        Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
     </FilesMatch>
 
     # Precompressed responses still need to vary by Accept-Encoding.
