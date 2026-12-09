@@ -145,7 +145,7 @@ export default function CourseEnquiryPopup({
         userMobile: formData.phone.trim(),
         userMessage: formData.message.trim(),
         userCourse: course,
-        userType: `${course} Enquiry Popup`,
+        userType: `${course}`,
         utm_source,
         utm_medium,
         utm_campaign,
