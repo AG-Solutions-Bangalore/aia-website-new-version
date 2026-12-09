@@ -71,7 +71,7 @@ const CIAChallenge = () => {
     <div>
       {/* Initial load */}
       <Suspense fallback={null}>
-        <CourseEnquiryPopup course="CIA Challenge" />
+        <CourseEnquiryPopup course="CIAC" />
       </Suspense>
       <HomeHero slug="cia-challenge-curriculum" />
       <BannerLogos />
