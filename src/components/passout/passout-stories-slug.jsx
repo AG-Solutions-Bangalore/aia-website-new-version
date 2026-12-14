@@ -258,7 +258,7 @@ const PassoutStoriesSlug = () => {
                         <p className="text-xs sm:text-sm text-[#0F3652] break-words">
                           {country?.country_name || "Not specified"}
                           {country?.country_city &&
-                          country.country_city !== country.country_name
+                            country.country_city !== country.country_name
                             ? `, ${country.country_city}`
                             : ""}
                         </p>
@@ -304,10 +304,7 @@ const PassoutStoriesSlug = () => {
 
               {/* Right Content */}
               <div className="lg:w-3/4">
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#0F3652] mb-6 sm:mb-8">
-                  {student_name}
-                  {student_course ? `: ${student_course} Success Story` : " Success Story"}
-                </h1>
+
 
                 <div className="mb-8 sm:mb-10 lg:mb-12">
                   <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#0F3652] mb-4 sm:mb-5 lg:mb-6">
