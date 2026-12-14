@@ -145,12 +145,12 @@ RewriteRule . /index.html [L]
     # backend work while allowing CRM-triggered updates to become visible quickly.
     <FilesMatch "^sitemap(?:_index)?\.xml$">
         Header always set Content-Type "application/xml; charset=utf-8"
-        Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header always set Cache-Control "public, max-age=0, must-revalidate"
     </FilesMatch>
 
     <FilesMatch "^robots\.txt$">
         Header always set Content-Type "text/plain; charset=utf-8"
-        Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header always set Cache-Control "public, max-age=0, must-revalidate"
     </FilesMatch>
 
     # Precompressed responses still need to vary by Accept-Encoding.
