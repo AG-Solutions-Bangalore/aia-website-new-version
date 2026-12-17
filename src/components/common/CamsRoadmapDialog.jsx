@@ -183,11 +183,11 @@ export default function CamsRoadmapDialog({
         className="
           fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
           w-[calc(100%-2rem)] sm:w-full sm:max-w-md
-          max-h-[95dvh]
+          max-h-[92dvh]
           flex flex-col
           rounded-xl
           p-0
-          z-9999
+          z-[10001]
           overflow-hidden
           bg-white
           shadow-2xl
@@ -196,19 +196,19 @@ export default function CamsRoadmapDialog({
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {/* Header */}
-        <div className="relative shrink-0 px-5 pt-5 pb-3 sm:px-6 sm:pt-5 sm:pb-3 border-b border-slate-100">
+        <div className="relative shrink-0 px-5 pt-4 pb-2.5 sm:px-6 border-b border-slate-100">
           <DialogClose asChild>
             <button
               type="button"
               aria-label="Close dialog"
-              className="absolute right-3.5 top-3.5 rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#F3831C] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3652]"
+              className="absolute right-3.5 top-3.5 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-[#F3831C] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3652]"
             >
               <X size={18} />
             </button>
           </DialogClose>
 
           <DialogHeader>
-            <DialogTitle className="text-lg sm:text-xl font-bold text-[#0F3652] text-center pr-4 leading-tight">
+            <DialogTitle className="text-lg sm:text-xl font-bold text-[#0F3652] text-center pr-6 leading-tight">
               {modalTitle}
             </DialogTitle>
             <DialogDescription className="text-center text-xs text-slate-600 mt-1">
@@ -219,10 +219,10 @@ export default function CamsRoadmapDialog({
 
         {/* Scrollable Body - Scrollbar hidden */}
         <div
-          className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6 sm:py-5 no-scrollbar"
+          className="flex-1 overflow-y-auto overscroll-contain px-5 py-3.5 sm:px-6 sm:py-4 no-scrollbar"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-3.5" noValidate>
+          <form onSubmit={handleSubmit} className="space-y-2.5" noValidate>
             {/* Name Field */}
             <div>
               <Label htmlFor="cams-roadmap-name" className="text-[#0F3652] font-semibold text-xs sm:text-sm">

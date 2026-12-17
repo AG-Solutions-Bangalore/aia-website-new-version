@@ -23,7 +23,7 @@ function getMagazineDownloadCourse(issue) {
     return "AIA Times Magazine Vol 3";
   }
   if (issue?.id === "june-2026") {
-    return MAGAZINE_COURSE;
+    return `${MAGAZINE_COURSE} Vol 1`;
   }
   return `${MAGAZINE_COURSE} Vol 2`;
 }

@@ -173,9 +173,8 @@ const HomeContact = () => {
   };
 
   return (
-    <div className="space-y-2 md:mb-8">
-      <div className="w-full bg-[#0F3652]/10">
-        <div className="max-w-340 mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-8">
+    <section className="w-full bg-[#0F3652]/10">
+      <div className="max-w-340 mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
             {/* ── Left column ── */}
             <div className="space-y-4">
@@ -194,7 +193,7 @@ const HomeContact = () => {
                   your career goals.
                 </p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 col-span-1 lg:col-span-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
                 {[
                   {
                     stat: "99.6%",
@@ -225,8 +224,9 @@ const HomeContact = () => {
             </div>
 
             {/* ── Right column — form ── */}
-            <div>
-              <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="min-w-0">
+              <form onSubmit={handleSubmit}>
+                <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <label htmlFor="home-contact-name" className="sr-only">
                     Name
@@ -287,7 +287,7 @@ const HomeContact = () => {
                     className="w-full px-4 py-3 border border-[#0F3652] rounded focus:outline-none focus:ring-2 focus:ring-[#F3831C] text-sm resize-none"
                     disabled={isSubmitting}
                   />
-                  <div>
+                  <div className="min-w-0">
                     <label htmlFor="home-user-course" className="sr-only">
                       Service interested in
                     </label>
@@ -296,7 +296,7 @@ const HomeContact = () => {
                       name="userCourse"
                       value={formData.userCourse}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-[#0F3652] rounded focus:outline-none focus:ring-2 focus:ring-[#F3831C] text-sm"
+                      className="w-full min-w-0 px-4 py-3 border border-[#0F3652] rounded focus:outline-none focus:ring-2 focus:ring-[#F3831C] text-sm"
                     >
                       <option value="">Service Interested In *</option>
                       <option value="Certified Fraud Examiner">
@@ -316,7 +316,7 @@ const HomeContact = () => {
                       </option>
                     </select>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <label htmlFor="home-referred-from" className="sr-only">
                       How you know about AIA
                     </label>
@@ -325,7 +325,7 @@ const HomeContact = () => {
                       name="referred_from"
                       value={formData.referred_from}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-[#0F3652] rounded focus:outline-none focus:ring-2 focus:ring-[#F3831C] text-sm"
+                      className="w-full min-w-0 px-4 py-3 border border-[#0F3652] rounded focus:outline-none focus:ring-2 focus:ring-[#F3831C] text-sm"
                     >
                       <option value="">How You Know About AIA?</option>
                       {referral.map((item, index) => (
@@ -344,7 +344,7 @@ const HomeContact = () => {
                   This keeps the row height constant → zero layout shift.
                 ── */}
                 <div className="flex flex-col sm:flex-row justify-between gap-4">
-                  <div className="relative grow">
+                  <div className="relative grow min-w-0">
                     {/* Captcha widget — always in DOM, hidden when verified */}
                     <div
                       ref={captchaRef}
@@ -439,9 +439,12 @@ const HomeContact = () => {
                     </Button>
                   </div>
                 </div>
+                </div>
 
                 <div
-                  className="grid"
+                  className={`grid ${
+                    submitSuccess || submitError || captchaRequired ? "mt-4" : ""
+                  }`}
                   style={{
                     gridTemplateRows:
                       submitSuccess || submitError || captchaRequired
@@ -477,9 +480,8 @@ const HomeContact = () => {
               </form>
             </div>
           </div>
-        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

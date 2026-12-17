@@ -168,7 +168,7 @@ export default function PdfJoinDialog({
     }
   };
 
-  const inputStyle = "focus:border-[#F76B25]";
+  const inputStyle = "mt-1 h-9 text-sm focus:border-[#F76B25] focus-visible:ring-1 focus-visible:ring-[#F76B25]";
   const triggerButtonClassName =
     buttonClassName ||
     "bg-[#F76B25] rounded-3xl text-white px-10 py-2.5 font-semibold hover:bg-[#92400E] transition-all cursor-pointer";
@@ -176,7 +176,7 @@ export default function PdfJoinDialog({
 
   const nameField = (
     <div>
-      <Label className="text-[#0F3652]">Name *</Label>
+      <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">Name *</Label>
       <Input
         name="userName"
         value={formData.userName}
@@ -191,7 +191,7 @@ export default function PdfJoinDialog({
 
   const emailField = (
     <div>
-      <Label className="text-[#0F3652]">Email Address *</Label>
+      <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">Email Address *</Label>
       <Input
         name="userEmail"
         type="email"
@@ -207,7 +207,7 @@ export default function PdfJoinDialog({
 
   const phoneField = (
     <div>
-      <Label className="text-[#0F3652]">Phone Number *</Label>
+      <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">Phone Number *</Label>
       <Input
         name="userMobile"
         type="tel"
@@ -236,31 +236,38 @@ export default function PdfJoinDialog({
       <DialogContent
         className="
           fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
-          w-[calc(100%-2rem)] sm:w-full sm:max-w-lg
-          max-h-[90dvh]
+          w-[calc(100%-2rem)] sm:w-full sm:max-w-md
+          max-h-[92dvh]
           flex flex-col
           rounded-xl
           p-0
-          z-999
+          z-[10001]
           overflow-hidden
+          bg-white
+          shadow-2xl
+          no-scrollbar
         "
+        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {/* ── Fixed header (never scrolls away) ── */}
-        <div className="relative shrink-0 px-4 pt-5 pb-3 sm:px-6 sm:pt-6">
+        <div className="relative shrink-0 px-5 pt-4 pb-3 sm:px-6">
           <DialogClose asChild>
             <button
               type="button"
               aria-label="Close dialog"
-              className="absolute right-3 top-3 min-h-10 min-w-10 rounded-full p-1 text-slate-600 hover:bg-slate-100 hover:text-[#F3831C] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3652]"
+              className="absolute right-3.5 top-3 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-[#F3831C] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3652]"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
           </DialogClose>
         </div>
 
         {/* ── Scrollable form body ── */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5">
-          <form onSubmit={handleSubmit} className="space-y-3">
+        <div
+          className="flex-1 overflow-y-auto overscroll-contain px-5 py-3.5 sm:px-6 sm:py-4 no-scrollbar"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          <form onSubmit={handleSubmit} className="space-y-2.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {nameField}
               {showPhoneBeforeEmail ? phoneField : emailField}
@@ -269,16 +276,14 @@ export default function PdfJoinDialog({
             {showPhoneBeforeEmail ? emailField : phoneField}
 
             {!hideLocation && (
-              <div className="grid grid-cols-1 sm:grid-cols-1 gap-3">
-                <div>
-                  <Label className="text-[#0F3652]">Location</Label>
-                  <Input
-                    name="userLocation"
-                    value={formData.userLocation}
-                    onChange={handleChange}
-                    className={inputStyle}
-                  />
-                </div>
+              <div>
+                <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">Location</Label>
+                <Input
+                  name="userLocation"
+                  value={formData.userLocation}
+                  onChange={handleChange}
+                  className={inputStyle}
+                />
               </div>
             )}
 

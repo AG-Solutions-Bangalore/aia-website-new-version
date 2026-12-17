@@ -51,11 +51,11 @@ export default function Home() {
         <HomeAbout />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="600px" rootMargin="0px">
+      <LazySection {...homeSectionProps} minHeight="300px" rootMargin="0px">
         <HomeContact />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="500px">
+      <LazySection {...homeSectionProps} minHeight="340px">
         <HomeCourses />
       </LazySection>
 
@@ -63,7 +63,7 @@ export default function Home() {
         <HomePassout />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="200px">
+      <LazySection {...homeSectionProps} minHeight="100px">
         <section className="bg-slate-50 border-y border-slate-200 py-10 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#0F3652] mb-5 leading-snug">

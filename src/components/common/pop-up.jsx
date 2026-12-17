@@ -115,9 +115,9 @@ const PopUp = ({ slug = "home" }) => {
   }
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange} className="z-[9999]">
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
-        className="p-0 overflow-hidden border-0 bg-transparent max-w-xl z-[9999] animate-in fade-in zoom-in-95"
+        className="p-0 overflow-hidden border-0 bg-transparent max-w-xl z-[10001] animate-in fade-in zoom-in-95"
         aria-describedby={undefined}
       >
         <div className="relative rounded-lg overflow-hidden">

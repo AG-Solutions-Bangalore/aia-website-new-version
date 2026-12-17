@@ -444,7 +444,7 @@ const CorporateQuoteDialog = ({
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-full max-w-2xl rounded-md p-6 z-[10000]">
+        <DialogContent className="w-[calc(100%-2rem)] sm:w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-xl p-6 z-[10001] no-scrollbar">
           <button
             onClick={() => setOpen(false)}
             className="absolute top-4 right-4  text-gray-500 hover:text-black transition-colors cursor-pointer"
