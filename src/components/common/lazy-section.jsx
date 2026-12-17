@@ -21,7 +21,7 @@ const SectionSkeleton = memo(function SectionSkeleton({ height, children = null 
 
 const LazySection = memo(function LazySection({
   children,
-  rootMargin = "200px",
+  rootMargin = "400px",
   minHeight = "200px",
   priority = false,
   withQuery = false,
@@ -123,10 +123,7 @@ const LazySection = memo(function LazySection({
     const resizeObserver = new ResizeObserver(([entry]) => {
       const height = entry.contentRect.height;
       if (height > 0) {
-        setReservedHeight((currentHeight) => {
-          const currentPixels = Number.parseFloat(String(currentHeight)) || 0;
-          return height > currentPixels ? `${height}px` : currentHeight;
-        });
+        setReservedHeight(undefined);
       }
     });
 
@@ -144,9 +141,7 @@ const LazySection = memo(function LazySection({
   return (
     <div
       ref={ref}
-      style={{
-        minHeight: reservedHeight,
-      }}
+      style={reservedHeight ? { minHeight: reservedHeight } : undefined}
     >
       {isVisible ? (
         <Suspense
