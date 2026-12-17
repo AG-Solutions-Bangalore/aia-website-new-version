@@ -22,14 +22,13 @@ const ServiceCard = ({ testimonial, i, progress, total, imageUrl }) => {
   const scale = useTransform(progress, [start, end], [1, 0.95]);
 
   return (
-    // <div className="min-h-screen flex items-center justify-center sticky top-30">
-    <div className="md:min-h-[500px] lg:min-h-screen flex items-center justify-center sticky top-60 lg:top-30">
+    <div className="flex items-center justify-center sticky top-24 lg:top-36">
       <motion.div
         style={{
           scale,
           backgroundColor: i % 2 === 0 ? "#ffffff" : "#0f172a",
         }}
-        className="relative w-full rounded-3xl p-8 shadow-2xl border-2 border-orange-500/20 min-h-[500px] flex flex-col justify-between origin-top"
+        className="relative w-full rounded-3xl p-8 shadow-2xl border-2 border-orange-500/20 min-h-[340px] lg:min-h-[400px] flex flex-col justify-between origin-top"
       >
         <div>
           <div className="flex items-start justify-between mb-6">
@@ -86,7 +85,6 @@ const CourseReview = ({ slug, slugs, title, limit = 5 }) => {
   const containerRef = useRef(null);
   const [testimonials, setTestimonials] = useState([]);
   const [imageUrl, setImageUrl] = useState("");
-  const [scrollFinished, setScrollFinished] = useState(false);
 
   const courses = slugs || (slug ? [slug] : []);
 
@@ -113,23 +111,6 @@ const CourseReview = ({ slug, slugs, title, limit = 5 }) => {
     offset: ["start center", "end center"],
   });
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!containerRef.current) return;
-
-      const rect = containerRef.current.getBoundingClientRect();
-
-      if (rect.bottom <= window.innerHeight) {
-        setScrollFinished(true);
-      } else {
-        setScrollFinished(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   if (isLoading) {
     return (
       <div className="max-w-340 mx-auto px-4 py-12">
@@ -146,27 +127,22 @@ const CourseReview = ({ slug, slugs, title, limit = 5 }) => {
   // by Google as self-serving reviews (ineligible for rich results).
   // Unknown slugs render no Course markup rather than anything invalid.
   return (
-    <div className="max-w-340 mx-auto px-4">
-      <div
-        className={`${
-          scrollFinished ? "relative" : "sticky top-20"
-        } bg-white z-40 pb-2 pt-6`}
-      >
+    <div className="max-w-340 mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+      <div className="bg-white pb-6">
         <SectionHeading
           title={title || "300+ Professional Experiences Shared"}
           align="center"
         />
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-12">
-        {/* <div className="md:sticky md:top-20 md:h-screen md:flex md:items-center md:justify-center"> */}
-        <div className="lg:sticky lg:flex lg:top-20 lg:h-screen lg:items-center lg:justify-center">
-          <div>
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 lg:items-start">
+        <div className="lg:sticky lg:top-36 lg:self-start flex flex-col items-center">
+          <div className="w-full flex flex-col items-center">
             <img
               src={`${IMAGE_PATH}/rated.webp`}
               alt="Rated testimonial"
               title="Rated testimonial"
-              className="w-full h-64 md:h-72 lg:h-[62vh] object-contain transform -scale-x-100 mb-0"
+              className="w-full h-64 md:h-72 lg:h-[380px] object-contain transform -scale-x-100 mb-4"
               loading="lazy"
             />
 
@@ -190,7 +166,7 @@ const CourseReview = ({ slug, slugs, title, limit = 5 }) => {
           </div>
         </div>
 
-        <div ref={containerRef} className="relative">
+        <div ref={containerRef} className="relative space-y-6">
           {testimonials.map((testimonial, i) => (
             <ServiceCard
               key={testimonial.id}
