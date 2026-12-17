@@ -175,7 +175,7 @@ export default function CfeJoinDialog({
     }
   };
 
-  const inputStyle = "focus:border-[#F3831C]";
+  const inputStyle = "mt-1 h-9 text-sm focus:border-[#F3831C] focus-visible:ring-1 focus-visible:ring-[#F3831C]";
 
   return (
     <Dialog>
@@ -199,38 +199,49 @@ export default function CfeJoinDialog({
         className="
           fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
           w-[calc(100%-2rem)] sm:w-full sm:max-w-lg
-          max-h-[90dvh]
+          max-h-[92dvh]
           flex flex-col
           rounded-xl
           p-0
-          z-9999
+          z-[10001]
           overflow-hidden
+          bg-white
+          shadow-2xl
+          no-scrollbar
         "
+        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
         {/* ── Fixed header (never scrolls away) ── */}
-        <div className="relative shrink-0 px-4 pt-5 pb-3 sm:px-6 sm:pt-6 border-b border-slate-100">
+        <div className="relative shrink-0 px-5 pt-4 pb-2.5 sm:px-6 border-b border-slate-100">
           <DialogClose asChild>
-            <button className="absolute right-3 top-3 rounded-full p-1 text-slate-500 hover:bg-slate-100 hover:text-[#F3831C] cursor-pointer transition-colors">
-              <X size={20} />
+            <button
+              type="button"
+              aria-label="Close dialog"
+              className="absolute right-3.5 top-3.5 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-[#F3831C] cursor-pointer transition-colors"
+            >
+              <X size={18} />
             </button>
           </DialogClose>
 
           <DialogHeader>
-            <DialogTitle className="text-lg sm:text-xl md:text-2xl font-semibold text-[#0F3652] text-center pr-6">
+            <DialogTitle className="text-lg sm:text-xl font-bold text-[#0F3652] text-center pr-6 leading-tight">
               {title || "Join AiA CFE Prep Course"}
             </DialogTitle>
-            <p className="text-center text-sm text-muted-foreground mt-1">
+            <p className="text-center text-xs text-slate-600 mt-1">
               {subtitle || "Certified Fraud Examiner Course"}
             </p>
           </DialogHeader>
         </div>
 
         {/* ── Scrollable form body ── */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5">
-          <form onSubmit={handleSubmit} className="space-y-3">
+        <div
+          className="flex-1 overflow-y-auto overscroll-contain px-5 py-3.5 sm:px-6 sm:py-4 no-scrollbar"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          <form onSubmit={handleSubmit} className="space-y-2.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <Label className="text-[#0F3652]">Full Name *</Label>
+                <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">Full Name *</Label>
                 <Input
                   name="userName"
                   value={formData.userName}
@@ -243,7 +254,7 @@ export default function CfeJoinDialog({
               </div>
 
               <div>
-                <Label className="text-[#0F3652]">Mobile Number *</Label>
+                <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">Mobile Number *</Label>
                 <Input
                   name="userMobile"
                   type="tel"
@@ -259,35 +270,37 @@ export default function CfeJoinDialog({
               </div>
             </div>
 
-            <div>
-              <Label className="text-[#0F3652]">Email Address *</Label>
-              <Input
-                name="userEmail"
-                type="email"
-                value={formData.userEmail}
-                onChange={handleChange}
-                className={inputStyle}
-              />
-              {errors.userEmail && (
-                <p className="text-red-500 text-xs mt-1">{errors.userEmail}</p>
-              )}
-            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">Email Address *</Label>
+                <Input
+                  name="userEmail"
+                  type="email"
+                  value={formData.userEmail}
+                  onChange={handleChange}
+                  className={inputStyle}
+                />
+                {errors.userEmail && (
+                  <p className="text-red-500 text-xs mt-1">{errors.userEmail}</p>
+                )}
+              </div>
 
-            <div>
-              <Label className="text-[#0F3652]">WhatsApp Number</Label>
-              <Input
-                name="userWhatsapp"
-                type="tel"
-                value={formData.userWhatsapp}
-                onChange={handleChange}
-                className={inputStyle}
-                placeholder="Add your WhatsApp Number for a quick response"
-              />
+              <div>
+                <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">WhatsApp Number</Label>
+                <Input
+                  name="userWhatsapp"
+                  type="tel"
+                  value={formData.userWhatsapp}
+                  onChange={handleChange}
+                  className={inputStyle}
+                  placeholder="Add your WhatsApp Number for a quick response"
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <Label className="text-[#0F3652]">Location</Label>
+                <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">Location</Label>
                 <Input
                   name="userLocation"
                   value={formData.userLocation}
@@ -297,7 +310,7 @@ export default function CfeJoinDialog({
               </div>
 
               <div>
-                <Label className="text-[#0F3652]">
+                <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">
                   How You Know About AIA?
                 </Label>
                 <Select
@@ -306,10 +319,10 @@ export default function CfeJoinDialog({
                   }
                   value={formData.referred_from}
                 >
-                  <SelectTrigger className={inputStyle}>
+                  <SelectTrigger className={`w-full ${inputStyle}`}>
                     <SelectValue placeholder="Select an option" />
                   </SelectTrigger>
-                  <SelectContent className="z-10000">
+                  <SelectContent className="z-[10002]">
                     {referral.map((item, index) => (
                       <SelectItem key={index} value={item.referred_from}>
                         {item.referred_from}
@@ -321,13 +334,13 @@ export default function CfeJoinDialog({
             </div>
 
             <div>
-              <Label className="text-[#0F3652]">Comments *</Label>
+              <Label className="text-[#0F3652] font-semibold text-xs sm:text-sm">Comments *</Label>
               <Textarea
                 name="userMessage"
-                rows={3}
+                rows={2}
                 value={formData.userMessage}
                 onChange={handleChange}
-                className={inputStyle}
+                className="mt-1 text-sm focus:border-[#F3831C] focus-visible:ring-1 focus-visible:ring-[#F3831C] resize-none"
               />
               {errors.userMessage && (
                 <p className="text-red-500 text-xs mt-1">
