@@ -49,7 +49,7 @@ const ServiceCard = ({ service, i, progress, total }) => {
   return (
     <div
       ref={container}
-      className="min-h-screen flex items-center justify-center sticky lg:top-36"
+      className="flex items-center justify-center sticky lg:top-36"
     >
       <motion.div
         style={{
@@ -58,7 +58,7 @@ const ServiceCard = ({ service, i, progress, total }) => {
           opacity,
           top: 0,
         }}
-        className="relative w-full rounded-none p-8 border-2 border-[#F3831C]/20 min-h-125 flex flex-col justify-between origin-top"
+        className="relative w-full rounded-none p-8 border-2 border-[#F3831C]/20 min-h-[380px] lg:min-h-[420px] flex flex-col justify-between origin-top"
       >
         <div>
           <h3 className="sr-only">{service.title}</h3>
@@ -113,7 +113,6 @@ const HomeCourses = ({ certificationCourses = defaultCertificationCourses }) => 
     target: container,
     offset: ["start center", "end center"],
   });
-  const [scrollFinished, setScrollFinished] = useState(false);
 
   useEffect(() => {
     const unsubscribe = scrollYProgress.on("change", (latest) => {
@@ -125,25 +124,9 @@ const HomeCourses = ({ certificationCourses = defaultCertificationCourses }) => 
 
     return () => unsubscribe();
   }, [scrollYProgress, ALL_SERVICES.length]);
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!container.current) return;
 
-      const rect = container.current.getBoundingClientRect();
-
-      if (rect.bottom <= window.innerHeight) {
-        setScrollFinished(true);
-      } else {
-        setScrollFinished(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   return (
-    <div className="max-w-340 mx-auto px-4 sm:px-6 lg:px-8 mt-4 lg:-mb-46">
-      {" "}
+    <div className="max-w-340 mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
       <div className="lg:hidden">
         <SectionHeading
           title="Global Certification Programs Offered by AIA"
@@ -156,7 +139,7 @@ const HomeCourses = ({ certificationCourses = defaultCertificationCourses }) => 
         {ALL_SERVICES.map((service) => (
           <div
             key={service.id}
-            className="relative w-full rounded-md p-6 border-2 border-[#F3831C]/20 mb-6"
+            className="relative w-full rounded-md p-6 border-2 border-[#F3831C]/20 mb-6 last:mb-0"
             style={{
               backgroundColor: service.bgColor,
             }}
@@ -267,38 +250,33 @@ const HomeCourses = ({ certificationCourses = defaultCertificationCourses }) => 
         ))}
       </div>
       <div className="hidden lg:block">
-        <div
-          className={`${scrollFinished ? "relative" : "sticky top-20"
-            } bg-white z-40 pb-2 pt-6`}
-        >
-          {" "}
+        <div className="bg-white pb-6">
           <SectionHeading
             title="Global Certification Programs Offered by AIA"
             align="center"
           />
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          <div className="lg:sticky lg:top-55 lg:h-screen lg:flex lg:flex-col lg:justify-center">
-            <div className="h-full flex flex-col justify-between">
-              <div>
-                <div className="transition-opacity duration-300 mb-20">
-                  <span
-                    className="text-xl lg:text-3xl font-bold mb-3 leading-tight block"
-                    style={{
-                      color: ALL_SERVICES[activeCard]?.lefttextColor || "",
-                    }}
-                  >
-                    {ALL_SERVICES[activeCard]?.title || ALL_SERVICES[0].title}
-                  </span>
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 lg:items-start">
+          <div className="lg:sticky lg:top-36 lg:self-start">
+            <div className="space-y-6">
+              <div className="transition-opacity duration-300">
+                <span
+                  className="text-xl lg:text-3xl font-bold mb-3 leading-tight block"
+                  style={{
+                    color: ALL_SERVICES[activeCard]?.lefttextColor || "",
+                  }}
+                >
+                  {ALL_SERVICES[activeCard]?.title || ALL_SERVICES[0].title}
+                </span>
 
-                  <p className="text-[#0F3652] text-lg mb-2 max-w-lg leading-relaxed text-justify">
-                    {renderDescriptionWithLink(
-                      ALL_SERVICES[activeCard] || ALL_SERVICES[0]
-                    )}
-                  </p>
-                </div>
-                <div className="mt-10">
+                <p className="text-[#0F3652] text-lg mb-2 max-w-lg leading-relaxed text-justify">
+                  {renderDescriptionWithLink(
+                    ALL_SERVICES[activeCard] || ALL_SERVICES[0]
+                  )}
+                </p>
+              </div>
+              <div>
                   <div className="flex flex-wrap items-center gap-3">
                     <a
                       href={
@@ -341,21 +319,15 @@ const HomeCourses = ({ certificationCourses = defaultCertificationCourses }) => 
                 </div>
               </div>
             </div>
-          </div>
 
-          <div ref={container} className="relative pb-40">
+          <div ref={container} className="relative space-y-6">
             {ALL_SERVICES.map((service, i) => {
-              const targetScale = 1 - (ALL_SERVICES.length - i) * 0.05;
-              const start = i / ALL_SERVICES.length;
-              const end = start + 1 / ALL_SERVICES.length;
-
               return (
                 <ServiceCard
                   key={service.id}
                   service={service}
                   i={i}
                   progress={scrollYProgress}
-                  targetScale={targetScale}
                   total={ALL_SERVICES.length}
                 />
               );

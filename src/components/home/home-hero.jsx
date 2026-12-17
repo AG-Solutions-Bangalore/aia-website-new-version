@@ -426,14 +426,9 @@ export default function HomeHero({ slug, bottombar = false }) {
 
         {bottombar && (
           <>
-            <div
-              className="hidden lg:block"
-              style={{ height: 44 }}
-              aria-hidden="true"
-            />
 
             {/* The actual skeleton bottombar — matches real bottombar structure */}
-            <div className="lg:absolute lg:w-[500px] lg:bottom-0 lg:left-5 lg:z-20 lg:translate-y-1/2">
+            <div className="lg:absolute lg:w-125 lg:bottom-4 lg:left-5 lg:z-20">
               {/* Orange gradient bar */}
               <div className="h-[3px] bg-gray-300 animate-pulse" />
 
@@ -473,7 +468,7 @@ export default function HomeHero({ slug, bottombar = false }) {
 
   if (error) {
     return (
-      <div className="relative h-[420px] bg-red-50 flex items-center justify-center">
+      <div className="relative w-full bg-red-50 flex items-center justify-center" style={{ aspectRatio: "11/5" }}>
         <span className="text-xs text-red-400 font-medium">
           Failed to load banners: {error?.message}
         </span>
@@ -483,7 +478,7 @@ export default function HomeHero({ slug, bottombar = false }) {
 
   if (carouselSlides.length === 0) {
     return (
-      <div className="relative h-[420px] bg-gray-100 flex items-center justify-center">
+      <div className="relative w-full bg-gray-100 flex items-center justify-center" style={{ aspectRatio: "11/5" }}>
         <span className="text-xs text-gray-400 font-medium">
           No banners available
         </span>
@@ -609,7 +604,7 @@ export default function HomeHero({ slug, bottombar = false }) {
         </div>
 
         {current != null && bottombar && (
-          <div className="lg:absolute lg:w-125 lg:bottom-5 lg:left-5 lg:z-20 lg:translate-y-1/2">
+          <div className="lg:absolute lg:w-125 lg:bottom-4 lg:left-5 lg:z-20">
             <div className="h-0.75 bg-linear-to-r from-[#F3831C] via-[#F3831C]/70 to-transparent" />
 
             <div className="bg-black/85 backdrop-blur-md border border-t-0 border-white/10">
@@ -617,7 +612,7 @@ export default function HomeHero({ slug, bottombar = false }) {
               <div className="px-4 pt-3.5 pb-2.5 flex items-start gap-3">
                 <div className="shrink-0 w-[3px] self-stretch bg-gradient-to-b from-[#F3831C] to-[#F3831C]/20 rounded-full" />
 
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <p className="text-[13px] font-semibold text-white leading-snug">
                     {current.title}
                   </p>
@@ -660,7 +655,7 @@ export default function HomeHero({ slug, bottombar = false }) {
                       key={index}
                       onClick={() => goToSlide(index)}
                       aria-label={`Go to slide ${index + 1}`}
-                      className={`min-h-6 min-w-6 w-6 h-6 sm:min-h-7 sm:min-w-7 sm:w-7 sm:h-7 shrink-0 items-center justify-center overflow-hidden ${
+                      className={`min-h-6 min-w-6 w-6 h-6 sm:min-h-6 sm:min-w-5 sm:w-5 sm:h-6 shrink-0 items-center justify-center overflow-hidden ${
                         index >= mobileDotStart && index < mobileDotStart + mobileDotWindow ? "flex" : "hidden"
                       } sm:flex`}
                       aria-current={index === currentSlide ? "true" : undefined}
