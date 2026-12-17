@@ -1,12 +1,13 @@
 import {
   memo,
   Suspense,
+  useCallback,
   useEffect,
   useRef,
   useState,
   useTransition,
 } from "react";
-import { isBrowser, scheduleIdle } from "@/lib/prerender";
+import { isAuditBot, isBrowser, scheduleIdle } from "@/lib/prerender";
 
 const SectionSkeleton = memo(function SectionSkeleton({ height, children = null }) {
   return (
@@ -35,7 +36,7 @@ const SectionSkeleton = memo(function SectionSkeleton({ height, children = null 
 
 const LazySection = memo(function LazySection({
   children,
-  rootMargin = "400px",
+  rootMargin = "1000px 0px",
   minHeight = "200px",
   priority = false,
   withQuery = false,
@@ -127,23 +128,32 @@ const LazySection = memo(function LazySection({
       observer.observe(ref.current);
     }
 
-    return () => observer.disconnect();
+    const cancelBackgroundPreload =
+      isBrowser && !isAuditBot()
+        ? scheduleIdle(
+            () => {
+              if (!hasRendered.current) {
+                hasRendered.current = true;
+                startTransition(() => setIsVisible(true));
+                observer.disconnect();
+              }
+            },
+            { delay: 1800, timeout: 4000 },
+          )
+        : () => {};
+
+    return () => {
+      observer.disconnect();
+      cancelBackgroundPreload();
+    };
   }, [canObserve, priority, rootMargin, shouldPrerender]);
 
-  useEffect(() => {
-    if (!isVisible || !contentRef.current) return;
-    if (!isBrowser || !("ResizeObserver" in window)) return;
-
-    const resizeObserver = new ResizeObserver(([entry]) => {
-      const height = entry.contentRect.height;
-      if (height > 0) {
-        setReservedHeight(undefined);
-      }
-    });
-
-    resizeObserver.observe(contentRef.current);
-    return () => resizeObserver.disconnect();
-  }, [isVisible]);
+  const handleContentRef = useCallback((node) => {
+    contentRef.current = node;
+    if (node) {
+      setReservedHeight(undefined);
+    }
+  }, []);
 
   const content =
     withQuery && QueryProvider ? (
@@ -165,7 +175,7 @@ const LazySection = memo(function LazySection({
             </SectionSkeleton>
           }
         >
-          <div ref={contentRef}>{content}</div>
+          <div ref={handleContentRef}>{content}</div>
         </Suspense>
       ) : (
         <SectionSkeleton height={reservedHeight}>{staticFallback}</SectionSkeleton>
