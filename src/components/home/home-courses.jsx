@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import defaultCertificationCourses from "@/data/certificationCourses";
@@ -106,6 +106,10 @@ const ServiceCard = ({ service, i, progress, total }) => {
 
 const HomeCourses = ({ certificationCourses = defaultCertificationCourses }) => {
   const ALL_SERVICES = certificationCourses;
+  const { pathname } = useLocation();
+  const isCorporateCisaCard = (service) =>
+    pathname.replace(/\/+$/, "") === "/corporate-training" &&
+    service?.link === "/cisa";
 
   const container = useRef(null);
   const [activeCard, setActiveCard] = useState(0);
@@ -239,7 +243,8 @@ const HomeCourses = ({ certificationCourses = defaultCertificationCourses }) => 
                 />
               )}
 
-              {(service.id === 4 || service.link === "/cams") && (
+              {(service.id === 4 || service.link === "/cams") &&
+                !isCorporateCisaCard(service) && (
                 <CamsRoadmapDialog
                   buttonlabel="Grab the free CAMS Roadmap"
                   buttonClassName="h-10 px-4 text-sm font-medium bg-[#F76B25] text-white hover:bg-[#92400E] active:bg-[#78350F] transition-colors rounded-md w-full justify-center cursor-pointer"
@@ -302,7 +307,8 @@ const HomeCourses = ({ certificationCourses = defaultCertificationCourses }) => 
                     )}
 
                     {(ALL_SERVICES[activeCard]?.id === 4 ||
-                      ALL_SERVICES[activeCard]?.link === "/cams") && (
+                      ALL_SERVICES[activeCard]?.link === "/cams") &&
+                      !isCorporateCisaCard(ALL_SERVICES[activeCard]) && (
                       <CamsRoadmapDialog
                         buttonlabel="Grab the free CAMS Roadmap"
                         buttonClassName="h-10 px-4 text-sm font-medium bg-[#F76B25] text-white hover:bg-[#92400E] active:bg-[#78350F] transition-colors rounded-none cursor-pointer inline-flex items-center"
