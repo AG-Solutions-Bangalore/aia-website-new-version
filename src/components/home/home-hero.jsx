@@ -292,8 +292,6 @@ export default function HomeHero({ slug, bottombar = false }) {
   const suppressClick = useRef(false);
 
   useEffect(() => {
-    if (ssgBanner?.slides?.length) return;
-
     const controller = new AbortController();
 
     const loadBanner = async () => {
@@ -503,9 +501,7 @@ export default function HomeHero({ slug, bottombar = false }) {
   const normalizeRoute = (rawLink) => normalizeInternalUrl(rawLink);
 
   const slideHref = normalizeRoute(activeSlide?.link);
-  const isExternalSlide = Boolean(slideHref?.startsWith("http"));
   const currentHref = normalizeRoute(current?.link);
-  const isExternalCurrent = Boolean(currentHref?.startsWith("http"));
 
   return (
     <>
@@ -522,8 +518,8 @@ export default function HomeHero({ slug, bottombar = false }) {
               <a
                 key={activeSlide.id}
                 href={slideHref || "#"}
-                target={isExternalSlide ? "_blank" : undefined}
-                rel={isExternalSlide ? "noopener noreferrer" : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="absolute inset-0 z-10"
                 aria-label={activeSlide.alt || "Open banner link"}
                 title={getLinkTitle(slideHref || "#", { page: slug, defaultTitle: activeSlide.alt || "Open banner link" })}
@@ -634,8 +630,8 @@ export default function HomeHero({ slug, bottombar = false }) {
 
                 <a
                   href={currentHref || "#"}
-                  target={isExternalCurrent ? "_blank" : undefined}
-                  rel={isExternalCurrent ? "noopener noreferrer" : undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={(event) => {
                     if (!currentHref) event.preventDefault();
                   }}
