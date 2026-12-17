@@ -24,6 +24,8 @@ const renderDescriptionWithLink = (service, isSmall = false) => {
           {index < parts.length - 1 && (
             <Link
               to={url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[#F3831C] font-semibold underline decoration-[#F3831C]/60 hover:decoration-[#F3831C] hover:text-[#D16E27] transition-colors"
               title={keyword}
             >
