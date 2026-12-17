@@ -11,10 +11,24 @@ import { isBrowser, scheduleIdle } from "@/lib/prerender";
 const SectionSkeleton = memo(function SectionSkeleton({ height, children = null }) {
   return (
     <div
-      style={{ minHeight: height, background: "transparent" }}
+      style={height ? { minHeight: height } : undefined}
+      className="w-full"
       aria-hidden={children ? undefined : "true"}
     >
       {children}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 animate-pulse">
+        {!children && (
+          <div className="mx-auto max-w-md space-y-2 mb-6">
+            <div className="h-6 bg-slate-200 rounded w-3/4 mx-auto" />
+            <div className="h-3.5 bg-slate-200/80 rounded w-1/2 mx-auto" />
+          </div>
+        )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="h-36 bg-slate-200/80 rounded-lg" />
+          <div className="h-36 bg-slate-200/80 rounded-lg hidden sm:block" />
+          <div className="h-36 bg-slate-200/80 rounded-lg hidden lg:block" />
+        </div>
+      </div>
     </div>
   );
 });
