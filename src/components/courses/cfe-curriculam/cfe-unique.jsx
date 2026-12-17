@@ -1,11 +1,11 @@
 import React from "react";
 import {
-  Users,
-  Calendar,
+  BookOpen,
+  Layers,
+  Video,
+  UserCheck,
   Award,
-  Building2,
-  Handshake,
-  ShoppingBag,
+  Users,
   Sparkles,
   CheckCircle,
   Star,
@@ -22,7 +22,7 @@ const CfeUnique = () => {
         description=""
         services={[
           {
-            icon: <Users className="w-6 h-6" />,
+            icon: <BookOpen className="w-6 h-6" />,
             secondaryIcon: (
               <Sparkles className="w-4 h-4 absolute -top-1 -right-1 text-blue-400" />
             ),
@@ -32,7 +32,7 @@ const CfeUnique = () => {
             position: "left",
           },
           {
-            icon: <Building2 className="w-6 h-6" />,
+            icon: <Layers className="w-6 h-6" />,
             secondaryIcon: (
               <CheckCircle className="w-4 h-4 absolute -top-1 -right-1 text-blue-400" />
             ),
@@ -42,7 +42,7 @@ const CfeUnique = () => {
             position: "left",
           },
           {
-            icon: <Handshake className="w-6 h-6" />,
+            icon: <Video className="w-6 h-6" />,
             secondaryIcon: (
               <Star className="w-4 h-4 absolute -top-1 -right-1 text-blue-400" />
             ),
@@ -52,7 +52,7 @@ const CfeUnique = () => {
             position: "left",
           },
           {
-            icon: <ShoppingBag className="w-6 h-6" />,
+            icon: <UserCheck className="w-6 h-6" />,
             secondaryIcon: (
               <Sparkles className="w-4 h-4 absolute -top-1 -right-1 text-blue-400" />
             ),
@@ -72,7 +72,7 @@ const CfeUnique = () => {
             position: "right",
           },
           {
-            icon: <Calendar className="w-6 h-6" />,
+            icon: <Users className="w-6 h-6" />,
             secondaryIcon: (
               <Star className="w-4 h-4 absolute -top-1 -right-1 text-blue-400" />
             ),
