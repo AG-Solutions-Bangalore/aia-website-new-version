@@ -655,9 +655,8 @@ export default function HomeHero({ slug, bottombar = false }) {
                       key={index}
                       onClick={() => goToSlide(index)}
                       aria-label={`Go to slide ${index + 1}`}
-                      className={`min-h-6 min-w-6 w-6 h-6 sm:min-h-6 sm:min-w-5 sm:w-5 sm:h-6 shrink-0 items-center justify-center overflow-hidden ${
-                        index >= mobileDotStart && index < mobileDotStart + mobileDotWindow ? "flex" : "hidden"
-                      } sm:flex`}
+                      className={`min-h-6 min-w-6 w-6 h-6 sm:min-h-6 sm:min-w-5 sm:w-5 sm:h-6 shrink-0 items-center justify-center overflow-hidden ${index >= mobileDotStart && index < mobileDotStart + mobileDotWindow ? "flex" : "hidden"
+                        } sm:flex`}
                       aria-current={index === currentSlide ? "true" : undefined}
                     >
                       <span
@@ -702,7 +701,7 @@ export default function HomeHero({ slug, bottombar = false }) {
       </div>
 
       {slug === "home" && (
-        <div className="bg-[#0F3652] px-4 py-3">
+        <div className="bg-[#0F3652] px-4 py-3 hidden">
           <p className="mx-auto max-w-5xl text-center text-sm font-bold leading-snug text-white sm:text-lg md:text-xl">
             CIA, CFE, CAMS &amp; CISA Certification Training
           </p>
