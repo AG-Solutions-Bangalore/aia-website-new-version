@@ -5,35 +5,39 @@ import SectionHeadingH1 from "../SectionHeading/SectionHeadingH1";
 const CorporateWhy = () => {
   const statsCards = [
     {
-      value: 92,
-      suffix: "%",
-      subtitle: "of employees say training improves job engagement",
-      source: "Devlin Peck",
-      link: "https://www.devlinpeck.com/content/employee-training-statistics",
+      value: 120,
+      prefix: "",
+      suffix: " hrs",
+      subtitle:
+        "average learning hours per employee at TCS in FY26, up from 96 hours the year before",
+      source: "TCS (via HRKatha)",
+      link: "https://www.hrkatha.com/?p=58205",
     },
     {
-      value: 80,
+      value: 56.3,
+      prefix: "",
       suffix: "%",
       subtitle:
-        "of employees stay longer with companies that invest in training",
-      source: "Nido Project",
-      link: "https://blog.nidoproject.com/employee-training-statistics-trends-and-data-in-2025/",
+        "India's overall employability score in 2026, so nearly half of graduates still need on-the-job upskilling",
+      source: "India Skills Report 2026",
+      link: "https://wheebox.com/assets/pdf/ISR_Report_2026.pdf",
     },
     {
-      value: 30,
-      suffix: "%",
-      subtitle:
-        "say personalized training programs accelerate skill development",
-      source: "ZipDo",
-      link: "https://zipdo.co/employee-development-statistics/",
+      value: 102.8,
+      prefix: "$",
+      suffix: "B",
+      subtitle: "spent by US companies on employee training in 2025, up nearly 5%",
+      source: "Training Magazine",
+      link: "https://trainingmag.com/2025-training-industry-report/",
     },
     {
-      value: 91,
+      value: 11,
+      prefix: "",
       suffix: "%",
       subtitle:
-        "of companies report revenue growth after investing in employee training",
-      source: "ZipDo",
-      link: "https://zipdo.co/employee-development-statistics/",
+        "higher profitability reported by organizations that invest strategically in employee development",
+      source: "Gallup",
+      link: "https://www.gallup.com/workplace/269405/high-performance-workplaces-differently.aspx",
     },
   ];
 
@@ -240,7 +244,8 @@ const CorporateWhy = () => {
               <div className="absolute bottom-2 left-2 w-6 h-6 border-b-2 border-l-2 border-[#0F3652]/20 rounded-bl-xl"></div>
 
               {/* Percentage */}
-              <h2 className="text-5xl font-black text-[#0F3652] mb-2">
+              <h2 className="text-4xl font-black text-[#0F3652] mb-2">
+                {item.prefix}
                 <CountUp end={item.value} suffix={item.suffix} />
               </h2>
 

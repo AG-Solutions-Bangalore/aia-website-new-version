@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FooterReviews from "../Footer/footer-review";
 import { toast } from "sonner";
+import TextCaptcha from "@/components/custom-captcha/text-captcha";
 
 let referralCache = null;
 let referralFetchPromise = null;
@@ -28,6 +29,8 @@ const ContactHero = () => {
 
   const [errors, setErrors] = useState({});
   const [loader, setLoader] = useState(false);
+  const [captchaVerified, setCaptchaVerified] = useState(false);
+  const [captchaKey, setCaptchaKey] = useState(0);
   const [referral, setReferral] = useState([]);
 
   useEffect(() => {
@@ -99,8 +102,10 @@ const ContactHero = () => {
       newErrors.userCourse = "Service selection is required";
     if (!formData.referred_from)
       newErrors.referred_from = "Please select how you know about AIA";
+    if (!captchaVerified)
+      newErrors.captcha = "Captcha verification is required";
     return newErrors;
-  }, [formData]);
+  }, [formData, captchaVerified]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -144,6 +149,8 @@ const ContactHero = () => {
         });
         toast.success(res?.data?.msg || "Enquiry Successfully Created");
         setErrors({});
+        setCaptchaVerified(false);
+        setCaptchaKey((k) => k + 1);
         redirectToThankYou(navigate);
       } else {
         toast.error(
@@ -404,12 +411,34 @@ const ContactHero = () => {
                   />
                 </div>
 
+                <div className="space-y-2">
+                  <TextCaptcha
+                    key={captchaKey}
+                    onVerify={(verified) => {
+                      setCaptchaVerified(verified);
+                      if (verified) {
+                        setErrors((prev) => {
+                          const next = { ...prev };
+                          delete next.captcha;
+                          return next;
+                        });
+                      }
+                    }}
+                    onRefresh={() => setCaptchaVerified(false)}
+                    showVerifyButton={false}
+                    autoVerify
+                  />
+                  {errors.captcha && (
+                    <p className="text-red-500 text-xs">{errors.captcha}</p>
+                  )}
+                </div>
+
                 <div className="flex flex-col items-center gap-3 pt-2">
                   <button
                     type="button"
                     onClick={handleSubmit}
-                    className="bg-[#F3831C] text-white text-center px-6 py-3 cursor-pointer font-semibold hover:opacity-90 transition-all"
-                    disabled={loader}
+                    className="bg-[#F3831C] text-white text-center px-6 py-3 cursor-pointer font-semibold hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled={loader || !captchaVerified}
                   >
                     {loader ? (
                       <>

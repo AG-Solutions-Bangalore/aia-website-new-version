@@ -17,6 +17,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import TextCaptcha from "@/components/custom-captcha/text-captcha";
 
 export default function CourseEnquiryPopup({
   course = "CIA",
@@ -40,14 +41,6 @@ export default function CourseEnquiryPopup({
   };
 
   const handleOpenChange = (nextOpen) => {
-    if (!nextOpen) {
-      const storageKey = `enquiry_popup_dismissed_${course}`;
-      try {
-        sessionStorage.setItem(storageKey, "true");
-      } catch {
-        // ignore
-      }
-    }
     setOpen(nextOpen);
   };
 
@@ -60,17 +53,12 @@ export default function CourseEnquiryPopup({
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [captchaVerified, setCaptchaVerified] = useState(false);
+  const [captchaKey, setCaptchaKey] = useState(0);
 
   // Automatically pops up after exactly 3 seconds
   useEffect(() => {
     if (!autoTrigger) return;
-
-    const storageKey = `enquiry_popup_dismissed_${course}`;
-    try {
-      if (sessionStorage.getItem(storageKey) === "true") return;
-    } catch {
-      // ignore
-    }
 
     const timer = window.setTimeout(() => {
       setOpen(true);
@@ -110,6 +98,10 @@ export default function CourseEnquiryPopup({
       errs.phone = "Phone number is required";
     } else if (formData.phone.trim().replace(/\D/g, "").length < 7) {
       errs.phone = "Please enter a valid contact number";
+    }
+
+    if (!captchaVerified) {
+      errs.captcha = "Captcha verification is required";
     }
 
     return errs;
@@ -166,6 +158,8 @@ export default function CourseEnquiryPopup({
           message: "",
         });
         setErrors({});
+        setCaptchaVerified(false);
+        setCaptchaKey((k) => k + 1);
         handleOpenChange(false);
         redirectToThankYou(navigate);
       } else {
@@ -311,11 +305,33 @@ export default function CourseEnquiryPopup({
               />
             </div>
 
+            <div>
+              <TextCaptcha
+                key={captchaKey}
+                onVerify={(verified) => {
+                  setCaptchaVerified(verified);
+                  if (verified) {
+                    setErrors((prev) => {
+                      const next = { ...prev };
+                      delete next.captcha;
+                      return next;
+                    });
+                  }
+                }}
+                onRefresh={() => setCaptchaVerified(false)}
+                showVerifyButton={false}
+                autoVerify
+              />
+              {errors.captcha && (
+                <p className="text-red-500 text-xs mt-1">{errors.captcha}</p>
+              )}
+            </div>
+
             {/* Submit Button */}
             <div className="pt-2">
               <Button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !captchaVerified}
                 className="w-full bg-[#0F3652] hover:bg-[#0c2c42] text-white py-2.5 sm:py-3 rounded-md font-semibold cursor-pointer transition-colors duration-200 flex items-center justify-center gap-2 shadow-sm"
               >
                 {isSubmitting ? (

@@ -190,7 +190,7 @@ export default function AiaTimesContactSection() {
               </div>
               <Button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !captchaVerified}
                 className="min-h-10 rounded-none bg-[#f3b279] px-6 text-xs font-bold text-white hover:bg-[#F3831C] cursor-pointer"
               >
                 {isSubmitting ? "Sending..." : "Submit"}
