@@ -20,6 +20,7 @@ import { isConfirmedFormSuccess, redirectToThankYou } from "@/lib/thankYou";
 import { Loader2, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import TextCaptcha from "@/components/custom-captcha/text-captcha";
 
 export default function CamsRoadmapDialog({
   buttonlabel = "Download CAMS Roadmap",
@@ -39,6 +40,8 @@ export default function CamsRoadmapDialog({
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [captchaVerified, setCaptchaVerified] = useState(false);
+  const [captchaKey, setCaptchaKey] = useState(0);
 
   useEffect(() => {
     try {
@@ -88,6 +91,10 @@ export default function CamsRoadmapDialog({
       errs.contactNumber = "Contact number is required";
     } else if (formData.contactNumber.trim().replace(/\D/g, "").length < 7) {
       errs.contactNumber = "Please enter a valid contact number";
+    }
+
+    if (!captchaVerified) {
+      errs.captcha = "Captcha verification is required";
     }
 
     return errs;
@@ -146,6 +153,8 @@ export default function CamsRoadmapDialog({
           message: "",
         });
         setErrors({});
+        setCaptchaVerified(false);
+        setCaptchaKey((k) => k + 1);
         setTimeout(() => {
           setOpen(false);
         }, 1200);
@@ -305,11 +314,33 @@ export default function CamsRoadmapDialog({
               />
             </div>
 
+            <div>
+              <TextCaptcha
+                key={captchaKey}
+                onVerify={(verified) => {
+                  setCaptchaVerified(verified);
+                  if (verified) {
+                    setErrors((prev) => {
+                      const next = { ...prev };
+                      delete next.captcha;
+                      return next;
+                    });
+                  }
+                }}
+                onRefresh={() => setCaptchaVerified(false)}
+                showVerifyButton={false}
+                autoVerify
+              />
+              {errors.captcha && (
+                <p className="text-red-500 text-xs mt-1">{errors.captcha}</p>
+              )}
+            </div>
+
             {/* Submit Button */}
             <div className="pt-1.5">
               <Button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !captchaVerified}
                 className="w-full bg-[#0F3652] hover:bg-[#0c2c42] text-white py-2.5 sm:py-3 rounded-none font-semibold cursor-pointer transition-colors duration-200 flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (

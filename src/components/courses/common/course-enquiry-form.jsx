@@ -5,6 +5,7 @@ import { ChevronDown, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { BASE_URL } from "@/api/base-url";
 import { isConfirmedFormSuccess, redirectToThankYou } from "@/lib/thankYou";
+import TextCaptcha from "@/components/custom-captcha/text-captcha";
 
 const COURSE_CONFIGS = {
   CIA: {
@@ -98,6 +99,8 @@ export default function CourseEnquiryForm({
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [captchaVerified, setCaptchaVerified] = useState(false);
+  const [captchaKey, setCaptchaKey] = useState(0);
   const [referralOptions, setReferralOptions] = useState(DEFAULT_REFERRALS);
 
   // Capture UTM parameters
@@ -184,6 +187,9 @@ export default function CourseEnquiryForm({
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       newErrors.email = "Please enter a valid email address";
     }
+    if (!captchaVerified) {
+      newErrors.captcha = "Captcha verification is required";
+    }
     return newErrors;
   };
 
@@ -230,6 +236,8 @@ export default function CourseEnquiryForm({
           referred_from: "",
           message: "",
         }));
+        setCaptchaVerified(false);
+        setCaptchaKey((k) => k + 1);
         redirectToThankYou(navigate);
       } else {
         toast.error(
@@ -373,11 +381,36 @@ export default function CourseEnquiryForm({
                     />
                   </div>
 
+                  {/* Captcha */}
+                  <div className="sm:col-span-2">
+                    <TextCaptcha
+                      key={captchaKey}
+                      onVerify={(verified) => {
+                        setCaptchaVerified(verified);
+                        if (verified) {
+                          setErrors((prev) => {
+                            const next = { ...prev };
+                            delete next.captcha;
+                            return next;
+                          });
+                        }
+                      }}
+                      onRefresh={() => setCaptchaVerified(false)}
+                      showVerifyButton={false}
+                      autoVerify
+                    />
+                    {errors.captcha && (
+                      <p className="text-red-400 text-xs mt-1 text-left">
+                        {errors.captcha}
+                      </p>
+                    )}
+                  </div>
+
                   {/* Submit Button */}
                   <div className="sm:col-span-2 flex justify-center mt-2">
                     <button
                       type="submit"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || !captchaVerified}
                       className="bg-[#F07F17] hover:bg-[#d96e0e] text-white font-semibold px-12 sm:px-16 py-3 rounded-md text-base sm:text-lg transition-colors cursor-pointer flex items-center justify-center gap-2 min-w-[190px] shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {isSubmitting ? (

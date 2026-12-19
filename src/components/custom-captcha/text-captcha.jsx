@@ -83,6 +83,7 @@ const TextCaptcha = ({ onVerify, onRefresh, showVerifyButton = false, autoVerify
 
   const handleKeyPress = (e) => {
     if (e.key === 'Enter') {
+      e.preventDefault();
       verifyCaptcha();
     }
   };
@@ -110,15 +111,15 @@ const TextCaptcha = ({ onVerify, onRefresh, showVerifyButton = false, autoVerify
             aria-label="Text verification code"
           ></canvas>
           
-          <div className="flex-grow flex flex-col gap-2 w-full">
+          <div className="flex-grow min-w-0 flex flex-col gap-2 w-full">
             <input
               aria-label="Enter captcha verification code"
               type="text"
               value={userInput}
               onChange={(e) => setUserInput(e.target.value.toUpperCase())}
-              onKeyPress={handleKeyPress}
+              onKeyDown={handleKeyPress}
               maxLength={6}
-              className="px-3 py-2 w-30 md:w-48 bg-white text-black text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 flex-grow"
+              className="px-3 py-2 w-full min-w-0 bg-white text-black text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500"
               placeholder="Enter 6 characters"
               // autoFocus
             />

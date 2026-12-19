@@ -11,6 +11,7 @@ import axios from "axios";
 import { X } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import TextCaptcha from "@/components/custom-captcha/text-captcha";
 
 export const CorporateQuoteForm = ({
   onSuccess,
@@ -29,6 +30,8 @@ export const CorporateQuoteForm = ({
   });
   const [errors, setErrors] = useState({});
   const [loader, setLoader] = useState(false);
+  const [captchaVerified, setCaptchaVerified] = useState(false);
+  const [captchaKey, setCaptchaKey] = useState(0);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -57,6 +60,8 @@ export const CorporateQuoteForm = ({
       newErrors.userCourseMode = "Mode is required";
     if (!formData.userLocation.trim())
       newErrors.userLocation = "Location is required";
+    if (!captchaVerified)
+      newErrors.captcha = "Captcha verification is required";
     return newErrors;
   };
 
@@ -72,6 +77,8 @@ export const CorporateQuoteForm = ({
       userType,
     });
     setErrors({});
+    setCaptchaVerified(false);
+    setCaptchaKey((k) => k + 1);
   };
 
   const handleSubmit = async (e) => {
@@ -282,11 +289,33 @@ export const CorporateQuoteForm = ({
         />
       </div>
 
+      <div>
+        <TextCaptcha
+          key={captchaKey}
+          onVerify={(verified) => {
+            setCaptchaVerified(verified);
+            if (verified) {
+              setErrors((prev) => {
+                const next = { ...prev };
+                delete next.captcha;
+                return next;
+              });
+            }
+          }}
+          onRefresh={() => setCaptchaVerified(false)}
+          showVerifyButton={false}
+          autoVerify
+        />
+        {errors.captcha && (
+          <p className="text-red-500 text-xs mt-1">{errors.captcha}</p>
+        )}
+      </div>
+
       {/* Submit */}
       <button
         type="submit"
-        disabled={loader}
-        className="cursor-pointer w-full bg-[#F3831C] hover:bg-[#E07410] text-white font-medium py-2.5 px-4 rounded-md transition-colors disabled:opacity-50 text-sm"
+        disabled={loader || !captchaVerified}
+        className="cursor-pointer w-full bg-[#F3831C] hover:bg-[#E07410] text-white font-medium py-2.5 px-4 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
       >
         {loader ? (
           <span className="flex items-center justify-center gap-2">

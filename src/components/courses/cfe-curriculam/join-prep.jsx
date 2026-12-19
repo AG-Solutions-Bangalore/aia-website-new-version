@@ -19,6 +19,7 @@ import { isConfirmedFormSuccess, redirectToThankYou } from "@/lib/thankYou";
 import { X } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
+import TextCaptcha from "@/components/custom-captcha/text-captcha";
 import {
   Select,
   SelectContent,
@@ -54,6 +55,8 @@ export default function CfeJoinDialog({
   const [errors, setErrors] = useState({});
   const [loader, setLoader] = useState(false);
   const [referral, setReferral] = useState([]);
+  const [captchaVerified, setCaptchaVerified] = useState(false);
+  const [captchaKey, setCaptchaKey] = useState(0);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -127,6 +130,8 @@ export default function CfeJoinDialog({
     if (!formData.userEmail.trim()) newErrors.userEmail = "Email is required";
     if (!formData.userMessage.trim())
       newErrors.userMessage = "Comments are required";
+    if (!captchaVerified)
+      newErrors.captcha = "Captcha verification is required";
     return newErrors;
   };
 
@@ -160,6 +165,8 @@ export default function CfeJoinDialog({
           utm_medium: "",
           utm_campaign: "",
         });
+        setCaptchaVerified(false);
+        setCaptchaKey((k) => k + 1);
         redirectToThankYou(navigate);
       } else {
         toast.error(res.data.msg || "Something went wrong. Please try again.");
@@ -349,10 +356,32 @@ export default function CfeJoinDialog({
               )}
             </div>
 
+            <div>
+              <TextCaptcha
+                key={captchaKey}
+                onVerify={(verified) => {
+                  setCaptchaVerified(verified);
+                  if (verified) {
+                    setErrors((prevErrors) => {
+                      const updatedErrors = { ...prevErrors };
+                      delete updatedErrors.captcha;
+                      return updatedErrors;
+                    });
+                  }
+                }}
+                onRefresh={() => setCaptchaVerified(false)}
+                showVerifyButton={false}
+                autoVerify
+              />
+              {errors.captcha && (
+                <p className="text-red-500 text-xs mt-1">{errors.captcha}</p>
+              )}
+            </div>
+
             {/* Submit is inside the scroll area — always reachable by scrolling */}
             <Button
               type="submit"
-              disabled={loader}
+              disabled={loader || !captchaVerified}
               className="w-full bg-[#0F3652] hover:bg-[#0c2c42] text-white py-2.5 rounded-none cursor-pointer mt-1"
             >
               {loader ? "Submitting..." : "Submit Now"}
