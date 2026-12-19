@@ -41,14 +41,6 @@ export default function CourseEnquiryPopup({
   };
 
   const handleOpenChange = (nextOpen) => {
-    if (!nextOpen) {
-      const storageKey = `enquiry_popup_dismissed_${course}`;
-      try {
-        sessionStorage.setItem(storageKey, "true");
-      } catch {
-        // ignore
-      }
-    }
     setOpen(nextOpen);
   };
 
@@ -67,13 +59,6 @@ export default function CourseEnquiryPopup({
   // Automatically pops up after exactly 3 seconds
   useEffect(() => {
     if (!autoTrigger) return;
-
-    const storageKey = `enquiry_popup_dismissed_${course}`;
-    try {
-      if (sessionStorage.getItem(storageKey) === "true") return;
-    } catch {
-      // ignore
-    }
 
     const timer = window.setTimeout(() => {
       setOpen(true);
