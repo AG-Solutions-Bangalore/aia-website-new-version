@@ -18,9 +18,6 @@ const CorporateDeliver = lazy(
 const CorporateCarousel = lazy(
   () => import("@/components/corporate-training/corporate-carousel"),
 );
-const CamsConnection = lazy(
-  () => import("@/components/courses/cams/cams-connection"),
-);
 const CorporateHighlight = lazy(
   () => import("@/components/corporate-training/corporate-highlight"),
 );
@@ -40,7 +37,6 @@ const lazySectionOrder = [
   "quote1",
   "deliver",
   "carousel",
-  "connection",
   "quote2",
   "highlight",
   "faq",
@@ -55,7 +51,6 @@ const CorporateTraining = () => {
     quote1: { current: null },
     deliver: { current: null },
     carousel: { current: null },
-    connection: { current: null },
     quote2: { current: null },
     highlight: { current: null },
     faq: { current: null },
@@ -170,17 +165,6 @@ const CorporateTraining = () => {
         {visible.carousel && (
           <Suspense fallback={null}>
             <CorporateCarousel />
-          </Suspense>
-        )}
-      </div>
-
-      <div ref={refs.connection} className="min-h-px">
-        {visible.connection && (
-          <Suspense fallback={null}>
-            <CamsConnection
-              path="how_it_works_corporate.webp"
-              title="Here's Why Top Organizations Partner With Us"
-            />
           </Suspense>
         )}
       </div>

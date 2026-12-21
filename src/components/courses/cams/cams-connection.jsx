@@ -105,10 +105,10 @@ const CamsConnection = ({
   buttonText = "Know More",
   buttonColors = [],
 }) => {
+  if (!images.length) return null;
+
   return (
     <section className="py-12 md:py-16 my-4 md:my-8">
-      {images.length > 0 && (
-        <>
           <div className="px-4">
             <SectionHeading
               title={title || ""}
@@ -263,8 +263,6 @@ const CamsConnection = ({
               );
             })}
           </div>
-        </>
-      )}
     </section>
   );
 };
