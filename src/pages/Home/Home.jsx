@@ -138,7 +138,7 @@ export default function Home() {
         <CourseYoutubeLecture
           courseSlug="home"
           title="Watch & Learn! Everything You Need to"
-          highlight1="Crack the CFE, CIA , CISA & CAMS"
+          highlight1="Crack the CFE, CIA, CISA & CAMS"
         />
       </LazySection>
 
