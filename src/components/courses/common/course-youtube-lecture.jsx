@@ -14,6 +14,7 @@ const CourseYoutubeLecture = ({
   title,
   highlight1,
   description,
+  titleClass,
 }) => {
   const [activeTab, setActiveTab] = useState("");
   const scrollContainerRef = useRef(null);
@@ -96,6 +97,7 @@ const CourseYoutubeLecture = ({
           highlight1={highlight1}
           description={description}
           align="center"
+          titleClass={titleClass}
         />
         {tabs.length > 0 && (
           <div className="mb-8 border-b border-gray-200">
