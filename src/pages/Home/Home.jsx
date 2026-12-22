@@ -139,6 +139,7 @@ export default function Home() {
           courseSlug="home"
           title="Watch & Learn! Everything You Need to"
           highlight1="Crack the CFE, CIA, CISA & CAMS"
+          titleClass="md:text-3xl!"
         />
       </LazySection>
 
