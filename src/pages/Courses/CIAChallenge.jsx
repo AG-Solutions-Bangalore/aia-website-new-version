@@ -94,7 +94,8 @@ const CIAChallenge = () => {
         <CourseResult
           course="CIAC"
           queryKey="cia-challenge-certificates"
-          title={"CIA Challenge Exam Results<br className='hidden md:inline' /> by AIA Professionals"}
+          title={"CIA Challenge Exam Results by AIA Professionals"}
+          titleClass="lg:whitespace-nowrap"
           description="Actual score results of professionals who cleared the CIA Challenge Exam through AIA’s structured, exam-focused preparation."
         />
       </LazySection>

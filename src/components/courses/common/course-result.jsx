@@ -9,7 +9,7 @@ import { TestimonialsSectionColor } from "@/components/home/testimonialsection-c
 import { getImageTitle, getLinkTitle } from "@/utils/seoTitles";
 import { normalizeExternalUrl } from "@/routes/route-path";
 
-const CourseResult = ({ course, queryKey, title, description }) => {
+const CourseResult = ({ course, queryKey, title, description, titleClass }) => {
   const {
     data: certificatesData,
     isLoading,
@@ -121,6 +121,7 @@ const CourseResult = ({ course, queryKey, title, description }) => {
         description={description}
         testimonials={testimonials}
         customDuration={40}
+        titleClass={titleClass}
         imageclassName="w-[280px] h-[180px] md:w-[340px] md:h-[220px]"
       />
     </div>
