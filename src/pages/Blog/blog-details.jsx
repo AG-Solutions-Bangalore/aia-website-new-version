@@ -11,7 +11,7 @@ import OptimizedImage from "@/components/common/optmized-image";
 import { normalizeHtmlInternalLinks } from "@/routes/route-path";
 
 /**
- * @file src/pages/Blog/blog-details.jsx
+ * @file src/pages/Blogs/blog-details.jsx
  * @description Dynamic Blog Details Page displaying article body, table of contents, author/date
  * metadata, newsletter opt-in, FAQs, related articles, and recent passout student carousel.
  *
