@@ -37,6 +37,8 @@ export default function Footer() {
                 <li key={idx} className="group">
                   <Link
                     to={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     title={getLinkTitle(link.href)}
                     className="flex items-center gap-3 text-gray-300 hover:text-[#fa8017] transition-all duration-300 text-sm"
                   >
@@ -71,6 +73,8 @@ export default function Footer() {
                   <li key={idx} className="group">
                     <Link
                       to={course.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       title={getLinkTitle(course.href)}
                       className="flex items-center gap-3 text-gray-300 hover:text-[#fa8017] transition-all duration-300 text-sm"
                     >
@@ -99,6 +103,8 @@ export default function Footer() {
                   <li key={idx} className="group">
                     <Link
                       to={resource.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       title={getLinkTitle(resource.href)}
                       className="flex items-center gap-3 text-gray-300 hover:text-[#fa8017] transition-all duration-300 text-sm"
                     >
@@ -133,6 +139,8 @@ export default function Footer() {
               </p>
               <a
                 href="tel:+01294174177" title="tel:+01294174177"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-[#fa8017] transition-colors duration-300"
               >
                 <svg
@@ -156,12 +164,16 @@ export default function Footer() {
                 <div className="text-sm space-y-2 min-w-0">
                   <a
                     href="mailto:support@aia.in.net" title="mailto:support@aia.in.net"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="block text-gray-300 hover:text-[#fa8017] transition-colors duration-300 break-words"
                   >
                     support@aia.in.net
                   </a>
                   <a
                     href="mailto:contact@aia.in.net" title="mailto:contact@aia.in.net"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="block text-gray-300 hover:text-[#fa8017] transition-colors duration-300 break-words"
                   >
                     contact@aia.in.net

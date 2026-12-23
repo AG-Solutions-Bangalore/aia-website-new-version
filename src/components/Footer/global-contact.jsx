@@ -44,6 +44,8 @@ const ContactCard = ({ country, contacts }) => {
             <div className="group/number flex items-center gap-2">
               <a
                 href={`tel:${tel}`} title={`tel:${tel}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-[12px] text-gray-300 hover:text-[#fa8017] leading-none whitespace-nowrap"
               >
                 {number}
@@ -85,6 +87,8 @@ const ContactCard = ({ country, contacts }) => {
               {tel && (
                 <a
                   href={`tel:${tel}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="min-h-10 min-w-10 bg-[#FDBA74]/15 border border-[#FDBA74]/30 rounded-md flex items-center justify-center text-[#FDBA74] hover:bg-[#F3831C] hover:text-white transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBA74]"
                   aria-label={`Call ${number}`} title={`Call ${number}`}
                 >
