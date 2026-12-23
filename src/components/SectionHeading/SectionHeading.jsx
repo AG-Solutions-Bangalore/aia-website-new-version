@@ -95,18 +95,7 @@ const SectionHeading = ({
         )}
       </div>
 
-      {/* <div className="md:hidden">
-        <div
-          className={`text-gray-600 text-[16px] leading-relaxed mx-auto ${
-            isCenter ? "text-center" : "text-left"
-          } ${descriptionClass}`}
-        >
-          <p className="text-justify">
-            {description}
-            {description1}
-          </p>
-        </div>
-      </div> */}
+      
       <div className="lg:hidden">
         <div
           className={`text-gray-600 text-[16px] leading-relaxed mx-auto ${textAlignment
@@ -153,28 +142,4 @@ const SectionHeading = ({
   );
 };
 export default SectionHeading;
-// -------------------------------EXAMPLE---------------------------------------
-{
-  /* <SectionHeading
-  align="center"
-  beforeheading="Our Global Learning Community"
 
-  title="Trusted by Learners"
-  highlight1="Across"
-  highlight="the Globe"
-
-  description="Real experiences shared by professionals on how AIA helped them achieve their certification goals."
-  description1="Thousands of professionals from audit, finance, compliance, and risk trust our structured learning approach."
-
-  wrapperClass="mb-10"
-
-  titleClass="text-3xl md:text-5xl font-bold"
-  highlightClass="text-2xl md:text-4xl font-semibold"
-
-  descriptionClass="max-w-3xl mx-auto text-gray-600"
-
-  beforeHeadingClass="text-sm tracking-widest text-[#F3831C] font-semibold"
-
-  underlineColor="#0F3652"
-/> */
-}

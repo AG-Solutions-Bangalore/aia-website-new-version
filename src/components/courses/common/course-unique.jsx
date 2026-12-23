@@ -46,12 +46,9 @@ export default function CourseUnique({
             title={heading}
             highlight1={highlight}
             align="center"
+            description={description}
           />
         </div>
-
-        <p className="text-center max-w-4xl mx-auto mb-8 md:mb-12 lg:mb-16 text-sm md:text-base text-[#0F3652] px-2">
-          {description}
-        </p>
 
         {/* Mobile: Single column, Tablet/Desktop: Two columns */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-8 md:gap-x-8 md:gap-y-12 lg:gap-x-8 lg:gap-y-16 relative">
