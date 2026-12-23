@@ -218,9 +218,7 @@ export default defineConfig({
       filter: compressionFilter,
     }),
   ],
-  server: {
-    port: 5175,
-  },
+
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
