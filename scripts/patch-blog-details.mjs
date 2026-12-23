@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-const f = 'src/pages/Blog/blog-details.jsx';
+const f = 'src/pages/Blogs/blog-details.jsx';
 let content = fs.readFileSync(f, 'utf8');
 
 const p = content.indexOf('const demoteBodyHeadings =');

@@ -11,6 +11,7 @@ export function TestimonialsSectionColor({
   className,
   sucessstory,
   imageclassName,
+  titleClass,
 }) {
   const marqueeRef = useRef(null);
   const [duration, setDuration] = useState(40);
@@ -44,7 +45,7 @@ export function TestimonialsSectionColor({
             title={title}
             description={description}
             align="center"
-            titleClass="text-white text-[1rem] md:text-3xl"
+            titleClass={cn("text-white text-[1rem] md:text-3xl", titleClass)}
             descriptionClass="text-white"
             underlineColor="#fff"
           />
