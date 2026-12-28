@@ -1,7 +1,6 @@
 import {
   memo,
   Suspense,
-  useCallback,
   useEffect,
   useRef,
   useState,
@@ -55,9 +54,8 @@ const LazySection = memo(function LazySection({
   );
   const [isVisible, setIsVisible] = useState(shouldPrerender);
   const [, startTransition] = useTransition();
-  const [reservedHeight, setReservedHeight] = useState(preload ? undefined : minHeight);
+  const skeletonHeight = preload ? undefined : minHeight;
   const ref = useRef(null);
-  const [contentNode, setContentNode] = useState(null);
   const hasRendered = useRef(false);
 
   useEffect(() => {
@@ -149,35 +147,6 @@ const LazySection = memo(function LazySection({
     };
   }, [canObserve, preload, priority, rootMargin, shouldPrerender]);
 
-  const handleContentRef = useCallback((node) => {
-    setContentNode(node);
-  }, []);
-
-  useEffect(() => {
-    if (!contentNode) return;
-
-    const releaseIfReady = () => {
-      if (contentNode.getBoundingClientRect().height > 0) {
-        setReservedHeight(undefined);
-        return true;
-      }
-      return false;
-    };
-
-    if (releaseIfReady()) return;
-
-    if (!isBrowser || !("ResizeObserver" in window)) return;
-
-    const resizeObserver = new ResizeObserver(() => {
-      if (releaseIfReady()) {
-        resizeObserver.disconnect();
-      }
-    });
-
-    resizeObserver.observe(contentNode);
-    return () => resizeObserver.disconnect();
-  }, [contentNode]);
-
   const content =
     withQuery && QueryProvider ? (
       <QueryProvider>{children}</QueryProvider>
@@ -186,22 +155,19 @@ const LazySection = memo(function LazySection({
     );
 
   return (
-    <div
-      ref={ref}
-      style={reservedHeight ? { minHeight: reservedHeight } : undefined}
-    >
+    <div ref={ref}>
       {isVisible ? (
         <Suspense
           fallback={
-            <SectionSkeleton height={reservedHeight}>
+            <SectionSkeleton height={skeletonHeight}>
               {staticFallback}
             </SectionSkeleton>
           }
         >
-          <div ref={preload ? undefined : handleContentRef}>{content}</div>
+          <div>{content}</div>
         </Suspense>
       ) : (
-        <SectionSkeleton height={reservedHeight}>{staticFallback}</SectionSkeleton>
+        <SectionSkeleton height={skeletonHeight}>{staticFallback}</SectionSkeleton>
       )}
     </div>
   );

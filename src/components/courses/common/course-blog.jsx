@@ -112,11 +112,11 @@ const CourseBlog = ({ course, title }) => {
                           <img
                             src={imageUrl}
                             alt={blog.blog_images_alt || blog.blog_heading} title={blog.blog_images_alt || blog.blog_heading}
-                            className="h-auto w-full object-contain transition-transform duration-300 lg:group-hover:scale-105 lg:grayscale lg:hover:grayscale-0 "
+                            className="aspect-video w-full object-contain transition-transform duration-300 lg:group-hover:scale-105 lg:grayscale lg:hover:grayscale-0 "
                             onError={(e) => {
                               e.target.src = noImageUrl;
                             }}
-                             loading="lazy"
+                            loading="lazy"
                           />
                           <div className="absolute bottom-2 right-2 rounded-md bg-[#F76B25] px-2 py-1 text-xs font-semibold text-white">
                             {blog.blog_course}

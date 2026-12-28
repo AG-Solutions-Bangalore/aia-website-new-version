@@ -5,7 +5,6 @@ import BlogSubscribeSection from "@/components/blog/blog-subscription";
 import DeferredPopUp from "@/components/common/deferred-popup";
 import CourseTopStudent from "@/components/home/home-pr-carousel";
 import SectionHeadingH1 from "@/components/SectionHeading/SectionHeadingH1";
-import { isReactSnapPrerender } from "@/lib/prerender";
 import {
   getAllDynamicBlogSummaries,
   getDynamicImageBase,
@@ -23,7 +22,8 @@ import {
 import { useEffect, useState } from "react";
 
 const Blog = () => {
-  const isPrerendering = isReactSnapPrerender();
+  // Hydrate the full server catalog before switching to the interactive preview.
+  const [isPrerendering, setIsPrerendering] = useState(true);
   // SSG seed: during build-time prerendering, `loadDynamicData()` has already
   // populated the catalog, so the SSR pass renders every article card (links,
   // headings, descriptions) directly into static HTML. In the browser, the same
@@ -81,6 +81,7 @@ const Blog = () => {
   };
 
   useEffect(() => {
+    setIsPrerendering(false);
     fetchBlogs();
   }, []);
 

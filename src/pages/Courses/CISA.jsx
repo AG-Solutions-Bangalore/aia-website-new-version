@@ -81,22 +81,22 @@ const CISA = () => {
       </LazySection> */}
 
       {/* Eligibility Requirements */}
-      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="CISA eligibility requirements" description="Understand the eligibility requirements and preparation path for the CISA certification." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="CISA eligibility requirements" description="Understand the eligibility requirements and preparation path for the CISA certification." />}>
         <CisaEligibility />
       </LazySection>
 
       {/* Journey Guide */}
-      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="The CISA certification journey" description="Follow a structured path to prepare for the CISA certification with AIA." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="The CISA certification journey" description="Follow a structured path to prepare for the CISA certification with AIA." />}>
         <CisaJourney />
       </LazySection>
 
       {/* Why AIA / Key Advantages (Diamonds) */}
-      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="Why choose AIA for CISA preparation?" description="Build practical information systems audit knowledge with structured CISA preparation and expert guidance." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="Why choose AIA for CISA preparation?" description="Build practical information systems audit knowledge with structured CISA preparation and expert guidance." />}>
         <CisaWhyAia />
       </LazySection>
 
       {/* Reflections / Testimonials */}
-      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="Unfiltered Reflections from AIA-Trained Professionals" description="Read reflections shared by professionals after completing their CISA journey with AIA." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="Unfiltered Reflections from AIA-Trained Professionals" description="Read reflections shared by professionals after completing their CISA journey with AIA." />}>
         <WhatsappCarosal
           title="Unfiltered Reflections from AIA-Trained Professionals"
           description="Heartfelt messages shared by professionals after completing their journey with AIA. Each message reflects a different experience. These reflections provide a genuine view of what preparation looks like in real situations, beyond structured testimonials."
@@ -105,17 +105,17 @@ const CISA = () => {
       </LazySection>
 
       {/* Highlights / Accreditations */}
-      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="CISA course highlights" description="Explore the features and support included in AIA’s CISA course." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="CISA course highlights" description="Explore the features and support included in AIA’s CISA course." />}>
         <CisaHighlight />
       </LazySection>
 
       {/* Custom India Map & States List */}
-      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="CISA course locations" description="Find AIA CISA training and support locations." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="CISA course locations" description="Find AIA CISA training and support locations." />}>
         <CisaIndiaMap />
       </LazySection>
 
       {/* Google Reviews */}
-      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="CISA student reviews" description="Read experiences from AIA learners preparing for the CISA certification." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="CISA student reviews" description="Read experiences from AIA learners preparing for the CISA certification." />}>
         <CourseReview
           slug="home"
           title="300+ Professional Experiences Shared"
@@ -124,7 +124,7 @@ const CISA = () => {
       </LazySection>
 
       {/* YouTube Success Interviews */}
-      <LazySection minHeight={480} prerender={false} staticFallback={<DeferredCopy title="Hear from Our Recently Qualified Professionals on YouTube" description="Watch CISA professionals share exam strategies and career insights." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="Hear from Our Recently Qualified Professionals on YouTube" description="Watch CISA professionals share exam strategies and career insights." />}>
         <CourseYoutube
           courseSlug="cisa"
           title="Hear from Our Recently Qualified Professionals on YouTube"
@@ -133,13 +133,14 @@ const CISA = () => {
       </LazySection>
 
       {/* Know Your Trainer */}
-      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="CISA study resources" description="Access AIA study resources to support your CISA preparation." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="CISA study resources" description="Access AIA study resources to support your CISA preparation." />}>
         <Pdf />
       </LazySection>
 
       {/* Video Concept Lectures */}
-      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="Master CISA Concepts with AIA’s Video Learning Series" description="Explore concise video sessions covering key CISA topics." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="Master CISA Concepts with AIA’s Video Learning Series" description="Explore concise video sessions covering key CISA topics." />}>
         <CourseYoutubeLecture
+          showVideoSkeleton
           courseSlug="cisa"
           title="Master CISA Concepts with AIA’s Video Learning Series"
           description="Explore concise video sessions by Puneet Sir covering key CISA topics, simplified for practical clarity and exam-focused understanding."
@@ -147,12 +148,12 @@ const CISA = () => {
       </LazySection>
 
       {/* Curriculum Accordion/Tabs */}
-      <LazySection minHeight={650} prerender={false} staticFallback={<DeferredCopy title="CISA Certification Curriculum" description="Explore the five CISA domains, information systems audit process, IT governance, implementation, operations, resilience, and protection of information assets." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="CISA Certification Curriculum" description="Explore the five CISA domains, information systems audit process, IT governance, implementation, operations, resilience, and protection of information assets." />}>
         <CisaCourseCurriculum />
       </LazySection>
 
       {/* Curriculum Results certificates */}
-      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="CISA exam results" description="See exam results and certification outcomes from AIA CISA professionals." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="CISA exam results" description="See exam results and certification outcomes from AIA CISA professionals." />}>
         <CourseResult
           course="cisa"
           queryKey="cisa-certificates"
@@ -162,17 +163,17 @@ const CISA = () => {
       </LazySection>
 
       {/* Study Materials & ISACA Prep Kit slider */}
-      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="CISA study materials and LMS" description="Access online training, study materials, and certification course support for CISA learners." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="CISA study materials and LMS" description="Access online training, study materials, and certification course support for CISA learners." />}>
         <CisaCourseLms image="lms_CISA.webp" />
       </LazySection>
 
       {/* Unique features checklist */}
-      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="AIA CISA course benefits" description="See how AIA supports learners preparing for the CISA certification." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="AIA CISA course benefits" description="See how AIA supports learners preparing for the CISA certification." />}>
         <CisaUnique />
       </LazySection>
 
       {/* Achievers list */}
-      <LazySection minHeight={500} prerender={false} staticFallback={<DeferredCopy title="Meet the Professionals Who Earned Their CISA Credential" description="Meet AIA achievers who advanced their careers by earning the CISA credential." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="Meet the Professionals Who Earned Their CISA Credential" description="Meet AIA achievers who advanced their careers by earning the CISA credential." />}>
         <CourseAchivers
           slug="cisa"
           title="From Aspirants to Globally Certified Professionals - Our Recent Achievers"
@@ -181,12 +182,12 @@ const CISA = () => {
       </LazySection>
 
       {/* Blogs */}
-      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="Expert articles, exam tips, and real-world insights for CISA aspirants." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="Expert articles, exam tips, and real-world insights for CISA aspirants." />}>
         <HomeBlog />
       </LazySection>
 
       {/* Right Choice Connection */}
-      <LazySection minHeight={420} prerender={false} staticFallback={<DeferredCopy title="The Right Certification Starts With The Right Choice" description="Find the certification that aligns with your background and career stage." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="The Right Certification Starts With The Right Choice" description="Find the certification that aligns with your background and career stage." />}>
         <CamsConnection
           title="The Right Certification Starts With The Right Choice"
           description="Find the certification that aligns with your background and career stage"
@@ -201,16 +202,16 @@ const CISA = () => {
       </LazySection>
 
       {/* Alumni Work marquee */}
-      <LazySection minHeight={300} prerender={false} staticFallback={<DeferredCopy title="AIA Alumni Network" description="Connect with professionals who studied with AIA." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="AIA Alumni Network" description="Connect with professionals who studied with AIA." />}>
         <HomeAlumniWork />
       </LazySection>
 
-      <LazySection minHeight={450} prerender={false} staticFallback={<DeferredCopy title="Talk to us about CISA preparation" description="Ask AIA about CISA training, enrolment, and course support." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="Talk to us about CISA preparation" description="Ask AIA about CISA training, enrolment, and course support." />}>
         <CourseEnquiryForm course="CISA" />
       </LazySection>
 
       {/* FAQs */}
-      <LazySection minHeight={350} prerender={false} staticFallback={<DeferredCopy title="CISA Certification FAQs" description="Find answers about CISA certification, exam preparation, registration, and AIA course support." />}>
+      <LazySection preload staticFallback={<DeferredCopy title="CISA Certification FAQs" description="Find answers about CISA certification, exam preparation, registration, and AIA course support." />}>
         <CisaFaq />
       </LazySection>
     </div>

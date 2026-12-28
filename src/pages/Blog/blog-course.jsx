@@ -1,7 +1,8 @@
 import { BASE_URL, IMAGE_PATH } from "@/api/base-url";
 import axios from "axios";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import React, { useCallback, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 
 const BlogCard = React.memo(({ blog, imageBaseUrl, onClick }) => {
@@ -31,7 +32,7 @@ const BlogCard = React.memo(({ blog, imageBaseUrl, onClick }) => {
                 : `${IMAGE_PATH}/no_image.jpg`
             }
             alt={blog.blog_images_alt || blog.blog_heading} title={blog.blog_images_alt || blog.blog_heading}
-            className="w-full h-full object-cover  rounded-md border-2 border-[#0F3652] "
+            className="w-full aspect-video object-contain rounded-md border-2 border-[#0F3652]"
             onError={handleImageError}
             loading="lazy"
           />
@@ -137,68 +138,28 @@ const COURSE_NAME_MAP = {
 const BlogCourse = () => {
   const { courseName } = useParams();
   const course = courseName?.toUpperCase();
-  const [blogs, setBlogs] = useState([]);
-  const [filteredBlogs, setFilteredBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [imageBaseUrl, setImageBaseUrl] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-  useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        setLoading(true);
-        const response = await axios.get(`${BASE_URL}/api/getAllBlogs`);
-        const allBlogs = response.data.data || [];
-        setBlogs(allBlogs);
-
-        const blogImageConfig = response.data.image_url?.find(
-          (item) => item.image_for === "Blog",
-        );
-        if (blogImageConfig) {
-          setImageBaseUrl(blogImageConfig.image_url);
-        }
-      } catch (error) {
-        console.error("Error fetching blogs:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBlogs();
-  }, []);
-
-  useEffect(() => {
-    if (!blogs.length) return;
-
-    const filterBlogs = () => {
-      const query = searchQuery.toLowerCase().trim();
-
-      if (!query) {
-        const courseBlogs = blogs.filter(
-          (blog) =>
-            blog.blog_course?.toLowerCase() === courseName?.toLowerCase(),
-        );
-
-        const formattedBlogs = courseBlogs.map((blog) => ({
-          ...blog,
-          blog_course: blog.blog_course?.toUpperCase(),
-        }));
-
-        setFilteredBlogs(formattedBlogs);
-        return;
-      }
-      const filtered = blogs.filter(
-        (blog) =>
-          blog.blog_course == course &&
-          (blog.blog_heading?.toLowerCase().includes(query) ||
-            blog.blog_short_description?.toLowerCase().includes(query) ||
-            blog.blog_content?.toLowerCase().includes(query)),
-      );
-      setFilteredBlogs(filtered);
-    };
-
-    filterBlogs();
-  }, [searchQuery, blogs, course, courseName]);
-
+  const { data, isLoading: loading, isError } = useQuery({
+    queryKey: ["blog-course", courseName],
+    queryFn: async () => {
+      const response = await axios.get(BASE_URL + "/api/getAllBlogs");
+      return {
+        blogs: (response.data.data || []).filter(
+          (blog) => blog.blog_course?.toLowerCase() === courseName?.toLowerCase(),
+        ),
+        imageBase: response.data.image_url?.find((item) => item.image_for === "Blog")?.image_url,
+      };
+    },
+    refetchOnMount: "always",
+  });
+  const imageBaseUrl = data?.imageBase || "";
+  const filteredBlogs = useMemo(() => {
+    const query = searchQuery.toLowerCase().trim();
+    return (data?.blogs || [])
+      .filter((blog) => !query || [blog.blog_heading, blog.blog_short_description, blog.blog_content]
+        .some((text) => text?.toLowerCase().includes(query)))
+      .map((blog) => ({ ...blog, blog_course: course }));
+  }, [data, searchQuery, course]);
 
   const displayCategoryName = useMemo(() => {
     if (!course) return "";
@@ -245,7 +206,9 @@ const BlogCourse = () => {
           </div>
         </div>
 
-        {filteredBlogs.length === 0 ? (
+        {isError && !data ? (
+          <p role="alert">Failed to load articles. Please try again later.</p>
+        ) : filteredBlogs.length === 0 ? (
           <EmptyState
             searchQuery={searchQuery}
             categoryName={displayCategoryName}

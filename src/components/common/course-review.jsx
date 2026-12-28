@@ -3,9 +3,7 @@ import { fetchTestimonials } from "@/api/testimonials";
 import SectionHeading from "@/components/SectionHeading/SectionHeading";
 import { useQuery } from "@tanstack/react-query";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import Skeleton from "react-loading-skeleton";
-import "react-loading-skeleton/dist/skeleton.css";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 const ServiceCard = ({ testimonial, i, progress, total, imageUrl }) => {
   const start = i / total;
@@ -83,9 +81,6 @@ const ServiceCard = ({ testimonial, i, progress, total, imageUrl }) => {
 
 const CourseReview = ({ slug, slugs, title, limit = 5 }) => {
   const containerRef = useRef(null);
-  const [testimonials, setTestimonials] = useState([]);
-  const [imageUrl, setImageUrl] = useState("");
-
   const courses = slugs || (slug ? [slug] : []);
 
   const { data, isLoading, isError } = useQuery({
@@ -93,33 +88,16 @@ const CourseReview = ({ slug, slugs, title, limit = 5 }) => {
     queryFn: () => fetchTestimonials(courses),
   });
 
-  useEffect(() => {
-    if (data) {
-      const studentImageUrlObj = data.image_url?.find(
-        (item) => item.image_for === "Student"
-      );
-
-      setImageUrl(studentImageUrlObj?.image_url || "");
-
-      const allTestimonials = data.data || [];
-      setTestimonials(limit ? allTestimonials.slice(0, limit) : allTestimonials);
-    }
-  }, [data, limit]);
+  const imageUrl = data?.image_url?.find((item) => item.image_for === "Student")?.image_url || "";
+  const allTestimonials = data?.data || [];
+  const testimonials = limit ? allTestimonials.slice(0, limit) : allTestimonials;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start center", "end center"],
   });
 
-  if (isLoading) {
-    return (
-      <div className="max-w-340 mx-auto px-4 py-12">
-        <Skeleton height={500} />
-      </div>
-    );
-  }
-
-  if (isError || testimonials.length === 0) {
+  if (isError || (!isLoading && testimonials.length === 0)) {
     return null;
   }
   // Minimal Course entity WITHOUT ratings/reviews: the testimonials API
@@ -167,6 +145,9 @@ const CourseReview = ({ slug, slugs, title, limit = 5 }) => {
         </div>
 
         <div ref={containerRef} className="relative space-y-6">
+          {isLoading && Array.from({ length: limit || 1 }, (_, index) => (
+            <div key={index} aria-hidden="true" className="min-h-[340px] lg:min-h-[400px] rounded-3xl bg-slate-100 animate-pulse" />
+          ))}
           {testimonials.map((testimonial, i) => (
             <ServiceCard
               key={testimonial.id}

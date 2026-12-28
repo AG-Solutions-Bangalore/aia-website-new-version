@@ -259,6 +259,9 @@ const CourseMap = ({ courseCode }) => {
       /> */}
       <img
         src={`${IMAGE_PATH}/map.webp`}
+        width={2000}
+        height={851}
+        className="block w-full h-auto"
         alt="Academy of Internal Audit Global Presence Map" title="Academy of Internal Audit Global Presence Map"
         loading="lazy"
       />

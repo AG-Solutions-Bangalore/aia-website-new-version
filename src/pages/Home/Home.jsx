@@ -33,37 +33,29 @@ const CamsRoadmapDialog = lazy(() =>
   import("@/components/common/CamsRoadmapDialog")
 );
 
-const homeSectionProps = {
-  prerender: false,
-  deferUntilIdle: false,
-  idleDelay: 2400,
-  idleTimeout: 1200,
-  rootMargin: "120px",
-};
-
 export default function Home() {
   return (
     <div className="font-sans text-gray-800">
       <DeferredPopUp slug="home" />
 
       <HomeHero slug="home" bottombar="true" />
-      <LazySection {...homeSectionProps} prerender minHeight="400px">
+      <LazySection minHeight="400px">
         <HomeAbout />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="300px" rootMargin="0px">
+      <LazySection preload>
         <HomeContact />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="340px">
+      <LazySection preload>
         <HomeCourses />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="400px">
+      <LazySection preload>
         <HomePassout />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="100px">
+      <LazySection preload>
         <section className="bg-slate-50 border-y border-slate-200 py-10 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#0F3652] mb-5 leading-snug">
@@ -79,18 +71,18 @@ export default function Home() {
         </section>
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="500px">
+      <LazySection preload>
         <HomeResults
           title="We Stand by Results - Actual Certificates Earned by AIA Learners"
           description="Actual certificates earned by professionals across CFE, CIA, and CAMS after structured preparation with AIA."
         />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="300px">
+      <LazySection preload>
         <HomeAccredited />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="400px">
+      <LazySection preload>
         <WhatsappCarosal
           course="all"
           title="Unfiltered Reflections from AIA-Trained Professionals"
@@ -98,7 +90,7 @@ export default function Home() {
         />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="200px">
+      <LazySection preload>
         <section className="bg-[#0F3652] py-12 px-4 border-t border-white/10">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-6 leading-snug">
@@ -114,27 +106,27 @@ export default function Home() {
         </section>
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="400px">
+      <LazySection preload>
         <HomeReview />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="350px">
+      <LazySection preload>
         <AllYoutube />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="300px">
+      <LazySection preload>
         <HomeCorporatePartner />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="300px">
+      <LazySection preload>
         <HomePrCarousel />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="300px">
+      <LazySection preload>
         <HomeAlumniWork />
       </LazySection>
 
-      <LazySection {...homeSectionProps} minHeight="400px">
+      <LazySection preload>
         <CourseYoutubeLecture
           courseSlug="home"
           title="Watch & Learn! Everything You Need to"
@@ -143,11 +135,11 @@ export default function Home() {
         />
       </LazySection>
 
-      <LazySection {...homeSectionProps} prerender minHeight="400px">
+      <LazySection minHeight="400px">
         <HomeBlogs />
       </LazySection>
 
-      <LazySection {...homeSectionProps} prerender minHeight="300px">
+      <LazySection minHeight="300px">
         <HomeFaq />
       </LazySection>
     </div>

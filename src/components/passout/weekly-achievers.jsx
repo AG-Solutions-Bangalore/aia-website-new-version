@@ -3,8 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import Skeleton from "react-loading-skeleton";
-import "react-loading-skeleton/dist/skeleton.css";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import { CardCarousel } from "../ui/card-carousel";
 
@@ -81,51 +79,7 @@ const WeeklyAchievers = ({
     }));
   }, [achieversData]);
 
-  if (isLoading) {
-    return (
-      <div className="relative w-full  py-8">
-        <div className="absolute inset-0 overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, #888 1px, transparent 1px), linear-gradient(to bottom, #888 1px, transparent 1px)",
-              backgroundSize: "50px 50px",
-            }}
-          ></div>
-          <div
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 70% 30%, #7c3aed 1px, transparent 1.5px), radial-gradient(circle at 30% 70%, #db2777 1px, transparent 1.5px)",
-              backgroundSize: "60px 60px",
-              animation: "moveBackground 20s infinite alternate",
-            }}
-          ></div>
-        </div>
-
-        <div className="max-w-340 mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-          <div className="mb-8 text-center gap-4">
-            <div className="relative z-30">
-              <Skeleton height={40} width={400} className="mx-auto" />
-              <Skeleton height={20} width={200} className="mx-auto mt-2" />
-            </div>
-          </div>
-
-          <div className="flex justify-center gap-4">
-            {[...Array(4)].map((_, index) => (
-              <div key={index} className="w-64 h-80">
-                <Skeleton height={320} width={256} />
-                <Skeleton height={20} width={150} className="mt-2" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (isError || !images.length) return null;
+  if (isError || (!isLoading && !images.length)) return null;
 
   const selectedImage =
     selectedIndex !== null ? images[selectedIndex] : null;
@@ -145,14 +99,24 @@ const WeeklyAchievers = ({
 
       <div className="max-w-340 mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         <SectionHeading title={title} description={description} description1={description1} align="center" />
-        <CardCarousel
-          studentData={images}
-          autoplayDelay={3000}
-          showPagination={true}
-          showNavigation={true}
-          className="showcase-student-carousel relative z-0"
-          onSlideClick={(index) => setSelectedIndex(index)}
-        />
+        {isLoading ? (
+          <div className="px-4 pt-6 pb-[74px]" aria-busy="true">
+            <div className="mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[30px] lg:gap-10 animate-pulse">
+              <div className="aspect-[4/5] bg-slate-100" />
+              <div className="hidden sm:block aspect-[4/5] bg-slate-100" />
+              <div className="hidden lg:block aspect-[4/5] bg-slate-100" />
+            </div>
+          </div>
+        ) : (
+          <CardCarousel
+            studentData={images}
+            autoplayDelay={3000}
+            showPagination={true}
+            showNavigation={true}
+            className="showcase-student-carousel relative z-0"
+            onSlideClick={(index) => setSelectedIndex(index)}
+          />
+        )}
       </div>
 
       {selectedImage && (

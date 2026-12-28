@@ -184,6 +184,19 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
   let ogImage = SITE_LOGO;
   let articleLcpImageUrl = "";
 
+  const category = cleanPath.match(/^\/blogs\/course\/([^/]+)$/)?.[1];
+  if (category) {
+    const blogs = getAllDynamicBlogSummaries().filter(
+      (blog) => blog.blog_course?.toLowerCase() === category,
+    );
+    if (blogs.length) {
+      queryClient.setQueryData(["blog-course", category], {
+        blogs,
+        imageBase: getDynamicImageBase("Blog"),
+      });
+    }
+  }
+
   // Pre-populate blog query cache for /blogs/:slug
   const blogMatch = cleanPath.match(/^\/blogs\/([^/]+)$/);
   if (blogMatch && blogMatch[1] !== "course") {
@@ -500,6 +513,7 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
       "/",
       ...Object.keys(ROUTE_SEO),
       ...dynamicUrls,
+      ...["CFE-1", "CFE-3", "CFE-4"].map((module) => "/cfe-free-resource/" + module),
       ...discovered,
     ]),
     data: { url },
