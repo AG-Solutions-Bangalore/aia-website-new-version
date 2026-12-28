@@ -82,16 +82,36 @@ export const localBusinessSchema: Thing = {
   name: `${SITE_NAME} HQ`,
   image: `${SITE_ORIGIN}/android-chrome-512x512.png`,
   telephone: SITE_PHONE,
-  priceRange: "5000",
+  priceRange: "₹35,400 - ₹1,25,000",
   url: SITE_ORIGIN,
   address: {
     "@type": "PostalAddress",
     streetAddress: "C826-828, Vipul Plaza, Sector-81",
     addressLocality: "Faridabad",
-    addressRegion: "Delhi - NCR",
+    addressRegion: "Haryana",
     postalCode: "121002",
     addressCountry: "IN",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 28.388809,
+    longitude: 77.348773,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
+      opens: "09:00",
+      closes: "18:00",
+    },
+  ],
   parentOrganization: { "@id": `${SITE_ORIGIN}#organization` },
 } as Thing;
 
