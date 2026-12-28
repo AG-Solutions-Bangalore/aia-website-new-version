@@ -33,6 +33,10 @@ const CamsRoadmapDialog = lazy(() =>
   import("@/components/common/CamsRoadmapDialog")
 );
 
+const homeSectionProps = {
+  preload: true,
+};
+
 export default function Home() {
   return (
     <div className="font-sans text-gray-800">
@@ -43,46 +47,46 @@ export default function Home() {
         <HomeAbout />
       </LazySection>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="320px">
         <HomeContact />
       </LazySection>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="360px">
         <HomeCourses />
       </LazySection>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="400px">
         <HomePassout />
       </LazySection>
 
-      <LazySection preload>
-        <section className="bg-slate-50 border-y border-slate-200 py-10 px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#0F3652] mb-5 leading-snug">
-              Get Access to the free CFE 60-day roadmap in your inbox.
-            </h2>
-            <Suspense fallback={null}>
+      <section className="bg-slate-50 border-y border-slate-200 py-10 px-4">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#0F3652] mb-5 leading-snug">
+            Get Access to the free CFE 60-day roadmap in your inbox.
+          </h2>
+          <div className="min-h-12 flex justify-center">
+            <Suspense fallback={<div className="h-12" aria-hidden="true" />}>
               <CfeRoadmapDialog
                 buttonlabel="Download Now"
                 buttonClassName="bg-[#F3831C] text-white px-8 py-3 rounded-none font-semibold hover:bg-[#D16E27] active:bg-[#AE5B1D] transition-colors cursor-pointer text-base"
               />
             </Suspense>
           </div>
-        </section>
-      </LazySection>
+        </div>
+      </section>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="500px">
         <HomeResults
           title="We Stand by Results - Actual Certificates Earned by AIA Learners"
           description="Actual certificates earned by professionals across CFE, CIA, and CAMS after structured preparation with AIA."
         />
       </LazySection>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="300px">
         <HomeAccredited />
       </LazySection>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="400px">
         <WhatsappCarosal
           course="all"
           title="Unfiltered Reflections from AIA-Trained Professionals"
@@ -90,43 +94,43 @@ export default function Home() {
         />
       </LazySection>
 
-      <LazySection preload>
-        <section className="bg-[#0F3652] py-12 px-4 border-t border-white/10">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-6 leading-snug">
-              Working Full-Time + Preparing For CAMS?<br /> You need a structured study schedule.
-            </h2>
-            <Suspense fallback={null}>
+      <section className="bg-[#0F3652] py-12 px-4 border-t border-white/10">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-6 leading-snug">
+            Working Full-Time + Preparing For CAMS?<br /> You need a structured study schedule.
+          </h2>
+          <div className="min-h-12 flex justify-center">
+            <Suspense fallback={<div className="h-12" aria-hidden="true" />}>
               <CamsRoadmapDialog
                 buttonlabel="Download the CAMS Roadmap"
                 buttonClassName="bg-[#F3831C] text-white px-8 py-3 rounded-none font-semibold hover:bg-[#D16E27] active:bg-[#AE5B1D] transition-colors cursor-pointer text-base"
               />
             </Suspense>
           </div>
-        </section>
-      </LazySection>
+        </div>
+      </section>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="400px">
         <HomeReview />
       </LazySection>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="350px">
         <AllYoutube />
       </LazySection>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="300px">
         <HomeCorporatePartner />
       </LazySection>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="350px">
         <HomePrCarousel />
       </LazySection>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="380px">
         <HomeAlumniWork />
       </LazySection>
 
-      <LazySection preload>
+      <LazySection {...homeSectionProps} minHeight="400px">
         <CourseYoutubeLecture
           courseSlug="home"
           title="Watch & Learn! Everything You Need to"

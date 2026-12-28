@@ -87,7 +87,7 @@ const CAMS = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={650}>
+      <LazySection preload staticFallback={<DeferredCopy title="CAMS Course Overview" description="Explore the CAMS Version 7 exam framework covering financial crime risks, global AFC frameworks, compliance programs, and tools." />}>
         <CamsCourseCurriculum />
       </LazySection>
 
@@ -252,7 +252,7 @@ const CAMS = () => {
         <CourseEnquiryForm course="CAMS" />
       </LazySection>
 
-      <LazySection minHeight={350}>
+      <LazySection preload staticFallback={<DeferredCopy title="CAMS Certification FAQs" description="Find answers about CAMS certification, exam preparation, eligibility, and AIA course support." />}>
         <CamsFaq />
       </LazySection>
     </div>

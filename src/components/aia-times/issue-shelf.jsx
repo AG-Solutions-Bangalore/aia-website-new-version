@@ -243,7 +243,7 @@ export default function IssueShelf({ selectedIssue, onSelectIssue }) {
     <section className="bg-[#F7F7F7] py-10 md:py-14">
       <div className="mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <h1 className="text-4xl font-extrabold leading-tight text-logo-color md:text-7xl">
+          <h1 className="text-[30px] sm:text-4xl font-extrabold leading-tight text-logo-color md:text-7xl">
             AIA Times <span className="text-[#ea6b2a]">Magazine</span>
           </h1>
           <p className="mx-auto mt-5 max-w-5xl text-base leading-7 text-logo-color md:text-lg">

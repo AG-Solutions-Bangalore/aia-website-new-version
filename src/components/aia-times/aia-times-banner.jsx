@@ -8,9 +8,17 @@ import { useEffect, useMemo, useState } from "react";
 
 import { ASSET_BASE, getImageBase } from "./aia-times.constants";
 
+const DEFAULT_BANNERS = [
+  {
+    id: "aia-times-default-banner",
+    imageUrl: `${BASE_URL}/assets/images/banner_images/33.webp`,
+    alt: "AIA Times",
+  },
+];
+
 export default function AiaTimesBanner() {
   const [activeBanner, setActiveBanner] = useState(0);
-  const { data, isLoading } = useQuery({
+  const { data } = useQuery({
     queryKey: ["aia-times-banner"],
     queryFn: async () => {
       const res = await axios.get(`${BASE_URL}/api/getBanner/aia-times`);
@@ -32,15 +40,7 @@ export default function AiaTimesBanner() {
         }))
         .filter((banner) => banner.imageUrl) || [];
 
-    return apiBanners.length
-      ? apiBanners
-      : [
-          {
-            id: "aia-times-fallback-banner",
-            imageUrl: `${ASSET_BASE}/subscribe.webp`,
-            alt: "AIA Times",
-          },
-        ];
+    return apiBanners.length ? apiBanners : DEFAULT_BANNERS;
   }, [bannerBase, data]);
 
   useEffect(() => {
@@ -69,30 +69,26 @@ export default function AiaTimesBanner() {
 
   return (
     <section className="relative aspect-[1007/452] w-full overflow-hidden bg-white">
-      {isLoading ? (
-        <div className="absolute inset-0 shimmer" />
-      ) : (
-        banners.map((banner, index) => (
-          <OptimizedImage
-            key={banner.id}
-            src={banner.imageUrl}
-            alt={banner.alt}
-            width={1920}
-            height={1080}
-            priority={index === 0}
-            className={cn(
-              "absolute inset-0 h-full w-full object-contain transition-opacity duration-700",
-              index === activeBanner ? "opacity-100" : "opacity-0",
-            )}
-            onError={(event) => {
-              event.currentTarget.onerror = null;
-              event.currentTarget.src = `${ASSET_BASE}/subscribe.webp`;
-            }}
-          />
-        ))
-      )}
+      {banners.map((banner, index) => (
+        <OptimizedImage
+          key={banner.id}
+          src={banner.imageUrl}
+          alt={banner.alt}
+          width={1920}
+          height={858}
+          priority={index === 0}
+          className={cn(
+            "absolute inset-0 h-full w-full object-contain transition-opacity duration-700",
+            index === activeBanner ? "opacity-100" : "opacity-0",
+          )}
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = `${ASSET_BASE}/subscribe.webp`;
+          }}
+        />
+      ))}
 
-      {showControls && !isLoading && (
+      {showControls && (
         <>
           <button
             type="button"

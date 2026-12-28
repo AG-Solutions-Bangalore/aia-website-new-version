@@ -9,7 +9,7 @@ import {
 const ThankYou = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [source, setSource] = useState(null);
+  const [source, setSource] = useState('/');
   const isLeavingRef = useRef(false);
 
   useEffect(() => {
@@ -45,14 +45,6 @@ const ThankYou = () => {
     },
     [navigate],
   );
-
-  if (!source) {
-    return (
-      <section className="min-h-[50vh] bg-white">
-        <h1 className="sr-only">Thank You for Contacting Academy of Internal Audit</h1>
-      </section>
-    );
-  }
 
   return (
     <section className="w-full bg-white font-poppins" aria-labelledby="thank-you-heading">

@@ -117,7 +117,7 @@ const CourseAchivers = ({ slug, title, description, titleClass, useMixed = false
   if (isLoading) {
     return (
       <div
-        className="relative w-full overflow-hidden bg-muted/30 flex items-center justify-center"
+        className="relative w-full min-h-[800px] lg:min-h-screen overflow-hidden bg-muted/30 my-18 flex items-center justify-center"
         style={{ height: 600 }}
       >
         <div className="text-lg">Loading achievers...</div>

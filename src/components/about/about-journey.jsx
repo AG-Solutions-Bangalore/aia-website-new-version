@@ -6,7 +6,6 @@ import {
   TrendingUp,
   UserCheck,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import CountUp from "../common/count-up";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import { IMAGE_PATH } from "@/api/base-url";
@@ -83,34 +82,6 @@ const statsCards = [
 ];
 
 const AboutJourney = () => {
-  const [progress, setProgress] = useState(0);
-  const processRef = useRef(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!processRef.current) return;
-
-      const rect = processRef.current.getBoundingClientRect();
-      const vh = window.innerHeight;
-
-      const start = vh * 0.7;
-      const end = rect.height * 0.75;
-
-      const current = start - rect.top;
-      const value = current / end;
-
-      setProgress(Math.min(Math.max(value, 0), 1));
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const activeStep = Math.min(
-    Math.floor(progress * processSteps.length),
-    processSteps.length - 1,
-  );
   return (
     <>
       <div className="py-8">
@@ -173,8 +144,10 @@ const AboutJourney = () => {
             <img
               src={`${IMAGE_PATH}/certified.webp`}
               alt="Our Journey" title="Our Journey"
+              width={1920}
+              height={858}
               loading="lazy"
-              className="w-full h-full object-cover"
+              className="w-full h-auto object-cover"
             />
           </div>
         </div>

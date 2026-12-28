@@ -89,7 +89,7 @@ const CIACurriculam = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={650}>
+      <LazySection preload staticFallback={<DeferredCopy title="CIA Course Curriculum" description="Explore all three parts of the CIA exam covering internal audit fundamentals, engagement, and function." />}>
         <CiaCurrCourseCurriculum />
       </LazySection>
 
@@ -195,7 +195,7 @@ const CIACurriculam = () => {
         <CourseEnquiryForm course="CIA" />
       </LazySection>
 
-      <LazySection minHeight={350}>
+      <LazySection preload staticFallback={<DeferredCopy title="CIA Certification FAQs" description="Find answers about CIA certification, exam preparation, eligibility, and AIA course support." />}>
         <CiaCurrFaq />
       </LazySection>
     </div>

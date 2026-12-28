@@ -625,7 +625,14 @@ const AlumniDirectory = ({ headingLevel = 2, matchLoadingLayout = false }) => {
   const header = (
     <div className="w-full mb-12">
       <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#0b283d] via-[#0F3652] to-[#17486b] px-4 py-12 text-center shadow-xl sm:px-6 lg:px-8 md:py-16">
-        <div className="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center mix-blend-overlay"></div>
+        <div
+          className="absolute inset-0 opacity-15"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        ></div>
 
         <div className="relative z-10 w-full max-w-5xl mx-auto">
           <HeadingTag className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">

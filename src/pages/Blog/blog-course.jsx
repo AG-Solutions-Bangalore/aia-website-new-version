@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import React, { useCallback, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 
-const BlogCard = React.memo(({ blog, imageBaseUrl, onClick }) => {
+const BlogCard = React.memo(({ blog, imageBaseUrl, onClick, priority = false }) => {
   const formatDate = useCallback((dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
@@ -24,7 +24,7 @@ const BlogCard = React.memo(({ blog, imageBaseUrl, onClick }) => {
       className=" rounded-none hover:scale-105 transition-transform duration-300 hover:border-[#0F3652] duration-200 cursor-pointer group"
     >
       <div className="relative overflow-hidden ">
-        <div className="h-full bg-linear-to-r from-[#0F3652]/10 to-[#0F3652]/20 rounded-2xl border-r-6 border-b-6 border-[#F3831C]  ">
+        <div className="aspect-video h-full bg-linear-to-r from-[#0F3652]/10 to-[#0F3652]/20 rounded-2xl border-r-6 border-b-6 border-[#F3831C]  ">
           <img
             src={
               imageBaseUrl && blog.blog_images
@@ -34,7 +34,11 @@ const BlogCard = React.memo(({ blog, imageBaseUrl, onClick }) => {
             alt={blog.blog_images_alt || blog.blog_heading} title={blog.blog_images_alt || blog.blog_heading}
             className="w-full aspect-video object-contain rounded-md border-2 border-[#0F3652]"
             onError={handleImageError}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "low"}
+            decoding={priority ? "sync" : "async"}
+            width={640}
+            height={360}
           />
         </div>
         <div className="absolute top-3 left-3">
@@ -88,13 +92,13 @@ const LoadingSkeleton = ({ count = 3 }) => (
         />
       ))}
     </div>
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 max-w-6xl mx-auto gap-10 mb-12 mt-8">
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
           className="bg-[#0F3652]/5 rounded-md border border-[#0F3652]/20 p-5"
         >
-          <div className="h-40 bg-linear-to-r from-[#0F3652]/10 to-[#0F3652]/20 rounded-md mb-4 animate-pulse"></div>
+          <div className="aspect-video bg-linear-to-r from-[#0F3652]/10 to-[#0F3652]/20 rounded-md mb-4 animate-pulse"></div>
           <div className="space-y-3">
             <div className="h-4 bg-[#0F3652]/10 rounded w-3/4"></div>
             <div className="h-3 bg-[#0F3652]/10 rounded w-full"></div>
@@ -175,8 +179,8 @@ const BlogCourse = () => {
 
   if (loading) {
     return (
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-5 bg-white">
+        <div className="max-w-340 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-[#F3831C]">
               <div>
@@ -217,12 +221,13 @@ const BlogCourse = () => {
         ) : (
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 max-w-6xl mx-auto gap-10 mb-12">
-              {filteredBlogs.map((blog) => (
+              {filteredBlogs.map((blog, index) => (
                 <BlogCard
                   key={blog.id || blog.blog_slug}
                   blog={blog}
                   imageBaseUrl={imageBaseUrl}
                   onClick={handleBlogClick}
+                  priority={index === 0}
                 />
               ))}
             </div>

@@ -3,7 +3,7 @@ export default function IntroSection() {
     <section className="bg-white py-8 md:py-10">
       <div className="mx-auto max-w-340 px-4 sm:px-6 lg:px-8">
         <div className="space-y-5 text-sm leading-6 text-black md:text-[15px] md:leading-7">
-          <p>
+          <p className="max-[430px]:min-h-[312px]">
             Welcome to{" "}
             <strong>
               <em>AIA Times</em> &mdash; the official hub for the latest
@@ -19,7 +19,7 @@ export default function IntroSection() {
             news, <em>AIA Times</em> brings together{" "}
             <em>valuable information in one dynamic space.</em>
           </p>
-          <p>
+          <p className="max-[430px]:min-h-[336px]">
             Here, you can{" "}
             <strong>
               explore trending developments, discover professional insights,

@@ -14,7 +14,48 @@ const AboutPartner = () => {
   });
 
   if (isLoading) {
-    return <div className="text-center py-20">Loading...</div>;
+    return (
+      <div className="bg-white">
+        <section className="relative space-y-10 bg-[#0F3652] p-8 overflow-hidden mt-6">
+          <SectionHeading
+            title="Corporate Training Delivered to Leading Organisations"
+            description="Trusted by Corporations for Fraud & Risk Capability Building"
+            align="center"
+            titleClass="text-white"
+            descriptionClass="text-white"
+            underlineColor="#fff"
+          />
+          <div className="max-w-340 mx-auto grid md:grid-cols-2 gap-8 items-center mt-10">
+            <div className="h-[240px] md:h-[340px] rounded bg-white/10 animate-pulse" />
+            <div className="space-y-3">
+              <div className="h-8 w-2/3 rounded bg-white/15 animate-pulse" />
+              <div className="h-4 w-full rounded bg-white/10 animate-pulse" />
+              <div className="h-4 w-5/6 rounded bg-white/10 animate-pulse" />
+            </div>
+          </div>
+        </section>
+        <section className="p-8 max-w-340 mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div className="space-y-3">
+              <div className="h-8 w-2/3 rounded bg-slate-200 animate-pulse" />
+              <div className="h-4 w-full rounded bg-slate-200/80 animate-pulse" />
+              <div className="h-4 w-5/6 rounded bg-slate-200/80 animate-pulse" />
+            </div>
+            <div className="h-[240px] md:h-[340px] rounded bg-slate-200 animate-pulse" />
+          </div>
+        </section>
+        <section className="relative bg-[#0F3652] p-8 overflow-hidden">
+          <div className="max-w-340 mx-auto grid md:grid-cols-2 gap-8 items-center">
+            <div className="h-[240px] md:h-[340px] rounded bg-white/10 animate-pulse" />
+            <div className="space-y-3">
+              <div className="h-8 w-2/3 rounded bg-white/15 animate-pulse" />
+              <div className="h-4 w-full rounded bg-white/10 animate-pulse" />
+              <div className="h-4 w-5/6 rounded bg-white/10 animate-pulse" />
+            </div>
+          </div>
+        </section>
+      </div>
+    );
   }
 
   if (isError) {
@@ -121,15 +162,15 @@ const AboutPartner = () => {
                 </div>
                 <div className="order-1 md:order-2">
                   <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
-                    {efforts[1].efforts_heading}
+                    {efforts[1]?.efforts_heading}
                   </h3>
                   <p className="text-white text-lg hidden md:block text-justify">
-                    {efforts[1].efforts_description}
+                    {efforts[1]?.efforts_description}
                   </p>
                 </div>
                 <div className="order-3 md:hidden">
                   <p className="text-white text-lg text-justify">
-                    {efforts[1].efforts_description}
+                    {efforts[1]?.efforts_description}
                   </p>
                 </div>
               </div>

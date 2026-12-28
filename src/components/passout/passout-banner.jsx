@@ -221,44 +221,13 @@ const PassoutBanner = () => {
   const leftImages = images.slice(0, mid);
   const rightImages = images.slice(mid).reverse();
 
-  if (isLoading) {
-    return (
-      <section className="bg-[#0F3652]/10 px-6 lg:px-12 overflow-hidden h-[600px] md:h-[700px] lg:h-[500px]">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 h-full py-6">
-          <div className="flex-1 max-w-xl w-full">
-            <Skeleton height={48} width="80%" />
-            <Skeleton height={20} count={3} className="mt-4" />
-          </div>
-
-          <div className="flex-1 relative h-full w-full overflow-hidden flex justify-center gap-4">
-            {[1, 2].map((col) => (
-              <div key={col} className="w-[200px]">
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <Skeleton key={i} height={192} className="mb-4 rounded-2xl" />
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  if (isError || !images.length) {
-    return (
-      <section className="bg-[#0F3652]/10 px-6 lg:px-12 py-12 text-center">
-        <p className="text-red-500">
-          Unable to load student reflections at the moment.
-        </p>
-      </section>
-    );
-  }
+  const showMarquee = !isLoading && !isError && images.length > 0;
 
   return (
     <section className="bg-[#0F3652]/10 px-6 lg:px-12 overflow-hidden h-[600px] md:h-[700px] lg:h-[500px]">
-      <div className="mx-auto flex flex-col lg:flex-row items-center gap-12  h-[600px] md:h-[700px] lg:h-[500px]">
-        {/* TEXT SIDE */}
-        <div className="flex-1 max-w-xl">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 h-full py-6">
+        {/* TEXT SIDE — rendered immediately so LCP does not wait on API */}
+        <div className="flex-1 max-w-xl w-full">
           <p className="text-3xl md:text-5xl font-bold text-[#0F3652] mb-2">
             Guidance That Goes
           </p>
@@ -273,66 +242,84 @@ const PassoutBanner = () => {
         </div>
 
         {/* IMAGE COLUMNS SIDE */}
-        <div className="flex-1 relative overflow-hidden flex justify-center gap-4 self-stretch min-h-[500px] md:min-h-[600px] lg:min-h-[450px]">
-          {/* LEFT COLUMN */}
-          <div className="relative w-[200px] overflow-hidden">
-            <div className="animate-marquee-up flex flex-col">
-              {[...leftImages, ...leftImages].map((img, idx) => (
-                <div
-                  key={idx}
-                  className="mb-4 rounded-2xl overflow-hidden shadow-lg border border-[#F3831C]/20 md:w-[200px] flex-shrink-0"
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt} title={img.alt}
-                    width={1080} height={1080}
-                    className="w-full h-auto object-cover"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.src =
-                        passOutCarouselData.image_url?.find(
-                          (i) => i.image_for === "No Image",
-                        )?.image_url || "";
-                    }}
-                  />
-                </div>
-              ))}
+        <div className="flex-1 relative overflow-hidden flex justify-center gap-4 self-stretch w-full min-h-[300px] md:min-h-[420px] lg:min-h-[450px]">
+          {isLoading ? (
+            [1, 2].map((col) => (
+              <div key={col} className="w-[200px]">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <Skeleton key={i} height={192} className="mb-4 rounded-2xl" />
+                ))}
+              </div>
+            ))
+          ) : !showMarquee ? (
+            <div className="flex items-center justify-center w-full text-center px-4">
+              <p className="text-red-500">
+                Unable to load student reflections at the moment.
+              </p>
             </div>
-          </div>
-
-          {/* RIGHT COLUMN — offset down */}
-          <div
-            className="relative w-[200px] overflow-hidden"
-            style={{ paddingTop: "80px" }}
-          >
-            <div className="animate-marquee-up flex flex-col">
-              {[...rightImages, ...rightImages].map((img, idx) => (
-                <div
-                  key={idx}
-                  className="mb-4 rounded-2xl overflow-hidden shadow-lg border border-[#F3831C]/20 md:w-[200px] flex-shrink-0"
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt} title={img.alt}
-                    width={1080} height={1080}
-                    className="w-full h-auto object-cover"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.src =
-                        passOutCarouselData.image_url?.find(
-                          (i) => i.image_for === "No Image",
-                        )?.image_url || "";
-                    }}
-                  />
+          ) : (
+            <>
+              {/* LEFT COLUMN */}
+              <div className="relative w-[200px] overflow-hidden">
+                <div className="animate-marquee-up flex flex-col">
+                  {[...leftImages, ...leftImages].map((img, idx) => (
+                    <div
+                      key={idx}
+                      className="mb-4 rounded-2xl overflow-hidden shadow-lg border border-[#F3831C]/20 md:w-[200px] flex-shrink-0"
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt} title={img.alt}
+                        width={1080} height={1080}
+                        className="w-full h-auto object-cover"
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.src =
+                            passOutCarouselData.image_url?.find(
+                              (i) => i.image_for === "No Image",
+                            )?.image_url || "";
+                        }}
+                      />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
 
-          {/* Fade top */}
-          <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-[#eef2f5] to-transparent z-10 pointer-events-none" />
-          {/* Fade bottom */}
-          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#eef2f5] to-transparent z-10 pointer-events-none" />
+              {/* RIGHT COLUMN — offset down */}
+              <div
+                className="relative w-[200px] overflow-hidden"
+                style={{ paddingTop: "80px" }}
+              >
+                <div className="animate-marquee-up flex flex-col">
+                  {[...rightImages, ...rightImages].map((img, idx) => (
+                    <div
+                      key={idx}
+                      className="mb-4 rounded-2xl overflow-hidden shadow-lg border border-[#F3831C]/20 md:w-[200px] flex-shrink-0"
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt} title={img.alt}
+                        width={1080} height={1080}
+                        className="w-full h-auto object-cover"
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.src =
+                            passOutCarouselData.image_url?.find(
+                              (i) => i.image_for === "No Image",
+                            )?.image_url || "";
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Fade top */}
+              <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-[#eef2f5] to-transparent z-10 pointer-events-none" />
+              {/* Fade bottom */}
+              <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#eef2f5] to-transparent z-10 pointer-events-none" />
+            </>
+          )}
         </div>
       </div>
 

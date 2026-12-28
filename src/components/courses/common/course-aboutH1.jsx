@@ -134,7 +134,7 @@ const CourseAboutH1 = ({
       </div>
 
       {location.pathname != "/" && (
-        <div className="mt-8 md:mt-10 lg:mt-12 px-4 flex justify-center">
+        <div className="mt-8 md:mt-10 lg:mt-12 px-4 flex justify-center min-h-[44px]">
           {customBottomButton ? (
             customBottomButton
           ) : (

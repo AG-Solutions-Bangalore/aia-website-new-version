@@ -3,7 +3,7 @@ import OptimizedImage from "@/components/common/optmized-image";
 
 const FALLBACK_IMAGE_PATH = "/no-image.svg";
 
-const BannerBlogCard = ({ blog, handleBlogClick, imageBaseUrl }) => {
+const BannerBlogCard = ({ blog, handleBlogClick, imageBaseUrl, priority = false }) => {
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
@@ -34,14 +34,14 @@ const BannerBlogCard = ({ blog, handleBlogClick, imageBaseUrl }) => {
     >
       <div className="flex flex-col md:flex-row gap-6">
         <div className="md:w-2/5 relative overflow-hidden rounded-lg">
-          <div className="h-auto lg:h-full min-h-40 bg-gradient-to-r from-[#0F3652]/10 to-[#0F3652]/20">
+          <div className="aspect-video lg:aspect-auto h-auto lg:h-full min-h-40 bg-gradient-to-r from-[#0F3652]/10 to-[#0F3652]/20">
             <OptimizedImage
               src={imageSrc}
               alt={blog.blog_images_alt || blog.blog_heading}
               title={blog.blog_images_alt || blog.blog_heading}
               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
               onError={handleImageFallback}
-              loading="lazy"
+              priority={priority}
               width={640}
               height={360}
               sizes="(min-width: 768px) 40vw, 100vw"

@@ -66,7 +66,11 @@ const AboutReview = () => {
           </div>
 
           <div className="w-full lg:w-1/2 px-4">
-            {isLoading && <p className="text-[#0F3652]">loading......</p>}
+            {isLoading && (
+              <div className="min-h-[260px] flex items-center justify-center">
+                <p className="text-[#0F3652]">loading......</p>
+              </div>
+            )}
 
             {isError && !isLoading && (
               <div className="flex items-center justify-center bg-[#F3831C]/10 text-[#F3831C] rounded-lg p-4 mb-6">
@@ -88,6 +92,8 @@ const AboutReview = () => {
                   <img
                     src={`${IMAGE_PATH}/g_logo.webp`}
                     alt="Google Logo" title="Google Logo"
+                    width={48}
+                    height={48}
                     className="h-10 w-10 md:w-12 md:h-12"
                     loading="lazy"
                   />

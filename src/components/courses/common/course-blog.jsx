@@ -25,7 +25,7 @@ const CourseBlog = ({ course, title }) => {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-125 w-full items-center justify-center bg-background p-4">
+      <div className="flex w-full items-center justify-center bg-background p-4">
         <div className="w-full max-w-340 rounded-2xl border bg-card p-4 shadow-sm md:p-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -58,7 +58,7 @@ const CourseBlog = ({ course, title }) => {
     );
   }
   if (blogs.length == 0) {
-    return;
+    return null;
   }
   return (
     <div className="w-full max-w-full mx-auto border bg-[#0F3652] p-4 shadow-sm md:p-6 md:mb-18">

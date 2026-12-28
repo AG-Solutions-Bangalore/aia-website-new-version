@@ -1,21 +1,19 @@
 import React, { lazy } from "react";
 
+import AboutHighlight from "@/components/about/about-highlight";
+import AboutJourney from "@/components/about/about-journey";
+import AboutMissionSection from "@/components/about/about-mission-section";
+import AboutSection from "@/components/about/about-section";
 import DeferredPopUp from "@/components/common/deferred-popup";
 import LazySection from "@/components/common/lazy-section";
 import HomeHero from "@/components/home/home-hero";
 import certificationCourses from "@/data/certificationCourses";
 
-const AboutSection = lazy(() => import("@/components/about/about-section"));
 const Pdf = lazy(() => import("@/components/common/pdf"));
 const PdfJoinDialog = lazy(() => import("@/components/common/PdfForm"));
 const AboutTestimonial = lazy(
   () => import("@/components/about/about-testimonial"),
 );
-const AboutMissionSection = lazy(
-  () => import("@/components/about/about-mission-section"),
-);
-const AboutHighlight = lazy(() => import("@/components/about/about-highlight"));
-const AboutJourney = lazy(() => import("@/components/about/about-journey"));
 const AboutPartner = lazy(() => import("@/components/about/about-partner"));
 const AboutReview = lazy(() => import("@/components/about/about-review"));
 const OfficeCeleberation = lazy(
@@ -35,11 +33,9 @@ const AboutPage = () => {
       <DeferredPopUp slug="about-aia" />
       <HomeHero slug="about-aia" />
 
-      <LazySection minHeight={420}>
-        <AboutSection />
-      </LazySection>
+      <AboutSection />
 
-      <LazySection minHeight={120}>
+      <LazySection minHeight={132}>
         <div className="flex justify-center bg-[#FCFCFD] items-center py-12">
           <PdfJoinDialog
             course="AIA Profile"
@@ -50,35 +46,29 @@ const AboutPage = () => {
         </div>
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={900}>
         <Pdf brochureTitle="Academy of Internal Audit Brochure" />
       </LazySection>
 
-      <LazySection minHeight={500}>
+      <LazySection minHeight={650}>
         <AboutTestimonial />
       </LazySection>
 
-      <LazySection minHeight={420}>
-        <AboutMissionSection />
-      </LazySection>
+      <AboutMissionSection />
 
-      <LazySection minHeight={360}>
-        <AboutHighlight />
-      </LazySection>
+      <AboutHighlight />
 
-      <LazySection minHeight={320}>
+      <LazySection minHeight={650}>
         <HomePrCarousel />
       </LazySection>
 
-      <LazySection minHeight={450}>
-        <AboutJourney />
-      </LazySection>
+      <AboutJourney />
 
-      <LazySection minHeight={520}>
+      <LazySection minHeight={1200}>
         <HomeCourses certificationCourses={certificationCourses} />
       </LazySection>
 
-      <LazySection minHeight={320}>
+      <LazySection minHeight={900}>
         <AboutPartner />
       </LazySection>
 
@@ -86,11 +76,11 @@ const AboutPage = () => {
         <CourseYoutubeLecture courseSlug="about-aia" />
       </LazySection>
 
-      <LazySection minHeight={420}>
+      <LazySection minHeight={600}>
         <AboutReview />
       </LazySection>
 
-      <LazySection minHeight={320}>
+      <LazySection minHeight={450}>
         <OfficeCeleberation
           title="Inside Life at AIA"
           description="Snapshots from AIA’s workplace where teamwork, milestones, and shared wins come together - reflecting the culture behind everything we build."

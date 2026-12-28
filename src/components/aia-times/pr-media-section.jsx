@@ -103,13 +103,13 @@ export default function PrMediaSection() {
                 rel="noopener noreferrer"
                 className="group grid gap-3 sm:grid-cols-[190px_1fr] sm:items-center"
               >
-                <div className="overflow-hidden border-2 border-[#F3831C] bg-white">
+                <div className="aspect-[320/230] overflow-hidden border-2 border-[#F3831C] bg-white">
                   <OptimizedImage
                     src={item.image}
                     alt={item.alt}
                     width={320}
                     height={230}
-                    className="h-auto w-full object-contain"
+                    className="h-full w-full object-contain"
                     onError={(event) => {
                       event.currentTarget.onerror = null;
                       event.currentTarget.src = SERVER_NO_IMAGE;
@@ -139,13 +139,13 @@ export default function PrMediaSection() {
                 rel="noopener noreferrer"
                 className="group grid gap-3 sm:grid-cols-[150px_1fr] sm:items-center w-[280px] sm:w-[360px] md:w-[380px] shrink-0"
               >
-                <div className="overflow-hidden border-2 border-[#F3831C] bg-white">
+                <div className="aspect-[260/180] overflow-hidden border-2 border-[#F3831C] bg-white">
                   <OptimizedImage
                     src={item.image}
                     alt={item.alt}
                     width={260}
                     height={180}
-                    className="h-auto w-full object-contain"
+                    className="h-full w-full object-contain"
                     onError={(event) => {
                       event.currentTarget.onerror = null;
                       event.currentTarget.src = SERVER_NO_IMAGE;

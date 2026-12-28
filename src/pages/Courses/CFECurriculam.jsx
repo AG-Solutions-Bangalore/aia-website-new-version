@@ -88,7 +88,7 @@ const CFECurriculam = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={650}>
+      <LazySection preload staticFallback={<DeferredCopy title="2026 Updated CFE Curriculum" description="Explore the three CFE exam modules covering fraud schemes, investigation, legal issues, and fraud prevention." />}>
         <CfeCourseCurriculum />
       </LazySection>
 
@@ -200,7 +200,7 @@ Each message reflects a different experience. These reflections provide a genuin
         <CourseEnquiryForm course="CFE" />
       </LazySection>
 
-      <LazySection minHeight={350}>
+      <LazySection preload staticFallback={<DeferredCopy title="CFE Certification FAQs" description="Find answers about CFE certification, exam preparation, eligibility, and AIA course support." />}>
         <CfeFaq />
       </LazySection>
     </div>

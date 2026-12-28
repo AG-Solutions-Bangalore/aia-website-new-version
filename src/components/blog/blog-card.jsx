@@ -3,7 +3,7 @@ import OptimizedImage from "@/components/common/optmized-image";
 
 const FALLBACK_IMAGE_PATH = "/no-image.svg";
 
-const BlogCard = ({ imageBaseUrl = "", blog, handleBlogClick }) => {
+const BlogCard = ({ imageBaseUrl = "", blog, handleBlogClick, priority = false }) => {
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
@@ -41,7 +41,7 @@ const BlogCard = ({ imageBaseUrl = "", blog, handleBlogClick }) => {
             title={blog?.blog_images_alt || blog?.blog_heading}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             onError={handleImageFallback}
-            loading="lazy"
+            priority={priority}
             width={400}
             height={260}
             sizes="(min-width: 768px) 400px, 100vw"

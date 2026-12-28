@@ -54,10 +54,13 @@ const AboutTestimonial = () => {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading testimonials...</p>
+      <div className="mt-12">
+        <SectionHeading title="Our Strength" align="center" />
+        <div className="relative w-full min-h-[650px] md:min-h-[600px] flex items-center justify-center p-8 md:p-12">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
+            <p className="mt-4 text-gray-600">Loading testimonials...</p>
+          </div>
         </div>
       </div>
     );
