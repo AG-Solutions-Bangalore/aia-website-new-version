@@ -43,9 +43,7 @@ const Contact = () => {
         />
       </Suspense>
 
-      <LazySection
-        minHeight="360px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="AIA alumni network">
             <h2 className="text-2xl font-bold text-[#0F3652]">AIA Alumni Network</h2>
@@ -53,14 +51,10 @@ const Contact = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <HomeAlumniWork />
-        </Suspense>
+        <HomeAlumniWork />
       </LazySection>
 
-      <LazySection
-        minHeight="420px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="AIA locations">
             <h2 className="text-2xl font-bold text-[#0F3652]">Academy of Internal Audit locations</h2>
@@ -68,18 +62,14 @@ const Contact = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <ContactMap />
-        </Suspense>
+        <ContactMap />
       </LazySection>
 
       <Suspense fallback={null}>
         <ContactUnique />
       </Suspense>
 
-      <LazySection
-        minHeight="420px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Student reviews">
             <h2 className="text-2xl font-bold text-[#0F3652]">Student Reviews</h2>
@@ -87,14 +77,10 @@ const Contact = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <HomeReview />
-        </Suspense>
+        <HomeReview />
       </LazySection>
 
-      <LazySection
-        minHeight="300px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Contact locations">
             <h2 className="text-2xl font-bold text-[#0F3652]">Contact locations</h2>
@@ -102,9 +88,7 @@ const Contact = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <ContactLocation />
-        </Suspense>
+        <ContactLocation />
       </LazySection>
     </div>
   );

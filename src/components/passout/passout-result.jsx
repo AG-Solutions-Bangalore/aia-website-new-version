@@ -108,8 +108,8 @@ const PassoutResult = () => {
   }, [testimonials]);
   if (isLoading) {
     return (
-      <div className="relative w-full py-12 sm:py-24 md:py-32">
-        <div className="mx-auto max-w-container flex flex-col items-center gap-4 text-center sm:gap-16">
+      <div className="relative w-full py-12">
+        <div className="mx-auto max-w-340 flex flex-col items-center gap-4 text-center sm:gap-16">
           <div className="px-4">
             <SectionHeadingH1
               title="Meet the AIA-Certified Professionals Worldwide"
@@ -117,11 +117,8 @@ const PassoutResult = () => {
               align="center"
             />
           </div>
-          <div className="flex flex-col items-center gap-4 px-4 sm:gap-8">
-            <Skeleton height={20} width={200} className="mx-auto" />
-          </div>
           <div className="relative flex w-full flex-col items-center justify-center overflow-hidden">
-            <div className="flex overflow-hidden p-2 gap-4 flex-row">
+            <div className="flex overflow-hidden gap-4 flex-row">
               {[...Array(6)].map((_, index) => (
                 <div key={index} className="w-[320px] h-50">
                   <Skeleton height={200} width={320} />

@@ -4,7 +4,6 @@ import { BASE_URL } from "@/api/base-url";
 
 import FlipBookPage from "./FlipBookPage";
 import FlipBookControls from "./FlipBookControls";
-import "./flipbook.css";
 
 // Page geometry. Each "page" is portrait; a two-page spread doubles the width.
 // We compute dimensions responsively so the book fits the viewport on every
@@ -59,11 +58,7 @@ export default function FlipBook({
   const [orientation, setOrientation] = useState("landscape");
   const [isFlipping, setIsFlipping] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [pageSize, setPageSize] = useState(() =>
-    typeof window !== "undefined"
-      ? computePageSize(window.matchMedia("(max-width: 768px)").matches)
-      : { width: 440, height: 586 },
-  );
+  const [pageSize, setPageSize] = useState({ width: 440, height: 586 });
 
   // --- Responsive sizing -------------------------------------------------
   useEffect(() => {

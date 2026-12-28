@@ -58,7 +58,9 @@ const CourseLms = ({
         <img
           src={`${IMAGE_PATH}/${image}`}
           alt="LMS Image" title="LMS Image"
-          className="w-full h-full object-cover"
+          width={1600}
+          height={700}
+          className="block w-full h-auto"
           loading="lazy"
         />
 

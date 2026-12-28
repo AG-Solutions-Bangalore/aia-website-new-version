@@ -152,10 +152,12 @@ const PassoutStoriesSlug = () => {
               </div>
 
               <div className="flex justify-center">
-                <div className="mt-2 relative overflow-hidden max-w-5xl rounded-xl sm:rounded-2xl lg:rounded-3xl">
+                <div className="mt-2 relative w-full overflow-hidden max-w-5xl rounded-xl sm:rounded-2xl lg:rounded-3xl">
                   {bannerImageUrl && (
                     <OptimizedImage
                       src={bannerImageUrl}
+                      width={1200}
+                      height={628}
                       alt={student_story_banner_image_alt || student_name}
                       title={student_story_banner_image_alt || student_name}
                       className="w-full h-auto max-h-[250px] sm:max-h-[350px] md:max-h-[400px] lg:max-h-[500px] object-contain mt-2 sm:mt-3 lg:mt-4"

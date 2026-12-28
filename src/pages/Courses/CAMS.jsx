@@ -71,8 +71,7 @@ const CAMS = () => {
       <CamsAbout />
 
       <LazySection
-        minHeight={420}
-        prerender={false}
+        preload
         staticFallback={
           <DeferredCopy
             title="Meet our CAMS-Certified Professionals"
@@ -88,13 +87,12 @@ const CAMS = () => {
         />
       </LazySection>
 
-      <LazySection minHeight={650}>
+      <LazySection preload staticFallback={<DeferredCopy title="CAMS Course Overview" description="Explore the CAMS Version 7 exam framework covering financial crime risks, global AFC frameworks, compliance programs, and tools." />}>
         <CamsCourseCurriculum />
       </LazySection>
 
       <LazySection
-        minHeight={500}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="Proof of Excellence: Real ACAMS Results of Our Learners!" description="Verified ACAMS certificates earned by qualified professionals who achieved the CAMS credential with AIA." />}
       >
         <CourseResult
@@ -106,24 +104,21 @@ const CAMS = () => {
       </LazySection>
 
       <LazySection
-        minHeight={500}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="The CAMS certification journey" description="Follow a structured path to prepare for the CAMS certification with AIA." />}
       >
         <CamsJourney />
       </LazySection>
 
       <LazySection
-        minHeight={450}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="Why choose AIA for CAMS preparation?" description="Build practical AML knowledge with structured CAMS preparation and expert guidance." />}
       >
         <CamsWhyAia />
       </LazySection>
 
       <LazySection
-        minHeight={500}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="Unfiltered Reflections from AIA-Trained Professionals" description="Read reflections shared by professionals after completing their CAMS journey with AIA." />}
       >
         <WhatsappCarosal
@@ -134,32 +129,28 @@ const CAMS = () => {
       </LazySection>
 
       <LazySection
-        minHeight={450}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="CAMS course highlights" description="Explore the features and support included in AIA’s CAMS course." />}
       >
         <CamsHighlight />
       </LazySection>
 
       <LazySection
-        minHeight={500}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="CAMS course locations" description="Find AIA CAMS training and support locations." />}
       >
         <CourseMap courseCode="CAMS" />
       </LazySection>
 
       <LazySection
-        minHeight={450}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="CAMS student reviews" description="Read experiences from AIA learners preparing for the CAMS certification." />}
       >
         <CourseReview slug="CAMS" />
       </LazySection>
 
       <LazySection
-        minHeight={480}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="Hear from Our Recently CAMS Qualified Professionals on YouTube" description="Watch CAMS professionals share their exam strategies and career insights." />}
       >
         <CourseYoutube
@@ -170,19 +161,18 @@ const CAMS = () => {
       </LazySection>
 
       <LazySection
-        minHeight={500}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="CAMS study resources" description="Access AIA study resources to support your CAMS preparation." />}
       >
         <Pdf />
       </LazySection>
 
       <LazySection
-        minHeight={420}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="Master CAMS Concepts with AIA’s Video Learning Series" description="Explore concise video sessions covering key CAMS topics." />}
       >
         <CourseYoutubeLecture
+          showVideoSkeleton
           courseSlug="cams"
           title="Master CAMS Concepts with AIA’s Video Learning Series"
           description="Explore concise video sessions by Puneet Sir covering key CAMS topics, simplified for practical clarity and exam-focused understanding."
@@ -190,8 +180,7 @@ const CAMS = () => {
       </LazySection>
 
       <LazySection
-        minHeight={420}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="Join AIA CAMS LMS" description="Online training and certification course support for CAMS learners." />}
       >
         <CamsCourseLms
@@ -204,16 +193,14 @@ const CAMS = () => {
       </LazySection>
 
       <LazySection
-        minHeight={450}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="AIA CAMS course benefits" description="See how AIA supports learners preparing for the CAMS certification." />}
       >
         <CamsUnique />
       </LazySection>
 
       <LazySection
-        minHeight={500}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="Meet the Professionals Who Successfully Cleared the CAMS with AIA" description="Meet AIA achievers who advanced their careers by earning the CAMS credential." />}
       >
         <CourseAchivers
@@ -225,8 +212,7 @@ const CAMS = () => {
       </LazySection>
 
       <LazySection
-        minHeight={420}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="Expert articles, exam tips, and real-world insights for CAMS aspirants." />}
       >
         <CourseBlog
@@ -236,8 +222,7 @@ const CAMS = () => {
       </LazySection>
 
       <LazySection
-        minHeight={420}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="The Right Certification Starts With The Right Choice" description="Find the certification that aligns with your background and career stage." />}
       >
         <CamsConnection
@@ -254,22 +239,20 @@ const CAMS = () => {
       </LazySection>
 
       <LazySection
-        minHeight={300}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="AIA Alumni Network" description="Connect with professionals who studied with AIA." />}
       >
         <HomeAlumniWork />
       </LazySection>
 
       <LazySection
-        minHeight={450}
-        prerender={false}
+        preload
         staticFallback={<DeferredCopy title="Talk to us about CAMS preparation" description="Ask AIA about CAMS training, enrolment, and course support." />}
       >
         <CourseEnquiryForm course="CAMS" />
       </LazySection>
 
-      <LazySection minHeight={350}>
+      <LazySection preload staticFallback={<DeferredCopy title="CAMS Certification FAQs" description="Find answers about CAMS certification, exam preparation, eligibility, and AIA course support." />}>
         <CamsFaq />
       </LazySection>
     </div>

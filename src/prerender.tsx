@@ -184,6 +184,19 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
   let ogImage = SITE_LOGO;
   let articleLcpImageUrl = "";
 
+  const category = cleanPath.match(/^\/blogs\/course\/([^/]+)$/)?.[1];
+  if (category) {
+    const blogs = getAllDynamicBlogSummaries().filter(
+      (blog) => blog.blog_course?.toLowerCase() === category,
+    );
+    if (blogs.length) {
+      queryClient.setQueryData(["blog-course", category], {
+        blogs,
+        imageBase: getDynamicImageBase("Blog"),
+      });
+    }
+  }
+
   // Pre-populate blog query cache for /blogs/:slug
   const blogMatch = cleanPath.match(/^\/blogs\/([^/]+)$/);
   if (blogMatch && blogMatch[1] !== "course") {
@@ -270,6 +283,7 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
   );
 
   // 6. Build the authoritative head elements (title, canonical, robots, OpenGraph, Twitter)
+  const is404Page = cleanPath === "/404.html";
   const elements = new Set<Record<string, unknown>>([
     {
       type: "meta",
@@ -299,10 +313,14 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
         "data-rh": "true",
       },
     },
-    {
-      type: "link",
-      props: { rel: "canonical", href: canonical, "data-rh": "true" },
-    },
+    ...(is404Page
+      ? []
+      : [
+          {
+            type: "link",
+            props: { rel: "canonical", href: canonical, "data-rh": "true" },
+          },
+        ]),
     {
       type: "meta",
       props: {
@@ -323,10 +341,14 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
         "data-rh": "true",
       },
     },
-    {
-      type: "meta",
-      props: { property: "og:url", content: canonical, "data-rh": "true" },
-    },
+    ...(is404Page
+      ? []
+      : [
+          {
+            type: "meta",
+            props: { property: "og:url", content: canonical, "data-rh": "true" },
+          },
+        ]),
     {
       type: "meta",
       props: {
@@ -417,11 +439,13 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
     });
   }
 
-  elements.add({
-    type: "script",
-    props: { id: "ssg-query-state", "data-rh": "true" },
-    children: `window.__REACT_QUERY_STATE__=${queryStatePayload};`,
-  });
+  if (!is404Page) {
+    elements.add({
+      type: "script",
+      props: { id: "ssg-query-state", "data-rh": "true" },
+      children: `window.__REACT_QUERY_STATE__=${queryStatePayload};`,
+    });
+  }
 
   // 7. Inject single unified Schema.org @graph JSON-LD script tag
   if (seo.schemas.length > 0) {
@@ -489,6 +513,7 @@ export async function prerender(data: PrerenderData): Promise<PrerenderReturn> {
       "/",
       ...Object.keys(ROUTE_SEO),
       ...dynamicUrls,
+      ...["CFE-1", "CFE-3", "CFE-4"].map((module) => "/cfe-free-resource/" + module),
       ...discovered,
     ]),
     data: { url },

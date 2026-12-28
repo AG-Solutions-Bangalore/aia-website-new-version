@@ -25,7 +25,7 @@ const CourseBlog = ({ course, title }) => {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-125 w-full items-center justify-center bg-background p-4">
+      <div className="flex w-full items-center justify-center bg-background p-4">
         <div className="w-full max-w-340 rounded-2xl border bg-card p-4 shadow-sm md:p-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -58,7 +58,7 @@ const CourseBlog = ({ course, title }) => {
     );
   }
   if (blogs.length == 0) {
-    return;
+    return null;
   }
   return (
     <div className="w-full max-w-full mx-auto border bg-[#0F3652] p-4 shadow-sm md:p-6 md:mb-18">
@@ -112,11 +112,11 @@ const CourseBlog = ({ course, title }) => {
                           <img
                             src={imageUrl}
                             alt={blog.blog_images_alt || blog.blog_heading} title={blog.blog_images_alt || blog.blog_heading}
-                            className="h-auto w-full object-contain transition-transform duration-300 lg:group-hover:scale-105 lg:grayscale lg:hover:grayscale-0 "
+                            className="aspect-video w-full object-contain transition-transform duration-300 lg:group-hover:scale-105 lg:grayscale lg:hover:grayscale-0 "
                             onError={(e) => {
                               e.target.src = noImageUrl;
                             }}
-                             loading="lazy"
+                            loading="lazy"
                           />
                           <div className="absolute bottom-2 right-2 rounded-md bg-[#F76B25] px-2 py-1 text-xs font-semibold text-white">
                             {blog.blog_course}

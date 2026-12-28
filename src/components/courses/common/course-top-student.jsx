@@ -74,15 +74,19 @@ const CourseTopStudent = ({
 
         <div className="max-w-340 mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
           <div className="mb-8 text-center gap-4">
-            <div className="relative z-30">
-              <Skeleton height={40} width={400} className="mx-auto" />
-              <Skeleton height={20} width={200} className="mx-auto mt-2" />
+            <div className="relative z-30 flex flex-col items-center gap-2">
+              <div className="w-full max-w-[400px]">
+                <Skeleton height={40} />
+              </div>
+              <div className="w-full max-w-[200px]">
+                <Skeleton height={20} />
+              </div>
             </div>
           </div>
 
-          <div className="flex justify-center gap-4">
+          <div className="flex justify-center gap-4 overflow-hidden">
             {[...Array(4)].map((_, index) => (
-              <div key={index} className="w-64 h-80">
+              <div key={index} className="w-64 h-80 shrink-0">
                 <Skeleton height={320} width={256} />
                 <Skeleton height={20} width={150} className="mt-2" />
               </div>

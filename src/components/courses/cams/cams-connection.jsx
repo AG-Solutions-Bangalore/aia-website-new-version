@@ -146,6 +146,8 @@ const CamsConnection = ({
                     {/* Original clean background design image */}
                     <img
                       src={course.bgImage}
+                      width={647}
+                      height={700}
                       alt={`${course.title} ${course.subtitle} certification card`}
                       className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.01] pointer-events-none select-none"
                       loading="lazy"
@@ -241,6 +243,8 @@ const CamsConnection = ({
                     src={`${IMAGE_PATH}/${item.image}`}
                     alt={`Course Card ${index + 1}`}
                     title={`Course Card ${index + 1}`}
+                    width={647}
+                    height={700}
                     className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                     decoding="async"

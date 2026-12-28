@@ -144,7 +144,7 @@ const CisaCourseLms = ({ image = "lms_CIA.webp" }) => {
               </div>
 
               {/* Card Right column (Image Mockup) */}
-              <div className="w-full md:w-2/5 flex justify-center">
+              <div className="w-full md:w-2/5 h-56 flex items-center justify-center">
                 <img
                   src={
                     currentFeature.image?.startsWith("http") || currentFeature.image?.startsWith("/")
@@ -152,7 +152,9 @@ const CisaCourseLms = ({ image = "lms_CIA.webp" }) => {
                       : `${IMAGE_PATH}/${currentFeature.image || "lms_CIA.webp"}`
                   }
                   alt={currentFeature.title} title={currentFeature.title}
-                  className="max-h-56 object-contain drop-shadow-xl"
+                  className="max-h-full max-w-full object-contain drop-shadow-xl"
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = `${IMAGE_PATH}/lms_CIA.webp`;

@@ -77,7 +77,11 @@ const HomeReview = () => {
           </div>
 
           <div className="w-full lg:w-1/2 px-4">
-            {isLoading && <p className="text-[#0F3652]">loading......</p>}
+            {isLoading && (
+              <div className="min-h-[320px] flex items-center justify-center">
+                <p className="text-[#0F3652]">loading......</p>
+              </div>
+            )}
 
             {isError && !isLoading && (
               <div className="flex items-center justify-center bg-[#F3831C]/10 text-[#F3831C] rounded-lg p-4 mb-6">

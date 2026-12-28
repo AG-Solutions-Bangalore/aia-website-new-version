@@ -69,14 +69,18 @@ const CourseYoutube = ({ courseSlug, title, description }) => {
     return (
       <div className="relative w-full py-12 sm:py-24 md:py-32">
         <div className="mx-auto max-w-container flex flex-col items-center gap-4 text-center sm:gap-16">
-          <div className="flex flex-col items-center gap-4 px-4 sm:gap-8">
-            <Skeleton height={40} width={400} className="mx-auto" />
-            <Skeleton height={20} width={200} className="mx-auto" />
+          <div className="flex flex-col items-center gap-4 px-4 sm:gap-8 w-full">
+            <div className="w-full max-w-[400px]">
+              <Skeleton height={40} />
+            </div>
+            <div className="w-full max-w-[200px]">
+              <Skeleton height={20} />
+            </div>
           </div>
           <div className="relative flex w-full flex-col items-center justify-center overflow-hidden">
             <div className="flex overflow-hidden p-2 gap-4 flex-row">
               {[...Array(6)].map((_, index) => (
-                <div key={index} className="w-[320px] h-50">
+                <div key={index} className="w-[320px] h-50 shrink-0">
                   <Skeleton height={200} width={320} />
                 </div>
               ))}

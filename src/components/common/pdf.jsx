@@ -291,6 +291,8 @@ export const TestimonialSlider = ({ reviews, className }) => {
                   src={`${IMAGE_PATH}/message_about.webp`}
                   alt="Student Testimonials"
                   title="Student Testimonials"
+                  width={813}
+                  height={235}
                   className="w-full rounded-lg"
                   loading="lazy"
                   sizes="(min-width: 768px) 50vw, 100vw"

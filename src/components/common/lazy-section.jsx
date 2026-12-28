@@ -1,7 +1,6 @@
 import {
   memo,
   Suspense,
-  useCallback,
   useEffect,
   useRef,
   useState,
@@ -39,6 +38,7 @@ const LazySection = memo(function LazySection({
   rootMargin = "1000px 0px",
   minHeight = "200px",
   priority = false,
+  preload = false,
   withQuery = false,
   QueryProvider,
   prerender = true,
@@ -48,15 +48,14 @@ const LazySection = memo(function LazySection({
   mountOnInteraction = true,
   staticFallback = null,
 }) {
-  const shouldPrerender = Boolean(priority || prerender !== false);
+  const shouldPrerender = Boolean(priority || (!preload && prerender !== false));
   const [canObserve, setCanObserve] = useState(
     shouldPrerender || !deferUntilIdle,
   );
   const [isVisible, setIsVisible] = useState(shouldPrerender);
   const [, startTransition] = useTransition();
-  const [reservedHeight, setReservedHeight] = useState(minHeight);
+  const skeletonHeight = preload ? undefined : minHeight;
   const ref = useRef(null);
-  const contentRef = useRef(null);
   const hasRendered = useRef(false);
 
   useEffect(() => {
@@ -107,7 +106,7 @@ const LazySection = memo(function LazySection({
   useEffect(() => {
     if (priority || shouldPrerender || !canObserve) return;
 
-    if (!isBrowser || !("IntersectionObserver" in window)) {
+    if (preload || !isBrowser || !("IntersectionObserver" in window)) {
       hasRendered.current = true;
       startTransition(() => setIsVisible(true));
       return;
@@ -146,14 +145,7 @@ const LazySection = memo(function LazySection({
       observer.disconnect();
       cancelBackgroundPreload();
     };
-  }, [canObserve, priority, rootMargin, shouldPrerender]);
-
-  const handleContentRef = useCallback((node) => {
-    contentRef.current = node;
-    if (node) {
-      setReservedHeight(undefined);
-    }
-  }, []);
+  }, [canObserve, preload, priority, rootMargin, shouldPrerender]);
 
   const content =
     withQuery && QueryProvider ? (
@@ -163,22 +155,19 @@ const LazySection = memo(function LazySection({
     );
 
   return (
-    <div
-      ref={ref}
-      style={reservedHeight ? { minHeight: reservedHeight } : undefined}
-    >
+    <div ref={ref}>
       {isVisible ? (
         <Suspense
           fallback={
-            <SectionSkeleton height={reservedHeight}>
+            <SectionSkeleton height={skeletonHeight}>
               {staticFallback}
             </SectionSkeleton>
           }
         >
-          <div ref={handleContentRef}>{content}</div>
+          <div>{content}</div>
         </Suspense>
       ) : (
-        <SectionSkeleton height={reservedHeight}>{staticFallback}</SectionSkeleton>
+        <SectionSkeleton height={skeletonHeight}>{staticFallback}</SectionSkeleton>
       )}
     </div>
   );

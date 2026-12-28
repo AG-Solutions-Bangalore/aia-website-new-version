@@ -8,6 +8,7 @@
  * prices or dates for marketing/legal purposes until they are verified.
  */
 
+import { COURSE_FEES_INR } from "@/constants/courseFees";
 import type { CourseInstance, CourseOffer } from "./schemaExamples";
 
 export interface CourseSchemaData {
@@ -19,7 +20,7 @@ export const courseSchemaData: Record<string, CourseSchemaData> = {
   // TODO: Add the real CFE course price and batch dates.
   "/cfe-curriculum": {
     offer: {
-      price: "49999",
+      price: COURSE_FEES_INR.cfe,
       priceCurrency: "INR",
       category: "Paid",
       url: "https://aia.in.net/enroll-now",
@@ -41,7 +42,7 @@ export const courseSchemaData: Record<string, CourseSchemaData> = {
   // TODO: Add the real CIA course price and batch dates.
   "/cia-curriculum": {
     offer: {
-      price: "54999",
+      price: COURSE_FEES_INR.cia,
       priceCurrency: "INR",
       category: "Paid",
       url: "https://aia.in.net/enroll-now",
@@ -63,7 +64,7 @@ export const courseSchemaData: Record<string, CourseSchemaData> = {
   // TODO: Add the real CIA Challenge course price and batch dates.
   "/cia-challenge-curriculum": {
     offer: {
-      price: "39999",
+      price: COURSE_FEES_INR.ciaChallenge,
       priceCurrency: "INR",
       category: "Paid",
       url: "https://aia.in.net/enroll-now",
@@ -85,7 +86,7 @@ export const courseSchemaData: Record<string, CourseSchemaData> = {
   // TODO: Add the real CAMS course price and batch dates.
   "/cams": {
     offer: {
-      price: "44999",
+      price: COURSE_FEES_INR.cams,
       priceCurrency: "INR",
       category: "Paid",
       url: "https://aia.in.net/enroll-now",
@@ -107,7 +108,7 @@ export const courseSchemaData: Record<string, CourseSchemaData> = {
   // TODO: Add the real CISA course price and batch dates.
   "/cisa": {
     offer: {
-      price: "49999",
+      price: COURSE_FEES_INR.cisa,
       priceCurrency: "INR",
       category: "Paid",
       url: "https://aia.in.net/enroll-now",

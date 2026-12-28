@@ -3,9 +3,8 @@ import BannerBlogCard from "@/components/blog/banner-blog-card";
 import BlogCard from "@/components/blog/blog-card";
 import BlogSubscribeSection from "@/components/blog/blog-subscription";
 import DeferredPopUp from "@/components/common/deferred-popup";
-import CourseTopStudent from "@/components/home/home-pr-carousel";
+import LazySection from "@/components/common/lazy-section";
 import SectionHeadingH1 from "@/components/SectionHeading/SectionHeadingH1";
-import { isReactSnapPrerender } from "@/lib/prerender";
 import {
   getAllDynamicBlogSummaries,
   getDynamicImageBase,
@@ -20,10 +19,13 @@ import {
   Search,
   TrendingUp,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { lazy, startTransition, useEffect, useState } from "react";
+
+const CourseTopStudent = lazy(() => import("@/components/home/home-pr-carousel"));
 
 const Blog = () => {
-  const isPrerendering = isReactSnapPrerender();
+  // Hydrate the full server catalog before switching to the interactive preview.
+  const [isPrerendering, setIsPrerendering] = useState(true);
   // SSG seed: during build-time prerendering, `loadDynamicData()` has already
   // populated the catalog, so the SSR pass renders every article card (links,
   // headings, descriptions) directly into static HTML. In the browser, the same
@@ -81,6 +83,7 @@ const Blog = () => {
   };
 
   useEffect(() => {
+    startTransition(() => setIsPrerendering(false));
     fetchBlogs();
   }, []);
 
@@ -323,12 +326,13 @@ const Blog = () => {
                       >
                         {trendingBlogs
                           .slice(0, isPrerendering ? trendingBlogs.length : 4)
-                          .map((blog) => (
+                          .map((blog, index) => (
                           <div key={blog.id} className="w-full shrink-0 px-2">
                             <BannerBlogCard
                               blog={blog}
                               handleBlogClick={handleBlogClick}
                               imageBaseUrl={imageBaseUrl}
+                              priority={index === 0}
                             />
                           </div>
                         ))}
@@ -411,7 +415,7 @@ const Blog = () => {
             </div>
           </div>
 
-          {uniqueCategories.map((category) => {
+          {uniqueCategories.map((category, categoryIndex) => {
             const categoryBlogs = filteredBlogs
               .filter((blog) => blog.blog_course === category)
               .slice(0, isPrerendering ? filteredBlogs.length : 4);
@@ -423,6 +427,12 @@ const Blog = () => {
                 className="mb-16 p-4 border-2 rounded-lg "
                 style={{
                   backgroundColor: getCourseColor(category),
+                  ...(categoryIndex > 0
+                    ? {
+                        contentVisibility: "auto",
+                        containIntrinsicSize: "auto 520px",
+                      }
+                    : {}),
                 }}
               >
                 <div className="flex items-center justify-between mb-8">
@@ -434,12 +444,17 @@ const Blog = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                  {categoryBlogs.map((blog) => (
+                  {categoryBlogs.map((blog, blogIndex) => (
                     <BlogCard
                       key={blog.id}
                       blog={blog}
                       handleBlogClick={handleBlogClick}
                       imageBaseUrl={imageBaseUrl}
+                      priority={
+                        trendingBlogs.length === 0 &&
+                        categoryIndex === 0 &&
+                        blogIndex === 0
+                      }
                     />
                   ))}
                 </div>
@@ -472,7 +487,13 @@ const Blog = () => {
         </div>
         {!isPrerendering && (
           <>
-            <CourseTopStudent />
+            <LazySection
+              minHeight="380px"
+              rootMargin="400px 0px"
+              prerender={false}
+            >
+              <CourseTopStudent />
+            </LazySection>
             <BlogSubscribeSection />
           </>
         )}

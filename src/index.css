@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./components/aia-times/flipbook/flipbook.css";
 @plugin "tailwindcss-animate";
 
 @font-face {

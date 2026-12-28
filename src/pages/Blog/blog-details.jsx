@@ -442,6 +442,7 @@ const BlogDetails = () => {
                     onError={handleImageFallback}
                     loading="eager"
                     fetchPriority="high"
+                    decoding="sync"
                     width={1200}
                     height={675}
                   />
@@ -838,7 +839,7 @@ const BlogDetails = () => {
                                       student.student_name
                                     }
                                     className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-105"
-                                    priority={index === 0}
+                                    priority={false}
                                     onError={handleImageFallback}
                                     width={600}
                                     height={800}
