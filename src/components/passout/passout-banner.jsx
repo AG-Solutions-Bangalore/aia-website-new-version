@@ -223,16 +223,16 @@ const PassoutBanner = () => {
 
   if (isLoading) {
     return (
-      <section className="bg-[#0F3652]/10 px-6 lg:px-12 overflow-hidden py-12">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12">
-          <div className="flex-1 max-w-xl">
+      <section className="bg-[#0F3652]/10 px-6 lg:px-12 overflow-hidden h-[600px] md:h-[700px] lg:h-[500px]">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 h-full py-6">
+          <div className="flex-1 max-w-xl w-full">
             <Skeleton height={48} width="80%" />
             <Skeleton height={20} count={3} className="mt-4" />
           </div>
 
-          <div className="flex-1 relative h-160 w-full overflow-hidden flex gap-4">
+          <div className="flex-1 relative h-full w-full overflow-hidden flex justify-center gap-4">
             {[1, 2].map((col) => (
-              <div key={col} className="w-1/2">
+              <div key={col} className="w-[200px]">
                 {Array.from({ length: 4 }).map((_, i) => (
                   <Skeleton key={i} height={192} className="mb-4 rounded-2xl" />
                 ))}
@@ -255,8 +255,8 @@ const PassoutBanner = () => {
   }
 
   return (
-    <section className="bg-[#0F3652]/10 px-6 lg:px-12 overflow-hidden max-h-[600px] md:max-h-[700px] lg:max-h-[500px]">
-      <div className="mx-auto flex flex-col lg:flex-row items-center gap-12  max-h-[600px] md:max-h-[700px] lg:max-h-[500px]">
+    <section className="bg-[#0F3652]/10 px-6 lg:px-12 overflow-hidden h-[600px] md:h-[700px] lg:h-[500px]">
+      <div className="mx-auto flex flex-col lg:flex-row items-center gap-12  h-[600px] md:h-[700px] lg:h-[500px]">
         {/* TEXT SIDE */}
         <div className="flex-1 max-w-xl">
           <p className="text-3xl md:text-5xl font-bold text-[#0F3652] mb-2">
@@ -285,6 +285,7 @@ const PassoutBanner = () => {
                   <img
                     src={img.src}
                     alt={img.alt} title={img.alt}
+                    width={1080} height={1080}
                     className="w-full h-auto object-cover"
                     loading="lazy"
                     onError={(e) => {
@@ -313,6 +314,7 @@ const PassoutBanner = () => {
                   <img
                     src={img.src}
                     alt={img.alt} title={img.alt}
+                    width={1080} height={1080}
                     className="w-full h-auto object-cover"
                     loading="lazy"
                     onError={(e) => {

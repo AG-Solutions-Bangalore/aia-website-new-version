@@ -201,7 +201,8 @@ const WeeklyAchievers = ({
           display: block;
           width: 100%;
           height: auto;
-          object-fit: cover;
+          aspect-ratio: 4 / 5;
+          object-fit: contain;
           border-radius: 8px;
           transform: translateZ(0);
           will-change: transform;

@@ -81,7 +81,7 @@ const normalizeCountryName = (countryName) => {
 const getRegionKey = (group, name) =>
   `${group}:${normalizeString(name).toLowerCase()}`;
 
-const AlumniDirectory = ({ headingLevel = 2 }) => {
+const AlumniDirectory = ({ headingLevel = 2, matchLoadingLayout = false }) => {
   // --- State for Filters ---
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCourses, setSelectedCourses] = useState([]);
@@ -621,49 +621,145 @@ const AlumniDirectory = ({ headingLevel = 2 }) => {
     CIAC: "text-indigo-600 bg-indigo-50 border-indigo-200",
   };
 
+  const HeadingTag = `h${headingLevel}`;
+  const header = (
+    <div className="w-full mb-12">
+      <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#0b283d] via-[#0F3652] to-[#17486b] px-4 py-12 text-center shadow-xl sm:px-6 lg:px-8 md:py-16">
+        <div className="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center mix-blend-overlay"></div>
+
+        <div className="relative z-10 w-full max-w-5xl mx-auto">
+          <HeadingTag className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+            AIA Global Professional Network
+          </HeadingTag>
+          <p className="mt-4 text-sm sm:text-base md:text-lg text-slate-200">
+            Explore and connect with our global community of certified
+            professionals across multiple industries.
+          </p>
+
+          {/* Search Input */}
+          <div className="mt-8 max-w-xl mx-auto relative rounded-md shadow-sm">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by name, company, course or city..."
+              className="w-full pl-4 pr-12 py-3.5 border-0 rounded-xl focus:ring-2 focus:ring-[#F3831C] text-gray-900 bg-white placeholder-gray-400 font-medium text-sm sm:text-base outline-none transition-all shadow-sm"
+            />
+            <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+              <Search className="h-5 w-5 text-gray-400" />
+            </div>
+          </div>
+
+          {/* Stats row */}
+          <div className="mt-12 grid grid-cols-2 gap-y-6 gap-x-4 sm:grid-cols-4 border-t border-white/10 pt-8 text-white">
+            <div className="flex items-center gap-3 justify-center sm:justify-start">
+              <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <GraduationCap className="w-5 h-5 text-[#F3831C]" />
+              </span>
+              <div className="text-left">
+                <p className="text-xl sm:text-2xl font-bold leading-tight">
+                  2000+
+                </p>
+                <p className="text-xs text-slate-300 font-medium">
+                  Professionals Certified
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 justify-center sm:justify-start">
+              <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <Globe className="w-5 h-5 text-[#F3831C]" />
+              </span>
+              <div className="text-left">
+                <p className="text-xl sm:text-2xl font-bold leading-tight">
+                  40+
+                </p>
+                <p className="text-xs text-slate-300 font-medium">
+                  Countries
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 justify-center sm:justify-start">
+              <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <Building2 className="w-5 h-5 text-[#F3831C]" />
+              </span>
+              <div className="text-left">
+                <p className="text-xl sm:text-2xl font-bold leading-tight">
+                  99.6%
+                </p>
+                <p className="text-xs text-slate-300 font-medium">
+                  Success Rate
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 justify-center sm:justify-start">
+              <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5 text-[#F3831C]" />
+              </span>
+              <div className="text-left">
+                <p className="text-xl sm:text-2xl font-bold leading-tight">
+                  100%
+                </p>
+                <p className="text-xs text-slate-300 font-medium">
+                  Satisfied Learners
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
   // Loader view (Pulse Skeleton UX)
   const isLoading = isLoadingYear;
   if (isLoading) {
     return (
       <section className="bg-slate-50/50 py-12 md:py-16">
-        {/* Hero Banner Skeleton */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0b283d] via-[#0F3652] to-[#17486b] px-6 py-12 text-center shadow-xl md:px-12 md:py-16 h-[280px] sm:h-[320px] flex flex-col justify-between">
-            <div className="space-y-4 animate-pulse">
-              <Skeleton className="h-10 w-2/3 mx-auto bg-white/10" />
-              <Skeleton className="h-4 w-1/2 mx-auto bg-white/10" />
-              <Skeleton className="h-12 max-w-xl mx-auto rounded-xl bg-white/15 mt-6" />
-            </div>
-            <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-4 border-t border-white/10 pt-6 mt-6">
-              {[...Array(4)].map((_, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-2.5 justify-center sm:justify-start animate-pulse"
-                >
-                  <Skeleton className="w-10 h-10 rounded-full bg-white/10 shrink-0" />
-                  <div className="space-y-1.5 text-left">
-                    <Skeleton className="h-4 w-12 bg-white/10" />
-                    <Skeleton className="h-3 w-16 bg-white/10" />
-                  </div>
+        {matchLoadingLayout ? header : (
+          <>
+            {/* Hero Banner Skeleton */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0b283d] via-[#0F3652] to-[#17486b] px-6 py-12 text-center shadow-xl md:px-12 md:py-16 h-[280px] sm:h-[320px] flex flex-col justify-between">
+                <div className="space-y-4 animate-pulse">
+                  <Skeleton className="h-10 w-2/3 mx-auto bg-white/10" />
+                  <Skeleton className="h-4 w-1/2 mx-auto bg-white/10" />
+                  <Skeleton className="h-12 max-w-xl mx-auto rounded-xl bg-white/15 mt-6" />
                 </div>
-              ))}
+                <div className="grid grid-cols-2 gap-y-4 gap-x-4 sm:grid-cols-4 border-t border-white/10 pt-6 mt-6">
+                  {[...Array(4)].map((_, i) => (
+                    <div
+                      key={i}
+                      className="flex items-center gap-2.5 justify-center sm:justify-start animate-pulse"
+                    >
+                      <Skeleton className="w-10 h-10 rounded-full bg-white/10 shrink-0" />
+                      <div className="space-y-1.5 text-left">
+                        <Skeleton className="h-4 w-12 bg-white/10" />
+                        <Skeleton className="h-3 w-16 bg-white/10" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
 
-        {/* Quick Nav Skeleton */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-          <div className="bg-white rounded-xl border border-gray-200 p-4">
-            <div className="flex flex-wrap gap-2.5">
-              {[...Array(4)].map((_, i) => (
-                <Skeleton
-                  key={i}
-                  className="h-9 w-28 rounded-md bg-slate-100"
-                />
-              ))}
+            {/* Quick Nav Skeleton */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+              <div className="bg-white rounded-xl border border-gray-200 p-4">
+                <div className="flex flex-wrap gap-2.5">
+                  {[...Array(4)].map((_, i) => (
+                    <Skeleton
+                      key={i}
+                      className="h-9 w-28 rounded-md bg-slate-100"
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </>
+        )}
 
         {/* Directory Layout Grid */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -684,7 +780,10 @@ const AlumniDirectory = ({ headingLevel = 2 }) => {
             {/* Results Skeleton */}
             <div className="md:col-span-3 space-y-6">
               {/* Summary Bar Skeleton */}
-              <div className="bg-white rounded-lg border border-gray-200 px-5 py-4 flex items-center justify-between">
+              <div
+                className="bg-white rounded-lg border border-gray-200 px-5 py-4 flex items-center justify-between"
+                style={matchLoadingLayout ? { minHeight: 119 } : undefined}
+              >
                 <Skeleton className="h-5 w-1/3 bg-slate-100" />
                 <div className="flex gap-2">
                   <Skeleton className="h-8 w-24 bg-slate-100" />
@@ -694,10 +793,11 @@ const AlumniDirectory = ({ headingLevel = 2 }) => {
 
               {/* Cards Grid Skeleton */}
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-                {[...Array(8)].map((_, i) => (
+                {[...Array(matchLoadingLayout ? itemsPerPage : 8)].map((_, i) => (
                   <div
                     key={i}
                     className="bg-white rounded-lg border border-gray-250 p-4 flex flex-col items-center space-y-4"
+                    style={matchLoadingLayout ? { height: 326 } : undefined}
                   >
                     <div className="flex justify-between w-full">
                       <Skeleton className="h-5 w-12 bg-slate-100" />
@@ -741,99 +841,9 @@ const AlumniDirectory = ({ headingLevel = 2 }) => {
     return text;
   };
 
-  const HeadingTag = `h${headingLevel}`;
-
   return (
     <section className="bg-slate-50/50 py-12 md:py-16">
-      {/* 1. HERO SECTION */}
-      <div className="w-full mb-12">
-        <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#0b283d] via-[#0F3652] to-[#17486b] px-4 py-12 text-center shadow-xl sm:px-6 lg:px-8 md:py-16">
-          <div className="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center mix-blend-overlay"></div>
-
-          <div className="relative z-10 w-full max-w-5xl mx-auto">
-            <HeadingTag className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
-              AIA Global Professional Network
-            </HeadingTag>
-            <p className="mt-4 text-sm sm:text-base md:text-lg text-slate-200">
-              Explore and connect with our global community of certified
-              professionals across multiple industries.
-            </p>
-
-            {/* Search Input */}
-            <div className="mt-8 max-w-xl mx-auto relative rounded-md shadow-sm">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by name, company, course or city..."
-                className="w-full pl-4 pr-12 py-3.5 border-0 rounded-xl focus:ring-2 focus:ring-[#F3831C] text-gray-900 bg-white placeholder-gray-400 font-medium text-sm sm:text-base outline-none transition-all shadow-sm"
-              />
-              <div className="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
-                <Search className="h-5 w-5 text-gray-400" />
-              </div>
-            </div>
-
-            {/* Stats row */}
-            <div className="mt-12 grid grid-cols-2 gap-y-6 gap-x-4 sm:grid-cols-4 border-t border-white/10 pt-8 text-white">
-              <div className="flex items-center gap-3 justify-center sm:justify-start">
-                <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                  <GraduationCap className="w-5 h-5 text-[#F3831C]" />
-                </span>
-                <div className="text-left">
-                  <p className="text-xl sm:text-2xl font-bold leading-tight">
-                    2000+
-                  </p>
-                  <p className="text-xs text-slate-300 font-medium">
-                    Professionals Certified
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 justify-center sm:justify-start">
-                <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                  <Globe className="w-5 h-5 text-[#F3831C]" />
-                </span>
-                <div className="text-left">
-                  <p className="text-xl sm:text-2xl font-bold leading-tight">
-                    40+
-                  </p>
-                  <p className="text-xs text-slate-300 font-medium">
-                    Countries
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 justify-center sm:justify-start">
-                <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                  <Building2 className="w-5 h-5 text-[#F3831C]" />
-                </span>
-                <div className="text-left">
-                  <p className="text-xl sm:text-2xl font-bold leading-tight">
-                    99.6%
-                  </p>
-                  <p className="text-xs text-slate-300 font-medium">
-                    Success Rate
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3 justify-center sm:justify-start">
-                <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5 text-[#F3831C]" />
-                </span>
-                <div className="text-left">
-                  <p className="text-xl sm:text-2xl font-bold leading-tight">
-                    100%
-                  </p>
-                  <p className="text-xs text-slate-300 font-medium">
-                    Satisfied Learners
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      {header}
 
       {/* 2. QUICK FILTER TABS
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">

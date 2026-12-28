@@ -44,9 +44,15 @@ const CountUp = ({ end, duration = 2000, suffix = "" }) => {
   }, [started, end, duration]);
 
   return (
-    <span ref={ref}>
-      {count.toLocaleString()}
-      {suffix}
+    <span ref={ref} className="inline-grid align-baseline tabular-nums">
+      <span className="invisible col-start-1 row-start-1" aria-hidden="true">
+        {end.toLocaleString()}
+        {suffix}
+      </span>
+      <span className="col-start-1 row-start-1">
+        {count.toLocaleString()}
+        {suffix}
+      </span>
     </span>
   );
 };

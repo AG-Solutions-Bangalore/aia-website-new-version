@@ -1,14 +1,10 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy } from "react";
 
 import HomeHero from "@/components/home/home-hero";
 import DeferredPopUp from "@/components/common/deferred-popup";
 import LazySection from "@/components/common/lazy-section";
-const CourseYoutubeLecture = lazy(() =>
-  import("@/components/courses/common/course-youtube-lecture")
-);
-const FreeResourceFlashCard = lazy(() =>
-  import("@/components/cia-free-resource/cia-flash-card")
-);
+import CourseYoutubeLecture from "@/components/courses/common/course-youtube-lecture";
+import FreeResourceFlashCard from "@/components/cia-free-resource/cia-flash-card";
 const FreeResourcePracticeQuestion = lazy(() =>
   import("@/components/cia-free-resource/cia-practice-questions")
 );
@@ -42,60 +38,36 @@ const CIAFreeResources = () => {
         </h1>
       </div>
 
-      <LazySection
-        minHeight="360px"
-        prerender={false}
-        staticFallback={
-          <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CIA learning videos">
-            <h2 className="text-2xl font-bold text-[#0F3652]">Strengthen Your Internal Audit Concepts with AIA’s Learning Videos</h2>
-            <p className="mt-3 text-[#0F3652]">Learn key CIA topics through focused, exam-oriented explanations.</p>
-          </section>
-        }
-      >
-        <Suspense fallback={null}>
-          <CourseYoutubeLecture
-            courseSlug="CIA-Free-Resources"
-            title="Strengthen Your Internal Audit Concepts with AIA’s Learning Videos"
-            description="Learn key CIA topics through focused sessions by Puneet Sir, designed to break down concepts clearly and help you apply them confidently in exams."
-          />
-        </Suspense>
+      <CourseYoutubeLecture
+        showVideoSkeleton
+        courseSlug="CIA-Free-Resources"
+        title="Strengthen Your Internal Audit Concepts with AIA’s Learning Videos"
+        description="Learn key CIA topics through focused sessions by Puneet Sir, designed to break down concepts clearly and help you apply them confidently in exams."
+      />
+
+      <FreeResourceFlashCard />
+
+      <LazySection preload staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CIA practice questions"><h2 className="text-2xl font-bold text-[#0F3652]">CIA Practice Questions</h2><p className="mt-3 text-[#0F3652]">Test your CIA knowledge with free practice questions and explanations.</p></section>}>
+        <FreeResourcePracticeQuestion />
       </LazySection>
 
-      <LazySection minHeight="1000px" rootMargin="0px 0px -50% 0px" prerender={false} staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CIA flashcards"><h2 className="text-2xl font-bold text-[#0F3652]">CIA Flashcards</h2><p className="mt-3 text-[#0F3652]">Review concise CIA concepts with free flashcards from AIA.</p></section>}>
-        <Suspense fallback={null}>
-          <FreeResourceFlashCard />
-        </Suspense>
+      <LazySection preload staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CIA distractors"><h2 className="text-2xl font-bold text-[#0F3652]">CIA Free Distractor - Section Wise</h2><p className="mt-3 text-[#0F3652]">Use section-wise distractors to identify common mistakes and strengthen CIA preparation.</p></section>}>
+        <FreeResourceDistractor
+          course="CIA"
+          heading="CIA Free Distractor - Section Wise"
+          subHeading="Select any module to access free distractors that help you test your knowledge, identify common mistakes, improve concept clarity, and strengthen your CIA preparation."
+        />
       </LazySection>
 
-      <LazySection minHeight="1100px" rootMargin="0px 0px -50% 0px" prerender={false} staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CIA practice questions"><h2 className="text-2xl font-bold text-[#0F3652]">CIA Practice Questions</h2><p className="mt-3 text-[#0F3652]">Test your CIA knowledge with free practice questions and explanations.</p></section>}>
-        <Suspense fallback={null}>
-          <FreeResourcePracticeQuestion />
-        </Suspense>
+      <LazySection preload staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CIA achievers"><h2 className="text-2xl font-bold text-[#0F3652]">From Learners to Certified Internal Auditors – Our CIA Achievers</h2><p className="mt-3 text-[#0F3652]">Meet AIA achievers who earned the globally recognized CIA certification.</p></section>}>
+        <CourseAchivers
+          slug="cia"
+          title="From Learners to Certified Internal Auditors – Our CIA Achievers"
+          description="Get inspired by AIA achievers who have successfully earned the globally recognized CIA certification through focused preparation and strong conceptual understanding."
+        />
       </LazySection>
 
-      <LazySection minHeight="650px" rootMargin="0px 0px -50% 0px" prerender={false} staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CIA distractors"><h2 className="text-2xl font-bold text-[#0F3652]">CIA Free Distractor - Section Wise</h2><p className="mt-3 text-[#0F3652]">Use section-wise distractors to identify common mistakes and strengthen CIA preparation.</p></section>}>
-        <Suspense fallback={null}>
-          <FreeResourceDistractor
-            course="CIA"
-            heading="CIA Free Distractor - Section Wise"
-            subHeading="Select any module to access free distractors that help you test your knowledge, identify common mistakes, improve concept clarity, and strengthen your CIA preparation."
-          />
-        </Suspense>
-      </LazySection>
-
-      <LazySection minHeight="520px" rootMargin="0px 0px -50% 0px" prerender={false} staticFallback={<section className="mx-auto max-w-5xl px-4 py-16" aria-label="CIA achievers"><h2 className="text-2xl font-bold text-[#0F3652]">From Learners to Certified Internal Auditors – Our CIA Achievers</h2><p className="mt-3 text-[#0F3652]">Meet AIA achievers who earned the globally recognized CIA certification.</p></section>}>
-        <Suspense fallback={null}>
-          <CourseAchivers
-            slug="cia"
-            title="From Learners to Certified Internal Auditors – Our CIA Achievers"
-            description="Get inspired by AIA achievers who have successfully earned the globally recognized CIA certification through focused preparation and strong conceptual understanding."
-          />
-        </Suspense>
-      </LazySection>
-
-      <LazySection
-        minHeight="360px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CIA alumni network">
             <h2 className="text-2xl font-bold text-[#0F3652]">CIA Alumni Network</h2>
@@ -103,14 +75,10 @@ const CIAFreeResources = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <HomeAlumniWork />
-        </Suspense>
+        <HomeAlumniWork />
       </LazySection>
 
-      <LazySection
-        minHeight="420px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="CIA student reviews">
             <h2 className="text-2xl font-bold text-[#0F3652]">CIA Student Reviews</h2>
@@ -118,9 +86,7 @@ const CIAFreeResources = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <FreeResourceReview slug="CIA" />
-        </Suspense>
+        <FreeResourceReview slug="CIA" />
       </LazySection>
     </>
   );

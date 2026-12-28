@@ -97,7 +97,7 @@ const FreeResourceFlashCard = () => {
     return modules;
   };
 
-  const modules = transformApiDataToModules(flashCardData);
+  const modules = transformApiDataToModules(isLoading ? { data: [] } : flashCardData);
 
   const toggleFlip = (moduleId, cardId) => {
     const key = `${moduleId}-${cardId}`;
@@ -116,27 +116,6 @@ const FreeResourceFlashCard = () => {
   };
 
   const currentModule = modules.find((m) => m.id === openDrawer);
-
-  if (isLoading) {
-    return (
-      <div className="w-full bg-white py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-8">
-        <div className="mb-8 text-center sm:mb-12">
-          <h2 className="mb-2 text-xl font-bold text-gray-800 sm:mb-4 sm:text-2xl md:text-3xl">
-            <span className="mr-2" style={{ color: "#F3831C" }}>
-              »
-            </span>
-            Free Flash Cards
-          </h2>
-          <p className="text-sm text-gray-600 sm:text-base">
-            Loading flash cards...
-          </p>
-        </div>
-        <div className="flex justify-center">
-          <div className="h-32 w-32 animate-spin rounded-full border-4 border-[#F3831C] border-t-transparent"></div>
-        </div>
-      </div>
-    );
-  }
 
   if (isError) {
     return (
@@ -197,10 +176,11 @@ const FreeResourceFlashCard = () => {
                 <Button
                   className="mt-auto mb-2 px-4 py-2 text-xs mt-4 bg-[#F3831C] cursor-pointer text-white rounded-lg hover:bg-[#0F3652] hover:text-white transition-colors duration-300"
                   variant="ghost"
-                  aria-label="Click Here"
+                  aria-label={isLoading ? "Loading flashcards" : "Click Here"}
+                  disabled={isLoading}
                   onClick={() => setOpenDrawer(module.id)}
                 >
-                  Click Here
+                  {isLoading ? "Loading..." : "Click Here"}
                 </Button>
               </div>
             </div>

@@ -39,6 +39,7 @@ const LazySection = memo(function LazySection({
   rootMargin = "1000px 0px",
   minHeight = "200px",
   priority = false,
+  preload = false,
   withQuery = false,
   QueryProvider,
   prerender = true,
@@ -48,15 +49,15 @@ const LazySection = memo(function LazySection({
   mountOnInteraction = true,
   staticFallback = null,
 }) {
-  const shouldPrerender = Boolean(priority || prerender !== false);
+  const shouldPrerender = Boolean(priority || (!preload && prerender !== false));
   const [canObserve, setCanObserve] = useState(
     shouldPrerender || !deferUntilIdle,
   );
   const [isVisible, setIsVisible] = useState(shouldPrerender);
   const [, startTransition] = useTransition();
-  const [reservedHeight, setReservedHeight] = useState(minHeight);
+  const [reservedHeight, setReservedHeight] = useState(preload ? undefined : minHeight);
   const ref = useRef(null);
-  const contentRef = useRef(null);
+  const [contentNode, setContentNode] = useState(null);
   const hasRendered = useRef(false);
 
   useEffect(() => {
@@ -107,7 +108,7 @@ const LazySection = memo(function LazySection({
   useEffect(() => {
     if (priority || shouldPrerender || !canObserve) return;
 
-    if (!isBrowser || !("IntersectionObserver" in window)) {
+    if (preload || !isBrowser || !("IntersectionObserver" in window)) {
       hasRendered.current = true;
       startTransition(() => setIsVisible(true));
       return;
@@ -146,14 +147,36 @@ const LazySection = memo(function LazySection({
       observer.disconnect();
       cancelBackgroundPreload();
     };
-  }, [canObserve, priority, rootMargin, shouldPrerender]);
+  }, [canObserve, preload, priority, rootMargin, shouldPrerender]);
 
   const handleContentRef = useCallback((node) => {
-    contentRef.current = node;
-    if (node) {
-      setReservedHeight(undefined);
-    }
+    setContentNode(node);
   }, []);
+
+  useEffect(() => {
+    if (!contentNode) return;
+
+    const releaseIfReady = () => {
+      if (contentNode.getBoundingClientRect().height > 0) {
+        setReservedHeight(undefined);
+        return true;
+      }
+      return false;
+    };
+
+    if (releaseIfReady()) return;
+
+    if (!isBrowser || !("ResizeObserver" in window)) return;
+
+    const resizeObserver = new ResizeObserver(() => {
+      if (releaseIfReady()) {
+        resizeObserver.disconnect();
+      }
+    });
+
+    resizeObserver.observe(contentNode);
+    return () => resizeObserver.disconnect();
+  }, [contentNode]);
 
   const content =
     withQuery && QueryProvider ? (
@@ -175,7 +198,7 @@ const LazySection = memo(function LazySection({
             </SectionSkeleton>
           }
         >
-          <div ref={handleContentRef}>{content}</div>
+          <div ref={preload ? undefined : handleContentRef}>{content}</div>
         </Suspense>
       ) : (
         <SectionSkeleton height={reservedHeight}>{staticFallback}</SectionSkeleton>

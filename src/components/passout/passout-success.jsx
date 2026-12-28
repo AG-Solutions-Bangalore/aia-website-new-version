@@ -134,23 +134,6 @@ const PassoutSuccess = () => {
 
   const groupedStories = groupStoriesByCourse();
 
-  if (isLoading) {
-    return (
-      <section className="bg-white py-16 px-6 lg:px-12">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="animate-pulse">
-            <div className="h-12 bg-[#0F3652]/10 rounded w-3/4 mx-auto mb-8"></div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="bg-[#0F3652]/10 rounded-2xl h-80"></div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   if (isError) {
     return (
       <section className="bg-white py-16 px-6 lg:px-12">
@@ -171,6 +154,20 @@ const PassoutSuccess = () => {
           description="Discover real career journeys of professionals who used global certifications to unlock role transitions, professional growth, and long-term career advancement."
           align="center"
         />
+        {isLoading && Object.keys(courseColors).map((course) => (
+          <div key={course} className="mb-12 p-4 border-2 rounded-lg mt-4 animate-pulse" aria-hidden="true">
+            <div className="h-14 md:h-9 w-3/4 mb-6 bg-slate-100 rounded" />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+              {Array.from({ length: ITEMS_PER_LOAD }, (_, index) => (
+                <div key={index} className="rounded-md bg-slate-100">
+                  <div className="aspect-[1200/628] md:aspect-auto md:h-54 bg-slate-200" />
+                  <div className="h-24" />
+                </div>
+              ))}
+            </div>
+            <div className="mx-auto h-10 w-32 rounded bg-slate-100" />
+          </div>
+        ))}
         {Object.entries(groupedStories).map(([course, stories]) => {
           const courseColor = courseColors[course] || "#F3831C";
 
@@ -205,6 +202,8 @@ const PassoutSuccess = () => {
                       <div className="relative md:h-54">
                         <img
                           src={story.image}
+                          width={1200}
+                          height={628}
                           alt={story.imageAlt} title={story.imageAlt}
                           className="w-full h-auto object-contain rounded-md border-2"
                           style={{ borderColor: courseColor }}

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 
 import DeferredPopUp from "@/components/common/deferred-popup";
 import LazySection from "@/components/common/lazy-section";
@@ -29,9 +29,7 @@ const OurPassout = () => {
       {/* Initial Render */}
       <DeferredPopUp slug="Passed-Out" />
       <PassoutBanner />
-      <LazySection
-        minHeight="360px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Weekly achievers">
             <h2 className="text-2xl font-bold text-[#0F3652]">Weekly Achievers</h2>
@@ -39,15 +37,11 @@ const OurPassout = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <WeeklyAchievers />
-        </Suspense>
+        <WeeklyAchievers />
       </LazySection>
       <PassoutResult />
 
-      <LazySection
-        minHeight="420px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Alumni directory">
             <h2 className="text-2xl font-bold text-[#0F3652]">Alumni Directory</h2>
@@ -55,14 +49,10 @@ const OurPassout = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <AlumniDirectory />
-        </Suspense>
+        <AlumniDirectory matchLoadingLayout />
       </LazySection>
 
-      <LazySection
-        minHeight="420px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Success stories">
             <h2 className="text-2xl font-bold text-[#0F3652]">Success Stories</h2>
@@ -70,14 +60,10 @@ const OurPassout = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <PassoutSucess />
-        </Suspense>
+        <PassoutSucess />
       </LazySection>
 
-      <LazySection
-        minHeight="360px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Professional interviews">
             <h2 className="text-2xl font-bold text-[#0F3652]">Hear from Our Recently Qualified Professionals on YouTube</h2>
@@ -85,17 +71,13 @@ const OurPassout = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <AllYoutube
-            title="Hear from Our Recently Qualified Professionals on YouTube"
-            description="Watch AIA-trained professionals share their success stories, exam strategies, and career insights in exclusive interviews with Puneet Sir on YouTube."
-          />
-        </Suspense>
+        <AllYoutube
+          title="Hear from Our Recently Qualified Professionals on YouTube"
+          description="Watch AIA-trained professionals share their success stories, exam strategies, and career insights in exclusive interviews with Puneet Sir on YouTube."
+        />
       </LazySection>
 
-      <LazySection
-        minHeight="360px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Professional reflections">
             <h2 className="text-2xl font-bold text-[#0F3652]">Unfiltered Reflections from AIA-Trained Professionals</h2>
@@ -103,19 +85,15 @@ const OurPassout = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <WhatsappCarosal
-            title="Unfiltered Reflections from AIA-Trained Professionals"
-            description="Heartfelt messages shared by professionals after completing their journey with AIA.
+        <WhatsappCarosal
+          title="Unfiltered Reflections from AIA-Trained Professionals"
+          description="Heartfelt messages shared by professionals after completing their journey with AIA.
 Each message reflects a different experience. These reflections provide a genuine view of what preparation looks like in real situations, beyond structured testimonials"
-            course="all"
-          />
-        </Suspense>
+          course="all"
+        />
       </LazySection>
 
-      <LazySection
-        minHeight="420px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Student reviews">
             <h2 className="text-2xl font-bold text-[#0F3652]">Student Reviews</h2>
@@ -123,14 +101,10 @@ Each message reflects a different experience. These reflections provide a genuin
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <HomeReview />
-        </Suspense>
+        <HomeReview />
       </LazySection>
 
-      <LazySection
-        minHeight="360px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="AIA alumni network">
             <h2 className="text-2xl font-bold text-[#0F3652]">AIA Alumni Network</h2>
@@ -138,9 +112,7 @@ Each message reflects a different experience. These reflections provide a genuin
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <HomeAlumniWork />
-        </Suspense>
+        <HomeAlumniWork />
       </LazySection>
     </div>
   );

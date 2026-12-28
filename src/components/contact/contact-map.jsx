@@ -232,7 +232,11 @@ const ContactMap = ({ courseCode }) => {
     <div className="my-10">
       <img
         src={`${IMAGE_PATH}/map.webp`}
-        alt="Academy of Internal Audit Global Offices and Learning Centers Map" title="Academy of Internal Audit Global Offices and Learning Centers Map"
+        alt="Academy of Internal Audit Global Offices and Learning Centers Map"
+        title="Academy of Internal Audit Global Offices and Learning Centers Map"
+        width={2000}
+        height={851}
+        className="w-full h-auto block"
         loading="lazy"
       />
     </div>

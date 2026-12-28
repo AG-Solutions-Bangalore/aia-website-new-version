@@ -15,6 +15,7 @@ const CourseYoutubeLecture = ({
   highlight1,
   description,
   titleClass,
+  showVideoSkeleton = false,
 }) => {
   const [activeTab, setActiveTab] = useState("");
   const scrollContainerRef = useRef(null);
@@ -39,9 +40,10 @@ const CourseYoutubeLecture = ({
     }
   }, [tabs, activeTab]);
 
+  const selectedTab = activeTab || (showVideoSkeleton && tabs[0]);
   const filteredVideos =
-    data?.data && activeTab
-      ? data.data.filter((video) => video.youtube_language === activeTab)
+    data?.data && selectedTab
+      ? data.data.filter((video) => video.youtube_language === selectedTab)
       : [];
 
   const scroll = (direction) => {
@@ -68,7 +70,7 @@ const CourseYoutubeLecture = ({
     return noImage ? noImage.image_url : "";
   };
 
-  if (isLoading) {
+  if (isLoading && !showVideoSkeleton) {
     return (
       <div className="w-full bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-340 mx-auto text-center">
@@ -87,7 +89,7 @@ const CourseYoutubeLecture = ({
       </div>
     );
   }
-  if (filteredVideos.length === 0) return null;
+  if (!isLoading && filteredVideos.length === 0) return null;
 
   return (
     <div className="w-full  px-4 py-8 sm:px-6 lg:px-8 md:py-18">
@@ -99,6 +101,12 @@ const CourseYoutubeLecture = ({
           align="center"
           titleClass={titleClass}
         />
+        {isLoading && (
+          <div aria-label="Loading videos" role="status" className="animate-pulse pb-4">
+            <div className="h-12 mb-8 w-64 rounded bg-slate-200" />
+            <div className="h-56 rounded bg-slate-100" />
+          </div>
+        )}
         {tabs.length > 0 && (
           <div className="mb-8 border-b border-gray-200">
             <div className="flex gap-1 overflow-x-auto scrollbar-hide">
@@ -155,7 +163,7 @@ const CourseYoutubeLecture = ({
                           video.youtube_image,
                           video.youtube_title || video.youtube_image_alt || "Academy of Internal Audit"
                         )}
-                        className="w-full h-auto object-contain"
+                        className={showVideoSkeleton ? "w-full aspect-video object-contain" : "w-full h-auto object-contain"}
                         loading="lazy"
                       />
                     </div>

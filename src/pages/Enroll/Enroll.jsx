@@ -27,9 +27,7 @@ const Enrool = () => {
       {/* Initial render */}
       <EnrollHighlight />
 
-      <LazySection
-        minHeight="360px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Recent passout students">
             <h2 className="text-2xl font-bold text-[#0F3652]">Recent Passout Students</h2>
@@ -37,14 +35,10 @@ const Enrool = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <EnroolTopStudent />
-        </Suspense>
+        <EnroolTopStudent />
       </LazySection>
 
-      <LazySection
-        minHeight="360px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="AIA alumni network">
             <h2 className="text-2xl font-bold text-[#0F3652]">AIA Alumni Network</h2>
@@ -52,14 +46,10 @@ const Enrool = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <HomeAlumniWork />
-        </Suspense>
+        <HomeAlumniWork />
       </LazySection>
 
-      <LazySection
-        minHeight="360px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Course video lectures">
             <h2 className="text-2xl font-bold text-[#0F3652]">Course video lectures</h2>
@@ -67,14 +57,10 @@ const Enrool = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <CourseYoutubeLecture courseSlug="enroll-now" />
-        </Suspense>
+        <CourseYoutubeLecture courseSlug="enroll-now" />
       </LazySection>
 
-      <LazySection
-        minHeight="420px"
-        prerender={false}
+      <LazySection preload
         staticFallback={
           <section className="mx-auto max-w-5xl px-4 py-16" aria-label="Student reviews">
             <h2 className="text-2xl font-bold text-[#0F3652]">Student Reviews</h2>
@@ -82,9 +68,7 @@ const Enrool = () => {
           </section>
         }
       >
-        <Suspense fallback={null}>
-          <HomeReview />
-        </Suspense>
+        <HomeReview />
       </LazySection>
 
       <Suspense fallback={null}>
