@@ -64,7 +64,7 @@ export default function IssueShelf({ selectedIssue, onSelectIssue }) {
 
   const articles = selectedIssue?.highlights || [];
   const openArticle =
-    articles.find((article) => article.title === openArticleId) || null;
+    articles.find((article) => article.label === openArticleId) || null;
 
   useEffect(() => {
     setOpenArticleId(null);
@@ -162,7 +162,7 @@ export default function IssueShelf({ selectedIssue, onSelectIssue }) {
               )}
               <button
                 type="button"
-                onClick={() => setOpenArticleId(item.title)}
+                onClick={() => setOpenArticleId(item.label)}
                 className={cn(
                   "mt-5 inline-flex w-fit cursor-pointer text-sm font-extrabold italic text-[#f36f21] transition-colors hover:text-[#0F3652]",
                   imageFirst ? "self-start" : "self-end",
@@ -195,7 +195,7 @@ export default function IssueShelf({ selectedIssue, onSelectIssue }) {
           );
 
           return (
-            <article key={item.title} className="bg-white py-10 md:py-14">
+            <article key={item.label} className="bg-white py-10 md:py-14">
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-y-4 lg:gap-x-16 items-start">
                   {/* Heading */}
@@ -328,7 +328,7 @@ export default function IssueShelf({ selectedIssue, onSelectIssue }) {
                     </p>
                     <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
                       {articles.map((item) => (
-                        <div key={item.title} className="text-center">
+                        <div key={item.label} className="text-center">
                           <div className="mx-auto flex h-14 w-14 items-center justify-center">
                             <OptimizedImage
                               src={`${ASSET_BASE}/${item.icon}`}
@@ -587,7 +587,7 @@ export default function IssueShelf({ selectedIssue, onSelectIssue }) {
                   <div className="mt-4 space-y-4 text-[15px] sm:text-base leading-7 sm:leading-8 text-slate-800">
                     {openArticle.fullContent.map((block, index) => (
                       <ArticleContentBlock
-                        key={`${openArticle.title}-${index}`}
+                        key={`${openArticle.label}-${index}`}
                         article={openArticle}
                         block={block}
                         index={index}
