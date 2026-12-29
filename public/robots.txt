@@ -1,20 +1,20 @@
 User-agent: *
 Allow: /
 
-# Public Assets & Images
+# Public Assets, Images & API Endpoints
+Allow: /webapi/
+Allow: /api
 Allow: /webapi/public/assets/images/
 Allow: /webapi/public/assets/
 
 # Student photos must NOT be indexed (more specific than the Allow above)
 Disallow: /webapi/public/assets/images/student_images/
 
-# Private & API Endpoints
-Disallow: /webapi/
+# Private Endpoints
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /login
 Disallow: /auth
-Disallow: /api
 
 # Internal Search Queries & Search Term Strings
 Disallow: /*?s=*
