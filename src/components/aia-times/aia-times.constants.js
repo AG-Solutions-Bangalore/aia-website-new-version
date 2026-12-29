@@ -184,6 +184,220 @@ export const issueSections = [
   },
   {
     label: "02",
+    title: "Expert Talk",
+    heading: "Truth behind the transactions:",
+    subheading: "Insights from Inside the System",
+    description:
+      "CA and Partner at BDO India's Risk Advisory Services division, brings over 23 years of experience in risk consulting across audit, compliance, and financial controls. His expertise spans risk-based internal audits, SOX and IFC frameworks, and business process improvement - with deep specialisation in the BFSI and Fintech sectors. He has led complex engagements across India, US, UK, Dubai, and other European geographies, working with large multinational clients on KYC reviews, transaction monitoring, internal controls, and regulatory compliance. In this conversation, Tarun shares the insights that only come from two decades of working inside the system.",
+    image: "expert_talk.webp",
+    imageWidth: "470px",
+    icon: "Icon2.webp",
+    bodyLabel: "Tarun Kher,",
+    fullContent: [
+      "CA and Partner at BDO India's Risk Advisory Services division, brings over 23 years of experience in risk consulting across audit, compliance, and financial controls. His expertise spans risk-based internal audits, SOX and IFC frameworks, and business process improvement - with deep specialisation in the BFSI and Fintech sectors. He has led complex engagements across India, US, UK, Dubai, and other European geographies, working with large multinational clients on KYC reviews, transaction monitoring, internal controls, and regulatory compliance. In this conversation, Tarun shares the insights that only come from two decades of working inside the system.",
+      {
+        type: "question",
+        text: "1. As AI reshapes financial systems, do you see it strengthening transparency or making financial crime harder to detect?",
+      },
+      "AI has given investigators incredible power to spot patterns across millions of transactions. But the same technology is helping criminals move faster by adopting discreet techniques. What I worry about most, though, is alert fatigue; when the system flags so much that investigators stop looking beyond the obvious. Technology can process data; however it cannot replace the human intelligence required to read between the lines, sense something is off, and ask the uncomfortable questions. While AI is a powerful tool, professional discernment remains the strongest differentiator.",
+      {
+        type: "question",
+        text: "2. What are the most dangerous blind spots organizations ignore when it comes to fraud?",
+      },
+      "The biggest blind spot, I believe, is trusting the system too much. Organisations invest in technology and then assume it is catching everything. No system is smarter than the person who built it or the fraudster who has been studying it. The second one is missing apparent dots. Something looks slightly off, it gets noted, and then life moves on. But those small dots are often the beginning of something much bigger. Another major blind spot is unquestioned trust, particularly in long-standing employees, familiar vendors, and relationships perceived as low risk. The most damaging frauds I have seen came from exactly those trusted relationships. Familiarity breeds complacency.",
+      {
+        type: "question",
+        text: "3. From your perspective, where do financial irregularities usually begin: process gaps, people, or pressure?",
+      },
+      "In my experience, it's almost never just one. Absence of a robust internal control framework creates the opportunity for opening the glass door. People either exploit it deliberately or stumble through it by mistake, often starting with a small rationalisation: \"Just this once.\" But the real accelerant is pressure. Targets to hit, relationships to protect, jobs on the line. I have seen otherwise good people make bad decisions because the environment made it feel necessary. The most dangerous frauds I have encountered were often not driven by habitual offenders. They were driven by ordinary people, under extraordinary pressure, inside systems that asked too few questions.",
+      {
+        type: "question",
+        text: "4. What kind of mindset allows someone to see what others miss in an audit while looking for fraud red flags?",
+      },
+      "You have to be willing to question what everyone else has already accepted. Most people in an organisation stop noticing the cracks, because they become part of the wallpaper. A good auditor walks in fresh and asks, \"Why does this work this way?\" Fraud rarely announces itself loudly. It lives in the edges, a small journal entry that repeats quietly, a vendor that looks right but does not feel right. The skill is connecting those small anomalies. Horizontal and vertical pattern analysis might narrate a story. Train yourself to build that story before dismissing any single piece.",
+      {
+        type: "question",
+        text: "5. Have you ever faced a situation where financial integrity conflicted with business pressure? How do leaders navigate that?",
+      },
+      "Yes, more than once. And I will be honest; it is never comfortable. The pressure does not always come aggressively. Sometimes it is a quiet suggestion, a raised eyebrow, someone senior saying \"Let's be pragmatic here.\" That is where your backbone matters. The leaders I have truly respected are the ones who think long-term. They know that short-term compromises rarely lead to long-term professional rewards. Regulators remember. Reputation takes years to build and minutes to damage. Culture is shaped by what leadership tolerates, not what it says in a policy document. That is what real leadership looks like under pressure.",
+      {
+        type: "question",
+        text: "6. What mindset should someone develop if they want to become a top investigator or fraud examiner or an auditor?",
+      },
+      "Be genuinely curious, not just professionally, but personally as well. The best investigators I have worked with ask questions. They do not take the first answer they are given. They sit with discomfort when things don't add up, rather than explaining it away. They notice the small things, details that feel slightly off even if they cannot immediately say why. Investigations rarely resolve cleanly or quickly; patience and perseverance must prevail. If you are someone who needs neat answers fast, this work will frustrate you. Embrace ambiguity - that is often where the truth hides.",
+      {
+        type: "question",
+        text: "7. Having decades of audit and compliance experience across the industries, any special message you would like to pass onto the young auditors to grow in their professional career?",
+      },
+      "Your qualification is the starting point, not the finishing line. Keep learning, not just the technical standards, but the world around you. Understand how businesses really work, how people behave under stress. Think beyond the textbook; fraud does not follow templates and real situations are far messier than case studies. Most importantly, build your judgment. Protect your reputation. It is your most valuable asset. Always do the right thing every time, even if no one is watching.",
+    ],
+  },
+  {
+    label: "03",
+    title: "Success Journey",
+    heading: "From Struggle to Strategy to Success",
+    subheading: "Dheeraj Prakash Sharma, CFE, CAMS | Senior Manager, Canara Bank",
+    description:
+      "My journey in banking is a story of awakening, discipline, and purpose. With over 13 years of experience across diverse banking functions, I began my career with a limited understanding of the larger role financial institutions play in shaping a nation's economy. Like many professionals, I initially saw banking as a system of processes and targets. However, with time and exposure, my perspective evolved, revealing the critical importance of compliance, ethics, and financial vigilance.",
+    descriptionContent: rt(
+      b("My journey "),
+      "in banking is a story of awakening, discipline, and purpose. With over 13 years of experience across diverse banking functions, I began my career with a limited understanding of the larger role financial institutions play in shaping a nation's economy. Like many professionals, I initially saw banking as a system of processes and targets. However, with time and exposure, my perspective evolved, revealing the critical importance of compliance, ethics, and financial vigilance.",
+    ),
+    image: "vol1_success_story.webp",
+    imageWidth: "470px",
+    icon: "Icon2.webp",
+    bodyLabel: "",
+    fullContent: [
+      rt(
+        b("My journey"),
+        " in banking is a story of awakening, discipline, and purpose. With over 13 years of experience across diverse banking functions, I began my career with a limited understanding of the larger role financial institutions play in shaping a nation's economy. Like many professionals, I initially saw banking as a system of processes and targets. However, with time and exposure, my perspective evolved, revealing the critical importance of compliance, ethics, and financial vigilance.",
+      ),
+      "Those years of ground-level experience across different banking functions were not just building my resume, they were quietly building my conscience. Every suspicious transaction I encountered, every compliance gap I observed, and every process I questioned pushed me toward a deeper realisation: that banking is not just about moving money. It is about protecting the integrity of the system that an entire economy depends on.",
+      rt(
+        "This realization became a turning point. Determined to deepen my expertise, I pursued global certifications in Anti-Money Laundering and Fraud Examination. Demonstrating exceptional focus and commitment, ",
+        bi("I successfully cleared the CAMS certification in just 60 days and the CFE certification within 90 days,"),
+        " both on my first attempt. These achievements were not merely academic milestones but catalysts that transformed my thinking.",
+      ),
+      rt(
+        "What made these certifications meaningful was not the speed at which I cleared them; it was what they unlocked in how I approached my work. Suddenly, patterns I had seen for years began to make sense in a new language. Transactions I would have once flagged out of instinct, I could now analyse with structured frameworks. The gap between experience and expertise finally closed, and the difference was immediately visible in how I contributed at work. Through this journey, institutions like the ",
+        bi("Academy of Internal Audit (AIA)"),
+        " played a vital role by providing structured guidance, practical insights, and a strong foundation in compliance and risk management. Their methodology was never about clearing exams. It was about building professionals who could think independently, apply global standards to real situations, and carry that knowledge into boardrooms, audit committees, and investigation desks where it actually matters. Their professional approach significantly contributed to sharpening my understanding of global standards.",
+      ),
+      "Looking back, I understand now that the most important shift in my career was not a promotion or a certification. It was the moment I stopped seeing compliance as a function and started seeing it as a responsibility. That shift changed not just how I worked, but why I worked.",
+      rt(
+        bi("Today, my views on AML/CFT and fraud prevention are the backbone of a nation's financial integrity."),
+        " In a country where millions of transactions flow through banking systems every single day, the professionals who understand this responsibility are quietly protecting an economy. My journey reflects a clear message:",
+      ),
+      {
+        type: "insight",
+        text: rt(
+          "“",
+          bi("When knowledge meets purpose, it has the power to protect economies and create meaningful impact.”"),
+        ),
+      },
+    ],
+  },
+  {
+    label: "04",
+    title: "Expert Article",
+    heading: "If Systems Are Strong, Why Do Financial Failures Still Happen?",
+    subheading: "",
+    description:
+      "is a Governance, Risk & Audit Consultant. The insights he shares in this piece are drawn from his own real world exposure. A proud achiever of the AIA, Tapashankar represents exactly the kind of thinking we set out to build. Financial systems are often described as strong because they are built with regulations, oversight mechanisms, and safeguards designed to maintain stability. Yet, financial failures still occur, and this apparent contradiction highlights the limits of systemic strength when confronted with human behaviour, external shocks, and structural complexity.",
+    descriptionContent: rt(
+      "is a Governance, Risk & Audit Consultant. The insights he shares in this piece are drawn from his own real world exposure. A ",
+      b("proud achiever of the AIA, Tapashankar "),
+      "represents exactly the kind of thinking we set out to build. ",
+      b("Financial systems"),
+      " are often described as strong because they are built with regulations, oversight mechanisms, and safeguards designed to maintain stability. Yet, financial failures still occur, and this apparent contradiction highlights the limits of systemic strength when confronted with human behaviour, external shocks, and structural complexity.",
+    ),
+    image: "vol1_student_article_1.webp",
+    imageWidth: "470px",
+    icon: "Icon1.webp",
+    bodyLabel: "Tapashankar",
+    fullContent: [
+      rt(
+        "is a Governance, Risk & Audit Consultant. The insights he shares in this piece are drawn from his own real world exposure. A ",
+        b("proud achiever of the AIA, Tapashankar "),
+        "represents exactly the kind of thinking we set out to build.",
+      ),
+      rt(
+        b("Financial systems"),
+        " are often described as strong because they are built with regulations, oversight mechanisms, and safeguards designed to maintain stability. Yet, financial failures still occur, and this apparent contradiction highlights the limits of systemic strength when confronted with human behaviour, external shocks, and structural complexity.",
+      ),
+      rt(
+        bi("Firstly, "),
+        "no system can fully eliminate risk. Financial markets are driven by human decisions, which are influenced by emotions such as greed and fear. Even with strict regulations, speculative bubbles can form when investors collectively chase profits, as seen in the dot-com crash or the housing market collapse of 2008. Strong systems may slow down the spread of risk, but they cannot prevent irrational behaviour.",
+      ),
+      rt(
+        bi("Secondly,"),
+        " complexity and interconnectedness make modern finance vulnerable. Banks, corporations, and governments are linked through global trade and investment. A disruption in one sector or country can quickly ripple across borders. For example, the COVID-19 pandemic was not a financial event, but it triggered massive economic instability worldwide, showing how external shocks can overwhelm even robust systems.",
+      ),
+      rt(
+        bi("Thirdly,"),
+        " innovation often outpaces regulation. Financial instruments such as derivatives or cryptocurrencies evolve faster than oversight frameworks. This creates blind spots where risks accumulate unnoticed until they erupt into crises. Strong systems are reactive, but they struggle to anticipate every new form of risk.",
+      ),
+      rt(
+        bi("Additionally,"),
+        " failures can stem from mismanagement or fraud. Systems rely on transparency and accountability, but when companies manipulate data or conceal losses, regulators may only discover problems after collapse. The Enron scandal is a classic case where systemic safeguards were bypassed through deceit.",
+      ),
+      rt(
+        bi("In my view,"),
+        " the paradox lies in the fact that strong systems reduce the frequency of small failures but can inadvertently encourage risk-taking. When institutions believe they are “too big to fail,” they may act recklessly, assuming that safeguards will protect them.",
+      ),
+      "This moral hazard makes rare failures more dramatic and damaging.",
+      rt(
+        bi("In conclusion,"),
+        " financial failures persist not because systems are weak, but because strength cannot eliminate uncertainty, human behaviour, or external shocks. Systems provide resilience, but they are not infallible. The lesson is that vigilance, adaptability, and humility are essential complements to structural strength in finance.",
+      ),
+      "If we stick to the basics above in a disciplined way, we can definitely reduce such failures.",
+    ],
+  },
+  {
+    label: "05",
+    title: "Expert Article",
+    heading: "The Next Decade of Fraud - Smarter Criminals, Smarter Defenses",
+    subheading: "",
+    description:
+      "as Head of Audit at Qatar National Bank, has spent years watching risk evolve, patterns shift, and criminals adapt. Through this magazine, he shares his deep knowledge about where fraud is heading & what it will take to stay ahead of it. As we step into the next decade, the battle between fraudsters and defenders is set to become more complex than ever. Technology, while a powerful tool for progress, is also a double-edged sword - empowering both legitimate innovation and criminal ingenuity.",
+    descriptionContent: rt(
+      "as Head of Audit at ",
+      b("Qatar National Bank,"),
+      " has spent years watching risk evolve, patterns shift, and criminals adapt. Through this magazine, he shares his deep knowledge about where fraud is heading & what it will take to stay ahead of it. As we ",
+      b("step into the next decade"),
+      ", the battle between fraudsters and defenders is set to become more complex than ever. Technology, while a powerful tool for progress, is also a double-edged sword - empowering both legitimate innovation and criminal ingenuity.",
+    ),
+    image: "vol1_student_article_2.webp",
+    imageWidth: "470px",
+    icon: "Icon3.webp",
+    bodyLabel: "Jignesh Mehta,",
+    fullContent: [
+      rt(
+        "as Head of Audit at ",
+        b("Qatar National Bank,"),
+        " has spent years watching risk evolve, patterns shift, and criminals adapt. Through this magazine, he shares his deep knowledge about where fraud is heading & what it will take to stay ahead of it.",
+      ),
+      rt(
+        "As we ",
+        b("step into the next decade"),
+        ", the battle between fraudsters and defenders is set to become more complex than ever. Technology, while a powerful tool for progress, is also a double-edged sword - empowering both legitimate innovation and criminal ingenuity.",
+      ),
+      rt(
+        b("The coming decade"),
+        " will redefine the landscape of fraud. As technology advances, so too does the sophistication of those who exploit it. Criminals are no longer lone actors sending poorly written phishing emails - they are organized, tech-savvy, and increasingly leveraging artificial intelligence to create scams that are almost impossible to detect at first glance.",
+      ),
+      rt(
+        b("Fraud is no longer limited"),
+        " to crude phishing emails or counterfeit documents. Tomorrow’s criminals will leverage artificial intelligence, deepfakes, and advanced social engineering to create scams that are nearly indistinguishable from reality. Synthetic identities, AI-generated voices, and hyper-personalized attacks will make traditional detection methods obsolete. The speed and scale at which these schemes can operate will challenge even the most prepared organizations.",
+      ),
+      rt(
+        b("Emerging threats"),
+        " also include AI-generated deepfakes capable of mimicking voices and faces with uncanny accuracy, synthetic identities built from stolen and fabricated data, and hyper-personalized social engineering attacks that exploit individual behaviors and preferences. These tactics will allow fraudsters to bypass traditional verification methods, too.",
+      ),
+      rt(
+        b("In response,"),
+        " defenses must evolve just as rapidly as possible. The future of fraud prevention lies in adaptive, AI-driven systems capable of learning from every attempted breach.",
+      ),
+      rt(
+        b("Real-time "),
+        "behavioral analytics, biometric verification, and blockchain-based transaction tracking will become key tools in fighting fraud. Strong collaboration between governments, financial institutions, and technology providers will also be essential for sharing threat intelligence globally.",
+      ),
+      rt(
+        b("Also, "),
+        "to combat evolving frauds, defenses must be equally smart & adaptive. The future of fraud prevention lies in AI-powered systems that instantly detect unusual activity, learn from threats, and ensure greater transparency & security.",
+      ),
+      rt(
+        b("Yet, technology"),
+        " alone won’t be enough. Human awareness will remain a vital line of defense. Continuous education, simulated attack training, and a culture of vigilance will help individuals recognize and resist even the most sophisticated scams.",
+      ),
+      rt(
+        b("The next"),
+        " decade will not be a one-sided race - it will be a constant tug-of-war between smarter criminals and smarter defenses. The winners will be those who stay agile, anticipate threats, and never underestimate the creativity of those on the other side.",
+      ),
+    ],
+  },
+  {
+    label: "06",
     title: "Case Study",
     heading: "The Toshiba Fraud Story",
     subheading: "When Corporate Pressure Becomes Corporate Fraud",
@@ -283,7 +497,7 @@ export const issueSections = [
     ],
   },
   {
-    label: "03",
+    label: "07",
     title: "Learning Topic",
     heading: "Benford\u2019s Law",
     subheading: "Numbers Don't Lie - But They Do Reveal",
@@ -436,56 +650,6 @@ export const issueSections = [
       ),
     ],
   },
-  {
-    label: "04",
-    title: "Expert Talk",
-    heading: "Truth behind the transactions:",
-    subheading: "Insights from Inside the System",
-    description:
-      "CA and Partner at BDO India's Risk Advisory Services division, brings over 23 years of experience in risk consulting across audit, compliance, and financial controls. His expertise spans risk-based internal audits, SOX and IFC frameworks, and business process improvement - with deep specialisation in the BFSI and Fintech sectors. He has led complex engagements across India, US, UK, Dubai, and other European geographies, working with large multinational clients on KYC reviews, transaction monitoring, internal controls, and regulatory compliance. In this conversation, Tarun shares the insights that only come from two decades of working inside the system.",
-    image: "expert_talk.webp",
-    imageWidth: "470px",
-    icon: "Icon2.webp",
-    bodyLabel: "Tarun Kher,",
-    fullContent: [
-      "CA and Partner at BDO India's Risk Advisory Services division, brings over 23 years of experience in risk consulting across audit, compliance, and financial controls. His expertise spans risk-based internal audits, SOX and IFC frameworks, and business process improvement - with deep specialisation in the BFSI and Fintech sectors. He has led complex engagements across India, US, UK, Dubai, and other European geographies, working with large multinational clients on KYC reviews, transaction monitoring, internal controls, and regulatory compliance. In this conversation, Tarun shares the insights that only come from two decades of working inside the system.",
-      {
-        type: "question",
-        text: "1. As AI reshapes financial systems, do you see it strengthening transparency or making financial crime harder to detect?",
-      },
-      "AI has given investigators incredible power to spot patterns across millions of transactions. But the same technology is helping criminals move faster by adopting discreet techniques. What I worry about most, though, is alert fatigue; when the system flags so much that investigators stop looking beyond the obvious. Technology can process data; however it cannot replace the human intelligence required to read between the lines, sense something is off, and ask the uncomfortable questions. While AI is a powerful tool, professional discernment remains the strongest differentiator.",
-      {
-        type: "question",
-        text: "2. What are the most dangerous blind spots organizations ignore when it comes to fraud?",
-      },
-      "The biggest blind spot, I believe, is trusting the system too much. Organisations invest in technology and then assume it is catching everything. No system is smarter than the person who built it or the fraudster who has been studying it. The second one is missing apparent dots. Something looks slightly off, it gets noted, and then life moves on. But those small dots are often the beginning of something much bigger. Another major blind spot is unquestioned trust, particularly in long-standing employees, familiar vendors, and relationships perceived as low risk. The most damaging frauds I have seen came from exactly those trusted relationships. Familiarity breeds complacency.",
-      {
-        type: "question",
-        text: "3. From your perspective, where do financial irregularities usually begin: process gaps, people, or pressure?",
-      },
-      "In my experience, it's almost never just one. Absence of a robust internal control framework creates the opportunity for opening the glass door. People either exploit it deliberately or stumble through it by mistake, often starting with a small rationalisation: \"Just this once.\" But the real accelerant is pressure. Targets to hit, relationships to protect, jobs on the line. I have seen otherwise good people make bad decisions because the environment made it feel necessary. The most dangerous frauds I have encountered were often not driven by habitual offenders. They were driven by ordinary people, under extraordinary pressure, inside systems that asked too few questions.",
-      {
-        type: "question",
-        text: "4. What kind of mindset allows someone to see what others miss in an audit while looking for fraud red flags?",
-      },
-      "You have to be willing to question what everyone else has already accepted. Most people in an organisation stop noticing the cracks, because they become part of the wallpaper. A good auditor walks in fresh and asks, \"Why does this work this way?\" Fraud rarely announces itself loudly. It lives in the edges, a small journal entry that repeats quietly, a vendor that looks right but does not feel right. The skill is connecting those small anomalies. Horizontal and vertical pattern analysis might narrate a story. Train yourself to build that story before dismissing any single piece.",
-      {
-        type: "question",
-        text: "5. Have you ever faced a situation where financial integrity conflicted with business pressure? How do leaders navigate that?",
-      },
-      "Yes, more than once. And I will be honest; it is never comfortable. The pressure does not always come aggressively. Sometimes it is a quiet suggestion, a raised eyebrow, someone senior saying \"Let's be pragmatic here.\" That is where your backbone matters. The leaders I have truly respected are the ones who think long-term. They know that short-term compromises rarely lead to long-term professional rewards. Regulators remember. Reputation takes years to build and minutes to damage. Culture is shaped by what leadership tolerates, not what it says in a policy document. That is what real leadership looks like under pressure.",
-      {
-        type: "question",
-        text: "6. What mindset should someone develop if they want to become a top investigator or fraud examiner or an auditor?",
-      },
-      "Be genuinely curious, not just professionally, but personally as well. The best investigators I have worked with ask questions. They do not take the first answer they are given. They sit with discomfort when things don't add up, rather than explaining it away. They notice the small things, details that feel slightly off even if they cannot immediately say why. Investigations rarely resolve cleanly or quickly; patience and perseverance must prevail. If you are someone who needs neat answers fast, this work will frustrate you. Embrace ambiguity - that is often where the truth hides.",
-      {
-        type: "question",
-        text: "7. Having decades of audit and compliance experience across the industries, any special message you would like to pass onto the young auditors to grow in their professional career?",
-      },
-      "Your qualification is the starting point, not the finishing line. Keep learning, not just the technical standards, but the world around you. Understand how businesses really work, how people behave under stress. Think beyond the textbook; fraud does not follow templates and real situations are far messier than case studies. Most importantly, build your judgment. Protect your reputation. It is your most valuable asset. Always do the right thing every time, even if no one is watching.",
-    ],
-  },
 ];
 
 export const vol02IssueSections = [
@@ -582,6 +746,210 @@ export const vol02IssueSections = [
   },
   {
     label: "02",
+    title: "Expert Talk",
+    heading: "Data is Everywhere. Pattern Thinking is Rare.",
+    subheading: "",
+    description:
+      " is a Law Enforcement Officer with over two decades of experience in investigations and financial crime. He served as Dy SP in Mumbai, Maharashtra. He brings a rare combination of ground-level investigative instinct and certified forensic audit expertise to every case he encounters.",
+    descriptionContent: rt(
+      b("Pradip Bhale, CFE,"),
+      " is a Law Enforcement Officer with over two decades of experience in investigations and financial crime. He served as Dy SP in Mumbai, Maharashtra. He brings a rare combination of ground-level investigative instinct and certified forensic audit expertise to every case he encounters.",
+    ),
+    image: "vol 2_expert_talk.webp",
+    fallbackImage: "expert_talk.webp",
+    imageWidth: "470px",
+    icon: "Icon2.webp",
+    bodyLabel: "Pradip Bhale, CFE,",
+    fullContent: [
+      " is a Law Enforcement Officer with over two decades of experience in investigations and financial crime. He served as Dy SP in Mumbai, Maharashtra. He brings a rare combination of ground-level investigative instinct and certified forensic audit expertise to every case he encounters.",
+      {
+        type: "question",
+        text: "1. How has law enforcement shaped the way you think about financial crime and fraud patterns?",
+      },
+      "20+ years in law enforcement teach you one thing very quickly - facts don't speak for themselves. People do and People lie. Before I ever looked at a balance sheet through a forensic lens, I had already spent years reading rooms, reading behaviour, reading what wasn't being said. That instinct is something a classroom cannot manufacture. When I pursued the CFE, it gave structure to what I had already been doing intuitively - it gave me the language, the framework, and the methodology to translate field observations into findings that hold up under scrutiny. Law enforcement taught me to see. CFE taught me to prove. Together, they create a perspective that neither discipline builds alone.",
+      {
+        type: "question",
+        text: "2. As someone who has worked in field investigations, what does a fraud pattern actually look like on the ground - not in a spreadsheet, but in real life?",
+      },
+      "In the field, fraud rarely announces itself through numbers first. It announces itself through people. A vendor contact who only communicates through one employee. A manager who volunteers to handle approvals when colleagues are unavailable. An executive who becomes visibly uncomfortable when a routine process gets a second pair of eyes. These are the signals that precede the financial trail - sometimes by months. The transactions confirm what the behaviour already told you. What separates experienced investigators from capable ones is this: they have trained themselves to treat human signals as primary evidence. The spreadsheet is where you build the case. The ground is where you find it.",
+      {
+        type: "question",
+        text: "3. What was the moment or case that made you realise forensic audit thinking would make you a sharper investigator?",
+      },
+      "There was a case early in my career, a procurement irregularity everyone around me treated as a paperwork issue. Amounts were within policy. Approvals existed. On paper, nothing was wrong. But something didn't sit right. I kept pulling threads, and what appeared to be an administrative oversight turned out to be a structured scheme running for over two years. The problem was, instinct alone couldn't build a watertight case. I needed a framework to translate what I was seeing into something that would hold up under scrutiny. That is precisely what the CFE gave me. It didn't change what I noticed. It changed what I could do with it. Seniority gives you instinct. Certification gives you the structure to act on it.",
+      {
+        type: "question",
+        text: "4. If you had to teach a room full of aspiring investigators one thing about pattern thinking that no textbook covers - what would it be?",
+      },
+      "In every investigation I have been part of, the most important moment was not when the evidence confirmed the fraud - it was the earlier moment when something felt wrong but could not yet be proven. Most professionals rush past that moment. They look for certainty before they commit to a direction. Pattern thinking requires the opposite - the willingness to sit with \"something is off here\" and follow that feeling methodically, even when you cannot yet articulate why. The instinct that something doesn't fit is not unprofessional. It is the beginning of every investigation that matters. The skill is not in finding the answer. It is in trusting the question long enough to find it.",
+      {
+        type: "question",
+        text: "5. In your experience, what are the most common hidden patterns that repeatedly appear across fraud cases, patterns that seem invisible at first but are obvious in hindsight?",
+      },
+      "After decades of investigations, certain patterns repeat with remarkable consistency. Transactions clustering at month-end or just before an audit cycle. Approval chains where one name appears too frequently across too many high-value decisions. Amounts that land just below thresholds - not once, but repeatedly, across multiple vendors. And perhaps most telling - the same individuals always present at the point where controls are weakest. In hindsight, these signals are obvious. The question investigators must answer honestly is: why weren't they obvious in real time? Almost always, the answer is the same. Someone saw the signal and didn't follow it. Pattern thinking is not about intelligence. It is about discipline - the discipline to treat small anomalies as seriously as large ones, before hindsight makes that decision easy.",
+      {
+        type: "question",
+        text: "6. Fraudsters deliberately break patterns to avoid detection. How do experienced investigators think when the pattern itself has been hidden intentionally?",
+      },
+      "When a fraudster deliberately breaks their own pattern, they inevitably create a new one. The absence of documentation where documentation should exist. Timestamps that don't align. Approval sequences that are technically complete but internally inconsistent. I have learned to treat missing information as evidence - not as a gap. If a process that should generate a paper trail suddenly doesn't, that silence is louder than any transaction. Experienced investigators cross-reference everything, not to find what is there, but to map what should be there and isn't. Deliberate concealment always leaves its own trail. It simply requires someone trained to look for what is missing, not only for what is present.",
+      {
+        type: "question",
+        text: "7. There is a difference between an auditor who checks compliance and one who hunts for hidden patterns. In your view, what separates these two kinds of professionals?",
+      },
+      "The compliance auditor asks: Is this correct? The pattern hunter asks: Why does this exist? That single shift in questioning changes everything. I have worked alongside both types of professionals throughout my career, and the difference is never about knowledge or qualification. It is entirely about mindset. A compliance auditor follows a checklist to its end and signs off when the boxes are ticked. A pattern hunter treats the clean checklist as a reason to look harder, because fraud is specifically designed to pass routine scrutiny. The real separator is comfort with ambiguity. Pattern hunters are willing to sit with an unanswered question and follow it. Compliance auditors are trained to resolve questions quickly and move on. One closes files. The other opens investigations.",
+    ],
+  },
+  {
+    label: "03",
+    title: "Success Journey",
+    heading: "A Journey Deferred, But Never Forgotten – My CFE Story",
+    subheading: "Rajeev Angiras (Brand Protection Lead - Asia Bayer Cropscience Ltd.)",
+    description:
+      "There is a saying that has always resonated with me: learning has no finish line. Looking back, my journey to becoming a CFE is a testament to that belief. My desire to pursue CFE predates the certification itself. I had first planned to pursue it in 2013, but like many working professionals, demanding responsibilities and shifting priorities meant that goal remained on the back burner.",
+    descriptionContent: rt(
+      "There is a saying that has always resonated with me: learning has no finish line. Looking back, my journey to becoming a CFE is a testament to that belief. My desire to pursue CFE predates the certification itself. I had first planned to pursue it in 2013, but like many working professionals, demanding responsibilities and shifting priorities meant that goal remained on the back burner.",
+    ),
+    image: "vol2_success_story.webp",
+    imageWidth: "470px",
+    icon: "Icon2.webp",
+    bodyLabel: "",
+    fullContent: [
+      "There is a saying that has always resonated with me: learning has no finish line. Looking back, my journey to becoming a CFE is a testament to that belief.",
+      "My desire to pursue CFE predates the certification itself. I had first planned to pursue it in 2013, but like many working professionals, demanding responsibilities and shifting priorities meant that goal remained on the back burner. To be honest, the sheer volume of nearly 2,000 pages of study material also made the certification feel overwhelming at the time.",
+      "Although I continued to grow professionally, the thought of earning the CFE credential never left me. More than a decade later, I realised there would never be a \"perfect\" time.",
+      rt(
+        "Professionally, I have had the privilege of building my career in Intellectual Property Rights (IPR), Brand Protection, and Corporate Investigations at Bayer CropScience. Over the years, my academic qualifications - including LL.B., PGDM, and M.Com - have provided a strong foundation, while ",
+        { text: "I see the CFE not as a replacement for these qualifications, but as a valuable complement that strengthens my investigative mindset, which modern fraud risk professionals need.", italic: true },
+      ),
+      "While the CFE may not be directly embedded into every aspect of my current role, it has undoubtedly changed the way I approach problems. Today, I instinctively question assumptions, look for inconsistencies, and connect seemingly unrelated facts before arriving at conclusions. That shift in thinking has influenced not only investigations but also everyday decision-making and risk assessment.",
+      "One of the reasons I pursued the CFE was its long-term relevance. As fraud risks continue to evolve, organisations across banking, insurance, consulting, multinational corporations, and financial services are placing greater emphasis on professionals who understand fraud prevention, investigations, and forensic thinking. The CFE equips professionals with practical knowledge that remains relevant across industries and even opens opportunities in international markets with the right experience.",
+      rt(
+        { text: "No meaningful achievement is accomplished alone. I would like to sincerely thank Mr. Puneet Garg for his constant encouragement and mentorship throughout this journey.", italic: true },
+        " His practical teaching approach, ability to simplify complex topics, and genuine commitment to every learner made the preparation process far more engaging than I had imagined.",
+      ),
+      rt(
+        "If my journey has taught me one lesson, it is this:",
+        { text: " it is never too late to invest in yourself.", italic: true },
+        " Dreams may be delayed, but they need not be abandoned. The knowledge you acquire today may become the opportunity you embrace tomorrow.",
+      ),
+      "To everyone preparing for the CFE examination, stay consistent, trust your preparation, and don't let the size of the syllabus discourage you. The certification is valuable, but the analytical mindset and confidence you build along the way will benefit you long after the exam is over.",
+    ],
+  },
+  {
+    label: "04",
+    title: "Expert Article",
+    heading: "Seeing the Whole Chessboard and Thinking Like a Fraudster",
+    subheading: "",
+    description:
+      "is a Senior Manager in Risk and Return Management at Allstate India, with over a decade of experience navigating complex risk landscapes, financial controls, and organisational oversight. She brings a practitioner's lens to fraud risk - one built across years of real-world decision-making. My professional journey has been less about mastering a single domain and more about learning how to connect many. Controversial? Perhaps. Early on, I believed expertise meant going deep into one area. Over time, however, I have come to see risk not as a collection of isolated disciplines, but as an interconnected system.",
+    descriptionContent: rt(
+      "is a Senior Manager in Risk and Return Management at Allstate India, with over a decade of experience navigating complex risk landscapes, financial controls, and organisational oversight. She brings a practitioner's lens to fraud risk - one built across years of real-world decision-making. ",
+      b("My professional journey "),
+      "has been less about mastering a single domain and more about learning how to connect many. ",
+      b("Controversial? Perhaps."),
+      " Early on, I believed expertise meant going deep into one area. Over time, however, I have come to see risk not as a collection of isolated disciplines, but as an interconnected system.",
+    ),
+    image: "vol2_student_article_1.webp",
+    imageWidth: "470px",
+    icon: "Icon1.webp",
+    bodyLabel: "Theresa James,",
+    fullContent: [
+      "is a Senior Manager in Risk and Return Management at Allstate India, with over a decade of experience navigating complex risk landscapes, financial controls, and organisational oversight. She brings a practitioner's lens to fraud risk - one built across years of real-world decision-making.",
+      rt(
+        b("My professional journey "),
+        "has been less about mastering a single domain and more about learning how to connect many. ",
+        b("Controversial? Perhaps."),
+        " Early on, I believed expertise meant going deep into one area. Over time, however, I have come to see risk not as a collection of isolated disciplines, but as an interconnected system. ",
+        b("More importantly, "),
+        "I have learned that to truly understand risk, you must sometimes think like those who exploit it. One lesson I have learnt across different domains is that fraud rarely succeeds because controls are absent ",
+        b("- it succeeds "),
+        "because people assume controls are working.",
+      ),
+      "A developer sees system logic, a lawyer sees legal exposure, an auditor evaluates controls, and a fraudster looks for the weakest link connecting them all. The real advantage comes from combining these perspectives rather than viewing them independently.",
+      rt(
+        "In practice, risks rarely exist in silos. A single control weakness can evolve into an operational failure, a compliance gap, an audit finding, and, critically, fraud. Thinking like a fraudster sharpens this perspective. It shifts the question from",
+        b(" “Is the control adequate?” to “How would I break this?” or “Where is the easiest path of exploitation?”"),
+        " This mindset exposes gaps that traditional approaches may overlook. Resilience, in this context, extends beyond recovery. It is the ability to anticipate how systems can fail or be made to fail and to strengthen them proactively.",
+      ),
+      rt(
+        "Academic learning and certifications provided me with the structure and discipline. Still, their true value lies in enabling professionals like me to think laterally, challenge assumptions, identify hidden vulnerabilities, and act strategically. It means consistently asking broader questions: ",
+        b("“What are we not seeing?”, “Where could this fail under pressure?”, “How might this be exploited?”"),
+      ),
+      rt(
+        "Some of the most valuable lessons in my career came from investigations where the initial evidence pointed in the wrong direction. Those experiences taught me that the first explanation is rarely the complete one. They demanded the ability to learn, unlearn, and adapt, because effective investigations are built on curiosity, not assumptions. ",
+        b("Over time, "),
+        "I realised that resilience is not about having all the answers; it is about revisiting evidence, challenging your own conclusions, and staying comfortable with uncertainty until the facts tell a consistent story.",
+      ),
+      rt(
+        "As risk and audit functions move toward more strategic and advisory roles, this mindset becomes even more critical. Organizations need professionals who can think beyond controls and anticipate intent; who can connect the dots between systems, behaviors, and vulnerabilities. ",
+        b("Ultimately,"),
+        " becoming a well-rounded risk professional is an ongoing journey. It’s not about knowing everything or relying on static expertise, but about the ability to continuously expand perspective, integrate knowledge, and respond effectively to an ever-changing risk environment. In a world of increasingly complex and interconnected risks, our value lies in our ability to think across boundaries, anticipate what others might overlook, and act with clarity. And that",
+        b(" journey continues,"),
+        " one move at a time, always with an eye on the whole board and thinking like the opponent- ",
+        b("the fraudster- to be best equipped to stay at least one step ahead!"),
+      ),
+    ],
+  },
+  {
+    label: "05",
+    title: "Expert Article",
+    heading: "The Day I Spotted a Pattern No One Else Was Looking For",
+    subheading: "",
+    description:
+      "CFE and aspiring CIA, has spent 4+ years decoding fraud patterns in banking. His expertise lies in spotting complex financial fraud schemes and enterprise-level irregularities through deep pattern analysis. Early in my career, I believed successful investigations depended on finding the biggest anomaly in the data. Over time, I realized the opposite was often true. The most important discoveries usually begin with small patterns that quietly repeat themselves, which comes with perception and not with preparation.",
+    descriptionContent: rt(
+      "CFE and aspiring CIA, has spent 4+ years decoding fraud patterns in banking. His expertise lies in spotting complex financial fraud schemes and enterprise-level irregularities through deep pattern analysis. ",
+      b("Early in my career,"),
+      " I believed successful investigations depended on finding the biggest anomaly in the data. ",
+      b("Over time,"),
+      " I realized the opposite was often true. The most important discoveries usually begin with small patterns that quietly repeat themselves, which comes with perception and not with preparation.",
+    ),
+    image: "vol2_student_article_2.webp",
+    imageWidth: "470px",
+    icon: "Icon3.webp",
+    bodyLabel: "Thiyagarajan Chandramohan,",
+    fullContent: [
+      "CFE and aspiring CIA, has spent 4+ years decoding fraud patterns in banking. His expertise lies in spotting complex financial fraud schemes and enterprise-level irregularities through deep pattern analysis.",
+      rt(
+        b("Early in my career,"),
+        " I believed successful investigations depended on finding the biggest anomaly in the data. ",
+        b("Over time,"),
+        " I realized the opposite was often true. The most important discoveries usually begin with small patterns that quietly repeat themselves, which comes with perception and not with preparation.",
+      ),
+      rt(
+        "These both are two different things. Preparation gives you the vocabulary. Perception gives you the instinct to stop when something does not sit right - even when the data, on the surface, appears clean. ",
+        b("The moment "),
+        "you actually see a pattern that nobody else in the room has noticed, that feels like a quiet, unsettling certainty that something is wrong, and you cannot yet prove it. I was part of a routine internal review of expense claims across a ",
+        b("mid-sized team"),
+        " over two quarters. Nothing flagged. Nothing unusual on the surface. Claims were within limits, receipts were attached, approvals were in order.",
+      ),
+      rt(
+        b("Every individual "),
+        "entry passed. It was exactly the kind of review that gets completed quickly, filed away, and forgotten, because nothing demands a second look. ",
+        b("But "),
+        "when I looked at the data across the full team, horizontally across all of them, something stopped me. ",
+        b("Three employees,"),
+        " in three different departments, had submitted identical claim amounts in the same week. ",
+        b("Not similar. Identical,"),
+        " down to the last rupee. Different expense categories, different descriptions, different dates on the receipts. But the same amount, three times, from three people who had no visible professional overlap. The probability of that being a coincidence was low enough to keep me sitting with it.",
+      ),
+      rt(
+        b("I mapped the claims "),
+        "against the approval chain. All three had been approved by the same line manager within minutes of each other, on a Friday afternoon. The receipts, when looked at closely, shared formatting inconsistencies that suggested they had not come from three different vendors. What had appeared as three separate, unremarkable transactions was, in reality, one coordinated act wearing three different faces.",
+      ),
+      rt(
+        "What I was looking at was not one suspicious entry. It was a ",
+        b("coordinated pattern"),
+        ", one that had been deliberately distributed across three people and three categories precisely to avoid appearing as a single anomaly. The distribution was not accidental - it was the strategy. And the strategy only became visible because I was looking at the data as a whole, not as isolated entries.",
+      ),
+      rt(
+        b("That day taught "),
+        "me something no classroom session had made tangible before: fraud is rarely a single event. It is a structure. And structures only become visible when you stop reading entries and start reading relationships. That shift - from reading transactions to reading patterns- is the most important professional transition I have made. It changed not just how I investigate, but how I see. It just needed someone willing to look at the whole picture instead of each piece separately.",
+      ),
+    ],
+  },
+  {
+    label: "06",
     title: "Case Study",
     heading: "The Boss Scam",
     subheading: "How a Fake Identity Drained Corporate Accounts",
@@ -719,7 +1087,7 @@ export const vol02IssueSections = [
     ],
   },
   {
-    label: "03",
+    label: "07",
     title: "Learning Topic",
     heading: "Behavioural Pattern and Transaction pattern",
     subheading: "",
@@ -796,61 +1164,6 @@ export const vol02IssueSections = [
       "The clearest pattern is duplicate billing - the same deliverable invoiced twice under different project codes, billing periods, or slightly varied descriptions. In high-volume project environments, these duplicates can remain undetected for months when invoices are reviewed individually rather than compared across the full billing history.",
       "The second pattern is expense claim clustering - multiple employees submitting claims of identical or near-identical amounts across the same time period, particularly when those amounts sit just within reimbursement policy limits.",
       "A third pattern is subcontractor payment irregularity - payments to external vendors that do not align with contract milestones, deliverable timelines, or agreed rates. Subcontractor relationships are frequently used to route funds to connected parties, with each payment structured to appear within normal project expenditure.",
-    ],
-  },
-  {
-    label: "04",
-    title: "Expert Talk",
-    heading: "Data is Everywhere. Pattern Thinking is Rare.",
-    subheading: "",
-    description:
-      " is a Law Enforcement Officer with over two decades of experience in investigations and financial crime. He served as Dy SP in Mumbai, Maharashtra. He brings a rare combination of ground-level investigative instinct and certified forensic audit expertise to every case he encounters.",
-    descriptionContent: rt(
-      b("Pradip Bhale, CFE,"),
-      " is a Law Enforcement Officer with over two decades of experience in investigations and financial crime. He served as Dy SP in Mumbai, Maharashtra. He brings a rare combination of ground-level investigative instinct and certified forensic audit expertise to every case he encounters.",
-    ),
-    image: "vol 2_expert_talk.webp",
-    fallbackImage: "expert_talk.webp",
-    imageWidth: "470px",
-    icon: "Icon2.webp",
-    bodyLabel: "Pradip Bhale, CFE,",
-    fullContent: [
-      " is a Law Enforcement Officer with over two decades of experience in investigations and financial crime. He served as Dy SP in Mumbai, Maharashtra. He brings a rare combination of ground-level investigative instinct and certified forensic audit expertise to every case he encounters.",
-      {
-        type: "question",
-        text: "1. How has law enforcement shaped the way you think about financial crime and fraud patterns?",
-      },
-      "20+ years in law enforcement teach you one thing very quickly - facts don't speak for themselves. People do and People lie. Before I ever looked at a balance sheet through a forensic lens, I had already spent years reading rooms, reading behaviour, reading what wasn't being said. That instinct is something a classroom cannot manufacture. When I pursued the CFE, it gave structure to what I had already been doing intuitively - it gave me the language, the framework, and the methodology to translate field observations into findings that hold up under scrutiny. Law enforcement taught me to see. CFE taught me to prove. Together, they create a perspective that neither discipline builds alone.",
-      {
-        type: "question",
-        text: "2. As someone who has worked in field investigations, what does a fraud pattern actually look like on the ground - not in a spreadsheet, but in real life?",
-      },
-      "In the field, fraud rarely announces itself through numbers first. It announces itself through people. A vendor contact who only communicates through one employee. A manager who volunteers to handle approvals when colleagues are unavailable. An executive who becomes visibly uncomfortable when a routine process gets a second pair of eyes. These are the signals that precede the financial trail - sometimes by months. The transactions confirm what the behaviour already told you. What separates experienced investigators from capable ones is this: they have trained themselves to treat human signals as primary evidence. The spreadsheet is where you build the case. The ground is where you find it.",
-      {
-        type: "question",
-        text: "3. What was the moment or case that made you realise forensic audit thinking would make you a sharper investigator?",
-      },
-      "There was a case early in my career, a procurement irregularity everyone around me treated as a paperwork issue. Amounts were within policy. Approvals existed. On paper, nothing was wrong. But something didn't sit right. I kept pulling threads, and what appeared to be an administrative oversight turned out to be a structured scheme running for over two years. The problem was, instinct alone couldn't build a watertight case. I needed a framework to translate what I was seeing into something that would hold up under scrutiny. That is precisely what the CFE gave me. It didn't change what I noticed. It changed what I could do with it. Seniority gives you instinct. Certification gives you the structure to act on it.",
-      {
-        type: "question",
-        text: "4. If you had to teach a room full of aspiring investigators one thing about pattern thinking that no textbook covers - what would it be?",
-      },
-      "In every investigation I have been part of, the most important moment was not when the evidence confirmed the fraud - it was the earlier moment when something felt wrong but could not yet be proven. Most professionals rush past that moment. They look for certainty before they commit to a direction. Pattern thinking requires the opposite - the willingness to sit with \"something is off here\" and follow that feeling methodically, even when you cannot yet articulate why. The instinct that something doesn't fit is not unprofessional. It is the beginning of every investigation that matters. The skill is not in finding the answer. It is in trusting the question long enough to find it.",
-      {
-        type: "question",
-        text: "5. In your experience, what are the most common hidden patterns that repeatedly appear across fraud cases, patterns that seem invisible at first but are obvious in hindsight?",
-      },
-      "After decades of investigations, certain patterns repeat with remarkable consistency. Transactions clustering at month-end or just before an audit cycle. Approval chains where one name appears too frequently across too many high-value decisions. Amounts that land just below thresholds - not once, but repeatedly, across multiple vendors. And perhaps most telling - the same individuals always present at the point where controls are weakest. In hindsight, these signals are obvious. The question investigators must answer honestly is: why weren't they obvious in real time? Almost always, the answer is the same. Someone saw the signal and didn't follow it. Pattern thinking is not about intelligence. It is about discipline - the discipline to treat small anomalies as seriously as large ones, before hindsight makes that decision easy.",
-      {
-        type: "question",
-        text: "6. Fraudsters deliberately break patterns to avoid detection. How do experienced investigators think when the pattern itself has been hidden intentionally?",
-      },
-      "When a fraudster deliberately breaks their own pattern, they inevitably create a new one. The absence of documentation where documentation should exist. Timestamps that don't align. Approval sequences that are technically complete but internally inconsistent. I have learned to treat missing information as evidence - not as a gap. If a process that should generate a paper trail suddenly doesn't, that silence is louder than any transaction. Experienced investigators cross-reference everything, not to find what is there, but to map what should be there and isn't. Deliberate concealment always leaves its own trail. It simply requires someone trained to look for what is missing, not only for what is present.",
-      {
-        type: "question",
-        text: "7. There is a difference between an auditor who checks compliance and one who hunts for hidden patterns. In your view, what separates these two kinds of professionals?",
-      },
-      "The compliance auditor asks: Is this correct? The pattern hunter asks: Why does this exist? That single shift in questioning changes everything. I have worked alongside both types of professionals throughout my career, and the difference is never about knowledge or qualification. It is entirely about mindset. A compliance auditor follows a checklist to its end and signs off when the boxes are ticked. A pattern hunter treats the clean checklist as a reason to look harder, because fraud is specifically designed to pass routine scrutiny. The real separator is comfort with ambiguity. Pattern hunters are willing to sit with an unanswered question and follow it. Compliance auditors are trained to resolve questions quickly and move on. One closes files. The other opens investigations.",
     ],
   },
 ];
@@ -949,6 +1262,274 @@ export const vol03IssueSections = [
   },
   {
     label: "02",
+    title: "Expert Talk",
+    heading: "Why Fraud Survives Good Controls:",
+    subheading: "The Gaps Organisations Still Miss",
+    description:
+      "M.Com., CA, CS, CFE, CIA, CISA, CRMA, is a Managing Director at Accenture with over 25 years of experience in audit, internal controls, fraud risk, compliance, governance, and risk management. A proud AIA achiever, she shares her insights in this edition of AIA Times on why fraud persists despite established controls and how organisations can strengthen fraud risk management and prevention. A control can be well-designed but poorly executed. It can also be performed consistently yet fail to address the underlying risk because the design itself is inadequate. Effective controls require three things: right design, reliable execution, and demonstrable outcomes.",
+    descriptionContent: rt(
+      b("Lalitha Satheesh, M.Com., CA, CS, CFE, CIA, CISA, CRMA,"),
+      " is a Managing Director at Accenture with over 25 years of experience in audit, internal controls, fraud risk, compliance, governance, and risk management. A proud AIA achiever, she shares her insights in this edition of AIA Times on why fraud persists despite established controls and how organisations can strengthen fraud risk management and prevention. A control can be well-designed but poorly executed. It can also be performed consistently yet fail to address the underlying risk because the design itself is inadequate. Effective controls require three things: right design, reliable execution, and demonstrable outcomes.",
+    ),
+    image: "vol3_expert_talk.webp",
+    fallbackImage: "expert_talk.webp",
+    imageWidth: "470px",
+    icon: "Icon2.webp",
+    bodyLabel: "Lalitha Satheesh,",
+    fullContent: [
+      "M.Com., CA, CS, CFE, CIA, CISA, CRMA, is a Managing Director at Accenture with over 25 years of experience in audit, internal controls, fraud risk, compliance, governance, and risk management. A proud AIA achiever, she shares her insights in this edition of AIA Times on why fraud persists despite established controls and how organisations can strengthen fraud risk management and prevention.",
+      {
+        type: "question",
+        text: "1. From your experience, what is the difference between a control that is well-designed on paper and one that actually works in day-to-day operations?"
+      },
+      "A control can be well-designed but poorly executed. It can also be performed consistently yet fail to address the underlying risk because the design itself is inadequate.",
+      "Effective controls require three things:\n• Right design: Does the control adequately address the risk?\n• Reliable execution: Is it performed consistently as intended?\n• Demonstrable outcomes: Does it prevent, detect, or correct what it is supposed to?",
+      "An organisation may have a well-defined approval process, but if employees bypass it to save time or managers approve things without looking at the details, the control is not really serving its purpose. A control should not just look good in a policy document. It should work consistently, even when there is pressure to meet deadlines or achieve business targets. It is also important to check whether people understand why the control exists, rather than simply treating it as another step in the process.",
+      {
+        type: "question",
+        text: "2. What are some warning signs that an organisation's control environment may be creating a false sense of security?"
+      },
+      "One warning sign is when people start assuming that everything is fine merely because policies are in place or audit reports look good. These are positive signs, of course, but they do not automatically mean that fraud cannot happen.",
+      "I would pay attention to recurring exceptions, the same people controlling too many steps in a process, or audit findings that recur without being properly resolved. Another concern is when employees are reluctant to question a decision because a higher-up has already approved it.",
+      "Sometimes, the problem is not that controls are missing, but that people have become too comfortable with the way things are done. Organisations need to keep asking questions and address weaknesses instead of assuming that existing processes are working perfectly. Finally, when the underlying governance is weak , reporting can show all green and the control incidents may never get the attention its needed, therefore awareness on what are the key metrics and transparency on how is it reported is crucial to avoid false sense of security.",
+      {
+        type: "question",
+        text: "3. Many processes rely on employees following procedures correctly. How can organisations reduce their dependence on individual judgement without unnecessarily complicating processes?"
+      },
+      "The goal is not to eliminate human judgement, but to reduce redundant discretion and make the right action the easiest action.",
+      "Organisations can achieve this through clear accountability, role-based access, segregation of duties and risk-based approvals. Technology can strengthen these controls by automatically flagging unusual transactions, supplier changes and recurring exceptions.",
+      "The principle is simple: simplify routine decisions, automate predictable controls and reserve human judgement for higher-risk exceptions. Good controls should make processes safer, not slower.",
+      {
+        type: "question",
+        text: "4. Can high policy compliance or a clean audit report sometimes create misplaced confidence? How should organisations interpret these signals?"
+      },
+      "Yes, absolutely. A clean audit report is encouraging, but it should not be treated as a guarantee that there is no fraud. Every audit has a defined scope, and there may be areas or transactions that were not examined in detail.",
+      "Similarly, employees may be following the existing policies correctly, but that does not necessarily mean those policies are addressing every relevant risk. This is why professional scepticism is so important.",
+      "Organisations should look at what was tested, whether earlier issues were genuinely resolved, and whether new risks have emerged since the last review. It is critical to constantly review the organisation risk management process to ensure new and emerging risk are assessed and impacted in to policies and procedures.",
+      "I endorse leaders regularly questioning whether existing controls remain fit for purpose and identifying any unusual activity that may require closer scrutiny.",
+      {
+        type: "question",
+        text: "5. When an investigation uncovers fraud, how can organisations distinguish between an isolated act of misconduct and a deeper weakness in the process or control environment?"
+      },
+      "I would examine fraud through the lens of the Fraud Triangle: Pressure, Opportunity and Rationalisation. While personal motives may explain why someone committed fraud, weaknesses in the control environment often explain how they succeeded.",
+      "The investigation must therefore go beyond individual misconduct to assess control design, access rights, approval mechanisms, segregation of duties and historical exceptions.",
+      "The critical distinction is whether the individual exploited an isolated lapse or a systemic vulnerability that others could exploit.",
+      "Accountability addresses the individual; root-cause analysis and control remediation address the organisation.",
+      {
+        type: "insight",
+        text: "My guiding principle is simple: Investigate the person, but fix the opportunity. Otherwise, we may close the case without closing the risk."
+      }
+    ]
+  },
+  {
+    label: "03",
+    title: "Success Journey",
+    heading: "Beyond the Certificate: How Learning Changed the Way I Work",
+    subheading: "",
+    description:
+      "CA, CS, LL.M., FAFD, LL.B., M.Com. by qualification, is an Associate Partner at Metalegal Advocates, with a decade of experience at the intersection of finance, law, and financial crime litigation. Having worked on forensic matters for several years, I pursued the Certified Fraud Examiner (CFE) qualification to build on my experience through a globally recognised framework. As a Chartered Accountant and Advocate, I had seen how financial irregularities travel from the books of account to forensic investigation and legal proceedings.",
+    descriptionContent: rt(
+      "CA, CS, LL.M., FAFD, LL.B., M.Com. by qualification, is an Associate Partner at Metalegal Advocates, with a decade of experience at the intersection of finance, law, and financial crime litigation. Having worked on forensic matters for several years, I pursued the Certified Fraud Examiner (CFE) qualification to build on my experience through a globally recognised framework. As a Chartered Accountant and Advocate, I had seen how financial irregularities travel from the books of account to forensic investigation and legal proceedings.",
+    ),
+    image: "vol3_success_story.webp",
+    imageWidth: "470px",
+    icon: "Icon2.webp",
+    bodyLabel: "Vijay Gupta,",
+    fullContent: [
+      "CA, CS, LL.M., FAFD, LL.B., M.Com. by qualification, is an Associate Partner at Metalegal Advocates, with a decade of experience at the intersection of finance, law, and financial crime litigation.",
+      "Having worked on forensic matters for several years, I pursued the Certified Fraud Examiner (CFE) qualification to build on my experience through a globally recognised framework. As a Chartered Accountant and Advocate, I had seen how financial irregularities travel from the books of account to forensic investigation and legal proceedings.",
+      rt(
+        bi("The CFE provided"),
+        " a clearer methodology for identifying red flags, assessing the reliability of financial evidence, and presenting findings that can withstand scrutiny.",
+      ),
+      rt(
+        "In one matter, the documents produced appeared complete and consistent. Beyond examining their contents, the CFE approach encouraged me to look closely at the",
+        bi(" provenance of each document:"),
+        " who held it, whether it was an original or a copy, how it reached us, and whether it was consistent with independent records such as bank statements. This reinforced the importance of verifying a document’s source and authenticity when assessing its evidentiary value.",
+      ),
+      rt(
+        b("The interviewing sessions"),
+        " were among the most practical parts of the course. They sharpened my approach to framing questions, listening carefully, and assessing responses without rushing to conclusions. These skills extend beyond investigations to cross-examination and the analysis of opposing submissions, helping identify gaps in an argument and shape an effective response. They also taught me to read between the lines by noticing how something is presented and what remains unexplained.",
+      ),
+      "The international perspective was another significant takeaway. Economic offences can span multiple jurisdictions, making it important to understand cross-border risks and the formal processes involved in obtaining information and records from other countries.",
+      rt(
+        b("For me, the CFE is "),
+        "a valuable complement to my professional expertise. It has strengthened my ability to connect financial analysis, forensic investigation, and legal reasoning. In simple terms, it has helped me “read the numbers and argue the law.”",
+      ),
+      rt(
+        "I am sincerely",
+        b(" thankful to Puneet Garg Sir and the entire AIA team"),
+        " for their guidance and support. The structured learning environment and practice questions were particularly helpful in keeping me focused and helping me prepare effectively for the examination.",
+      ),
+      rt(
+        b("For professionals in this field, the CFE"),
+        " can enrich practical experience and make their approach to investigating financial crime more systematic, evidence-based, and globally informed. Continuous learning does not merely add to our knowledge, it changes how we think, analyse, and work.",
+      ),
+    ],
+  },
+  {
+    label: "04",
+    title: "Expert Article",
+    heading: "The Control Illusion: When Compliance Creates a False Sense of Security",
+    subheading: "",
+    description:
+      "CA, CFE, PGBM (Marketing), is Managing Partner at ServeMax Advisors LLP and has over 22 years of professional experience. He shares his perspective and highlights the importance of effective internal controls in identifying and managing organisational risks. A signed checklist proves that someone signed it. It does not prove that the risk was managed. In most fraud investigations I have worked on, the organisation was not short of controls. The fraud happened anyway, often for years, and often through the very process that was \"controlled\".",
+    descriptionContent: rt(
+      "CA, CFE, PGBM (Marketing), is Managing Partner at ServeMax Advisors LLP and has over 22 years of professional experience. He shares his perspective and highlights the importance of effective internal controls in identifying and managing organisational risks. ",
+      { text: "A signed checklist proves that someone signed it. It does not prove that the risk was managed.", italic: true },
+      " ",
+      bi("In most fraud investigations"),
+      " I have worked on, the organisation was not short of controls. The fraud happened anyway, often for years, and often through the very process that was \"",
+      b("controlled"),
+      "\".",
+    ),
+    image: "vol3_student_article_1.webp",
+    imageWidth: "470px",
+    icon: "Icon1.webp",
+    bodyLabel: "Praveen Kumar Verma,",
+    fullContent: [
+      "CA, CFE, PGBM (Marketing), is Managing Partner at ServeMax Advisors LLP and has over 22 years of professional experience. He shares his perspective and highlights the importance of effective internal controls in identifying and managing organisational risks.",
+      rt(
+        { text: "A signed checklist proves that someone signed it. It does not prove that the risk was managed.", italic: true },
+      ),
+      rt(
+        bi("In most fraud investigations"),
+        " I have worked on, the organisation was not short of controls. The fraud happened anyway, often for years, and often through the very process that was \"",
+        b("controlled"),
+        "\".",
+      ),
+      rt(
+        bi("This is the control illusion:"),
+        " when organisations mistake documented procedures for actual risk protection.",
+      ),
+      rt(
+        "Compliance asks, ",
+        b("“Did we follow the process?”"),
+        " Risk management asks, ",
+        b("“Would this process prevent or detect the risk?”"),
+        " Confusing the two can create a false sense of security.",
+      ),
+      {
+        type: "heading",
+        text: "Why Controls Fail",
+      },
+      rt(
+        bi("The illusion often"),
+        " develops through everyday practices. A signature or system log may prove that an action occurred, but not that the person involved identified a problem. Similarly, a well-written procedure means little if employees do not follow it properly. Managers reviewing hundreds of invoices may start approving them without meaningful checks, while shared logins, delegated passwords and excessive access can undermine the separation of duties.",
+      ),
+      rt(
+        bi("Another weakness"),
+        " is relying on limited samples to assess controls. Reviewing a handful of transactions may not reveal repeated irregularities across thousands of records. The common issue is that organisations often check whether controls exist without asking whether they can actually prevent or detect a loss.",
+      ),
+      {
+        type: "heading",
+        text: "How to Break the Illusion",
+      },
+      rt(
+        "The answer is not simply to add more controls. It is to make existing ",
+        b("controls more effective"),
+        " by testing them against the risks they are meant to address.",
+      ),
+      rt(
+        "Start by asking how someone could steal, conceal a transaction or manipulate records. ",
+        bi("Then assess whether "),
+        "the controls would stop or expose that activity. Do not stop at reviewing policies; re-perform selected checks and see whether a reviewer could identify an error or suspicious transaction.",
+      ),
+      rt(
+        b("Data analytics can help"),
+        " uncover patterns that manual reviews may miss. Reviewers should also be accountable for their judgment, not just their signatures. Ask them to document what they checked and what concerns they raised.",
+      ),
+      rt(
+        bi("Finally, "),
+        "measure whether controls are producing the intended results. Track losses, write-offs, credit notes, unusual voids and complaints. If these increase while controls are reported as effective, investigate whether those controls are working as intended.",
+      ),
+      {
+        type: "insight",
+        text: rt(
+          b("The Question That Matters: "),
+          "Fraudsters do not read policy manuals to admire them. They read them to find the gap between what is written and what is done. So ask not \"Do we have a control for this?\" but \"When did this control last stop something?\" If nobody can answer, you may only have the illusion of one.",
+        ),
+      },
+    ],
+  },
+  {
+    label: "05",
+    title: "Expert Article",
+    heading: "From Trust to Trap: How Fraudsters Fool Ordinary People",
+    subheading: "",
+    description:
+      "is a Chartered Accountant (CA), Certified Fraud Examiner (CFE), and Certified Internal Auditor (CIA) with six years of professional experience. He contributes his expertise on how fraudsters exploit trust, manipulate, and deceive ordinary people in this article. Before we get into the theory, here is an interesting case I witnessed with my own eyes. When Campa Cola was relaunched in March 2023, my father was interested in becoming a distributor. He got the contact details of the branch manager of Campa Cola for the Haryana region, and there were multiple rounds of telephonic discussion.",
+    descriptionContent: rt(
+      "is a Chartered Accountant (CA), Certified Fraud Examiner (CFE), and Certified Internal Auditor (CIA) with six years of professional experience. He contributes his expertise on how fraudsters exploit trust, manipulate, and deceive ordinary people in this article. ",
+      { text: "Before we get into the theory, here is an interesting case I witnessed with my own eyes.", italic: true },
+      " When ",
+      b("Campa Cola"),
+      " was relaunched in ",
+      b("March 2023,"),
+      " my father was interested in becoming a distributor. He got the contact details of the branch manager of ",
+      b("Campa Cola for the Haryana region"),
+      ", and there were multiple rounds of telephonic discussion.",
+    ),
+    image: "vol3_student_article_2.webp",
+    imageWidth: "470px",
+    icon: "Icon3.webp",
+    bodyLabel: "Yash Garg,",
+    fullContent: [
+      "is a Chartered Accountant (CA), Certified Fraud Examiner (CFE), and Certified Internal Auditor (CIA) with six years of professional experience. He contributes his expertise on how fraudsters exploit trust, manipulate, and deceive ordinary people in this article.",
+      rt(
+        { text: "Before we get into the theory, here is an interesting case I witnessed with my own eyes.", italic: true },
+      ),
+      rt(
+        "When ",
+        b("Campa Cola"),
+        " was relaunched in ",
+        b("March 2023,"),
+        " my father was interested in becoming a distributor. He got the contact details of the branch manager of ",
+        b("Campa Cola for the Haryana region"),
+        ", and there were multiple rounds of telephonic discussion. He submitted all the tender documents, and a survey of our shop was conducted based on the details we had provided.",
+      ),
+      "Everything went smoothly. The company would get a reliable distributor, and we would get a big brand’s product in our shop.",
+      rt(
+        "However, one day, we received a rather peculiar request. We were asked to pay a deposit of ",
+        bi("Rs 2,00,000,"),
+        " and it had to be paid urgently. That was the first red flag: pressure.",
+      ),
+      "When I added the account details to my banking application, I noticed that the account holder was a person instead of a company. That was the second red flag.",
+      rt(
+        { text: "When I told my father about this, he brushed it off, saying all the details were fine.", italic: true },
+      ),
+      rt(
+        bi("Maybe for him,"),
+        " but not for me. Being an investigator myself, I found these two red flags more than enough to convince me that a fraud was being cooked and we were the ingredients.",
+      ),
+      rt(
+        "I took the tender documents and started digging. ",
+        bi("Within 10 minutes,"),
+        " I realized that the company which had issued them did not exist on MCA.",
+      ),
+      "My father is not a stupid person. No one is. The thing is, fraudsters are getting smarter day by day.",
+      rt(
+        bi("The story may be old, but the concept remains the same to this day:"),
+      ),
+      rt(b("1. Authority:"), " Someone presents themselves as a person of authority."),
+      rt(b("2. Urgency: "), "People tend to bypass standard procedures when they are short on time."),
+      rt(b("3. Trust:"), " The entire act is designed to gain the victim’s trust."),
+      rt(b("4. Familiarity:"), " Friendly discussions and in-person meetings build familiarity, and this is where people drop their guard."),
+      rt(b("5. Cognitive bias:"), " Past experiences often blind people to even the clearest red flags. They see only what they want to see."),
+      {
+        type: "heading",
+        text: "So how should one protect oneself? I can tell you what I do. I ask myself:",
+      },
+      "1. What are my assumptions?",
+      "2. What if my assumptions are wrong?",
+      "3. What are the possible ways someone could commit fraud in this scenario?",
+      "4. How could I commit fraud in this scenario?",
+      "5. What is my bias, and what have I overlooked?",
+      "With these questions, I have protected myself from fraud on multiple occasions.",
+    ],
+  },
+  {
+    label: "06",
     title: "Case Study",
     heading: "Inside the $20 Million Fraud Allegations",
     subheading: "CASE FILE 01: Telekom Malaysia",
@@ -1088,7 +1669,7 @@ export const vol03IssueSections = [
     ]
   },
   {
-    label: "03",
+    label: "07",
     title: "Learning Topic",
     heading: "Phishing – When Deception Lands in Your Inbox",
     subheading: "",
@@ -1211,67 +1792,6 @@ export const vol03IssueSections = [
       }
     ]
   },
-  {
-    label: "04",
-    title: "Expert Talk",
-    heading: "Why Fraud Survives Good Controls:",
-    subheading: "The Gaps Organisations Still Miss",
-    description:
-      "M.Com., CA, CS, CFE, CIA, CISA, CRMA, is a Managing Director at Accenture with over 25 years of experience in audit, internal controls, fraud risk, compliance, governance, and risk management. A proud AIA achiever, she shares her insights in this edition of AIA Times on why fraud persists despite established controls and how organisations can strengthen fraud risk management and prevention. A control can be well-designed but poorly executed. It can also be performed consistently yet fail to address the underlying risk because the design itself is inadequate. Effective controls require three things: right design, reliable execution, and demonstrable outcomes.",
-    descriptionContent: rt(
-      b("Lalitha Satheesh, M.Com., CA, CS, CFE, CIA, CISA, CRMA,"),
-      " is a Managing Director at Accenture with over 25 years of experience in audit, internal controls, fraud risk, compliance, governance, and risk management. A proud AIA achiever, she shares her insights in this edition of AIA Times on why fraud persists despite established controls and how organisations can strengthen fraud risk management and prevention. A control can be well-designed but poorly executed. It can also be performed consistently yet fail to address the underlying risk because the design itself is inadequate. Effective controls require three things: right design, reliable execution, and demonstrable outcomes.",
-    ),
-    image: "vol3_expert_talk.webp",
-    fallbackImage: "expert_talk.webp",
-    imageWidth: "470px",
-    icon: "Icon2.webp",
-    bodyLabel: "Lalitha Satheesh,",
-    fullContent: [
-      "M.Com., CA, CS, CFE, CIA, CISA, CRMA, is a Managing Director at Accenture with over 25 years of experience in audit, internal controls, fraud risk, compliance, governance, and risk management. A proud AIA achiever, she shares her insights in this edition of AIA Times on why fraud persists despite established controls and how organisations can strengthen fraud risk management and prevention.",
-      {
-        type: "question",
-        text: "1. From your experience, what is the difference between a control that is well-designed on paper and one that actually works in day-to-day operations?"
-      },
-      "A control can be well-designed but poorly executed. It can also be performed consistently yet fail to address the underlying risk because the design itself is inadequate.",
-      "Effective controls require three things:\n• Right design: Does the control adequately address the risk?\n• Reliable execution: Is it performed consistently as intended?\n• Demonstrable outcomes: Does it prevent, detect, or correct what it is supposed to?",
-      "An organisation may have a well-defined approval process, but if employees bypass it to save time or managers approve things without looking at the details, the control is not really serving its purpose. A control should not just look good in a policy document. It should work consistently, even when there is pressure to meet deadlines or achieve business targets. It is also important to check whether people understand why the control exists, rather than simply treating it as another step in the process.",
-      {
-        type: "question",
-        text: "2. What are some warning signs that an organisation's control environment may be creating a false sense of security?"
-      },
-      "One warning sign is when people start assuming that everything is fine merely because policies are in place or audit reports look good. These are positive signs, of course, but they do not automatically mean that fraud cannot happen.",
-      "I would pay attention to recurring exceptions, the same people controlling too many steps in a process, or audit findings that recur without being properly resolved. Another concern is when employees are reluctant to question a decision because a higher-up has already approved it.",
-      "Sometimes, the problem is not that controls are missing, but that people have become too comfortable with the way things are done. Organisations need to keep asking questions and address weaknesses instead of assuming that existing processes are working perfectly. Finally, when the underlying governance is weak , reporting can show all green and the control incidents may never get the attention its needed, therefore awareness on what are the key metrics and transparency on how is it reported is crucial to avoid false sense of security.",
-      {
-        type: "question",
-        text: "3. Many processes rely on employees following procedures correctly. How can organisations reduce their dependence on individual judgement without unnecessarily complicating processes?"
-      },
-      "The goal is not to eliminate human judgement, but to reduce redundant discretion and make the right action the easiest action.",
-      "Organisations can achieve this through clear accountability, role-based access, segregation of duties and risk-based approvals. Technology can strengthen these controls by automatically flagging unusual transactions, supplier changes and recurring exceptions.",
-      "The principle is simple: simplify routine decisions, automate predictable controls and reserve human judgement for higher-risk exceptions. Good controls should make processes safer, not slower.",
-      {
-        type: "question",
-        text: "4. Can high policy compliance or a clean audit report sometimes create misplaced confidence? How should organisations interpret these signals?"
-      },
-      "Yes, absolutely. A clean audit report is encouraging, but it should not be treated as a guarantee that there is no fraud. Every audit has a defined scope, and there may be areas or transactions that were not examined in detail.",
-      "Similarly, employees may be following the existing policies correctly, but that does not necessarily mean those policies are addressing every relevant risk. This is why professional scepticism is so important.",
-      "Organisations should look at what was tested, whether earlier issues were genuinely resolved, and whether new risks have emerged since the last review. It is critical to constantly review the organisation risk management process to ensure new and emerging risk are assessed and impacted in to policies and procedures.",
-      "I endorse leaders regularly questioning whether existing controls remain fit for purpose and identifying any unusual activity that may require closer scrutiny.",
-      {
-        type: "question",
-        text: "5. When an investigation uncovers fraud, how can organisations distinguish between an isolated act of misconduct and a deeper weakness in the process or control environment?"
-      },
-      "I would examine fraud through the lens of the Fraud Triangle: Pressure, Opportunity and Rationalisation. While personal motives may explain why someone committed fraud, weaknesses in the control environment often explain how they succeeded.",
-      "The investigation must therefore go beyond individual misconduct to assess control design, access rights, approval mechanisms, segregation of duties and historical exceptions.",
-      "The critical distinction is whether the individual exploited an isolated lapse or a systemic vulnerability that others could exploit.",
-      "Accountability addresses the individual; root-cause analysis and control remediation address the organisation.",
-      {
-        type: "insight",
-        text: "My guiding principle is simple: Investigate the person, but fix the opportunity. Otherwise, we may close the case without closing the risk."
-      }
-    ]
-  }
 ];
 
 export const magazineIssues = [
